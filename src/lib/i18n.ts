@@ -94,7 +94,6 @@ export interface Dictionary {
     heroLine2: string;
     heroSubtitle: string;
     heroCta: string;
-    heroVisualLabel: string;
     heroVisualPlaceholder: string;
     servicesHeading: string;
     servicesCta: string;
@@ -122,7 +121,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
   id: {
     seo: {
       title:
-        "Lily Global Travel — Rental Mobil Sidoarjo, Bandara Juanda & Paket Wisata",
+        "Lily Global Travel | Rental Mobil Sidoarjo, Bandara Juanda & Paket Wisata",
       description:
         "Lily Global Travel (CV Lily Global Group) di Waru, Sidoarjo menyediakan sewa mobil harian/mingguan/bulanan, antar-jemput Bandara Juanda, Tour Bromo, dan perjalanan bisnis.",
       keywords: [
@@ -148,7 +147,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       heroSubtitle:
         "Rental mobil, antar-jemput Bandara Juanda, dan paket wisata dari Waru, Sidoarjo.",
       heroCta: "Reservasi Sekarang",
-      heroVisualLabel: "Hero Visual Placeholder",
       heroVisualPlaceholder:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
       servicesHeading: "Layanan Utama",
@@ -156,7 +154,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       services: [
         {
           id: "car-rental",
-          title: "SEWA MOBIL",
+          title: "Sewa Mobil",
           tag: "Harian / Bulanan",
           description:
             "Sewa harian, mingguan, dan bulanan dengan pilihan sopir atau lepas kunci.",
@@ -165,7 +163,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         },
         {
           id: "airport",
-          title: "ANTAR-JEMPUT BANDARA",
+          title: "Antar-Jemput Bandara",
           tag: "Bandara Juanda",
           description:
             "Layanan penjemputan dan pengantaran tepat waktu termasuk rute Bandara Juanda.",
@@ -174,7 +172,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         },
         {
           id: "tour",
-          title: "PAKET TOUR & WISATA",
+          title: "Paket Tour & Wisata",
           tag: "Tour Bromo",
           description:
             "Paket perjalanan wisata terencana untuk keluarga dan rombongan, termasuk Tour Bromo.",
@@ -183,7 +181,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         },
         {
           id: "business",
-          title: "MEETING & BUSINESS TRIP",
+          title: "Meeting & Business Trip",
           tag: "Korporasi",
           description:
             "Armada nyaman dan terjadwal untuk kebutuhan meeting maupun perjalanan dinas.",
@@ -214,7 +212,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
   en: {
     seo: {
       title:
-        "Lily Global Travel — Sidoarjo Car Rental, Juanda Airport & Tour Packages",
+        "Lily Global Travel | Sidoarjo Car Rental, Juanda Airport & Tour Packages",
       description:
         "Lily Global Travel (CV Lily Global Group) in Waru, Sidoarjo offers daily/weekly/monthly car rental, Juanda Airport transfers, Mount Bromo tours, and business travel.",
       keywords: [
@@ -239,7 +237,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       heroSubtitle:
         "Car rental, Juanda Airport transfers, and curated tour packages from Waru, Sidoarjo.",
       heroCta: "Book Now",
-      heroVisualLabel: "Hero Visual Placeholder",
       heroVisualPlaceholder:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
       servicesHeading: "Main Services",
@@ -247,7 +244,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       services: [
         {
           id: "car-rental",
-          title: "CAR RENTAL",
+          title: "Car Rental",
           tag: "Daily / Monthly",
           description:
             "Daily, weekly, and monthly car rental available with driver or self-drive.",
@@ -256,7 +253,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         },
         {
           id: "airport",
-          title: "AIRPORT TRANSFER",
+          title: "Airport Transfer",
           tag: "Juanda Route",
           description:
             "Punctual airport pick-up and drop-off services covering Juanda Airport.",
@@ -265,7 +262,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         },
         {
           id: "tour",
-          title: "TOUR & TRAVEL PACKAGES",
+          title: "Tour & Travel Packages",
           tag: "Bromo Tour",
           description:
             "Curated leisure trips for families and groups, including Mount Bromo tours.",
@@ -274,7 +271,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         },
         {
           id: "business",
-          title: "MEETING & BUSINESS TRIP",
+          title: "Meeting & Business Trip",
           tag: "Corporate",
           description:
             "Reliable scheduled transport for executive meetings and corporate travel.",

@@ -7,7 +7,7 @@ export default function NotFound() {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center bg-background px-6 text-center text-foreground">
-      <p className="text-sm font-semibold tracking-widest text-primary uppercase">
+      <p className="text-sm font-semibold text-primary">
         {dict.notFound.code}
       </p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight">
