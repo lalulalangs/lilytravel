@@ -1,0 +1,57 @@
+import type { MetadataRoute } from "next";
+import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n";
+
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://lilyglobaltravel.com";
+
+export const siteConfig = {
+  name: "Lily Global Travel",
+  legalName: "CV Lily Global Group",
+  shortName: "Lily Travel",
+  url: rawSiteUrl.replace(/\/+$/, ""),
+  logoPath: "/logo.png",
+  defaultLocale: DEFAULT_LOCALE,
+  locales: LOCALES,
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || "",
+    bing: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() || "",
+  },
+  contact: {
+    contactName: "Yuly",
+    email: "lylytravel@gmail.com",
+    telephone: "+62-822-4579-8889",
+    displayPhones: ["0822-4579-8889", "0895-2332-0888"] as const,
+    whatsappUrl: "https://wa.me/6282245798889",
+  },
+  address: {
+    full: "Wedoro Belahan No. 1, Waru, Sidoarjo, Jawa Timur",
+    streetAddress: "Wedoro Belahan No. 1, Waru",
+    addressLocality: "Sidoarjo",
+    addressRegion: "Jawa Timur",
+    addressCountry: "ID",
+  },
+  social: {
+    instagram: "https://www.instagram.com/sewamobilsurabayalilyglobal/",
+    instagramHandle: "@sewamobilsurabayalilyglobal",
+  },
+} as const;
+
+export interface StaticRouteEntry {
+  path: string;
+  changeFrequency: NonNullable<
+    MetadataRoute.Sitemap[number]["changeFrequency"]
+  >;
+  priority: number;
+}
+
+/**
+ * Centralized list of public static routes for sitemap generation.
+ * Add new page paths here (e.g. "/packages", "/about") without locale prefixes.
+ */
+export const staticRoutes: StaticRouteEntry[] = [
+  {
+    path: "",
+    changeFrequency: "weekly",
+    priority: 1.0,
+  },
+];
