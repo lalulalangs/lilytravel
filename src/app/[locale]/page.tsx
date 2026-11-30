@@ -169,11 +169,7 @@ export default async function HomePage({
               </Button>
             </div>
 
-            <div className="mx-auto mt-14 max-w-4xl rounded-2xl border border-border bg-card/80 px-8 py-16 text-center sm:py-24">
-              <p className="mx-auto max-w-lg text-base leading-relaxed text-muted-foreground">
-                {dict.home.heroVisualPlaceholder}
-              </p>
-            </div>
+            <div className="mx-auto"></div>
           </section>
 
         {/* Services */}
