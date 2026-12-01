@@ -21,6 +21,7 @@ export const siteConfig = {
     contactName: "Yuly",
     email: "lylytravel@gmail.com",
     telephone: "+62-822-4579-8889",
+    telephones: ["+62-822-4579-8889", "+62-895-2332-0888"] as const,
     displayPhones: ["0822-4579-8889", "0895-2332-0888"] as const,
     whatsappUrl: "https://wa.me/6282245798889",
   },
@@ -43,6 +44,7 @@ export interface StaticRouteEntry {
     MetadataRoute.Sitemap[number]["changeFrequency"]
   >;
   priority: number;
+  lastModified: string;
 }
 
 /**
@@ -54,5 +56,6 @@ export const staticRoutes: StaticRouteEntry[] = [
     path: "",
     changeFrequency: "weekly",
     priority: 1.0,
+    lastModified: "2026-12-01",
   },
 ];

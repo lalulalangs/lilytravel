@@ -10,4 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project Subagents (`.agents/agents/`)
 
-Before starting specialized tasks in this repository, check `.agents/agents/` for local agent definitions (`*.md`). When a matching agent file exists, read its instructions and delegate/invoke it using `define_subagent` and `invoke_subagent` (passing its system prompt and role) instead of handling specialized work ad hoc.
+Before starting specialized tasks in this repository, check `.agents/agents/` for local agent definitions (`*.md`). When a matching agent file exists, read its instructions and delegate/invoke it using `invoke_subagent` (or `define_subagent` first if not yet registered) instead of handling specialized work ad hoc.
+
+Registered local agents:
+- `seo-specialist` (`.agents/agents/marketing-seo-specialist.md`): Technical SEO, content optimization, structured data, and organic search strategy. Invoke with `TypeName: "seo-specialist"` on SEO tasks.

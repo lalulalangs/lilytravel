@@ -63,6 +63,11 @@ export function buildBaseMetadata(locale: Locale): Metadata {
     description: dict.seo.description,
     applicationName: siteConfig.name,
     keywords: dict.seo.keywords,
+    formatDetection: {
+      email: false,
+      address: false,
+      telephone: false,
+    },
     alternates: buildAlternates(locale),
     openGraph: {
       type: "website",
@@ -126,6 +131,9 @@ export function buildPageMetadata({
   useTitleTemplate = true,
 }: PageMetadataOptions): Metadata {
   const url = toAbsoluteUrl(withLocalePath(locale, pathname));
+  const ogImageUrl = toAbsoluteUrl(
+    image ?? withLocalePath(locale, "/opengraph-image")
+  );
 
   return {
     title: useTitleTemplate ? title : { absolute: title },
@@ -139,13 +147,16 @@ export function buildPageMetadata({
       description,
       url,
       locale: LOCALE_META[locale].ogLocale,
-      ...(image ? { images: [{ url: toAbsoluteUrl(image) }] } : {}),
+      alternateLocale: LOCALES.filter((l) => l !== locale).map(
+        (l) => LOCALE_META[l].ogLocale
+      ),
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(image ? { images: [toAbsoluteUrl(image)] } : {}),
+      images: [ogImageUrl],
     },
     ...(noIndex
       ? {

@@ -208,7 +208,10 @@ export default async function HomePage({
                 >
                   <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 border-b border-border bg-secondary px-5 text-center">
                     <Icon className="size-7 text-primary" aria-hidden="true" />
-                    <p className="text-sm leading-relaxed text-muted-foreground">
+                    <p
+                      aria-hidden="true"
+                      className="text-sm leading-relaxed text-muted-foreground"
+                    >
                       {service.placeholder}
                     </p>
                   </div>
@@ -235,9 +238,13 @@ export default async function HomePage({
         {/* About & Contact */}
         <section
           id="about"
+          aria-labelledby="about-heading"
           className="border-t border-border bg-card py-16 sm:py-20"
         >
           <div className="mx-auto w-full max-w-6xl px-6">
+            <h2 id="about-heading" className="sr-only">
+              {dict.nav.about}
+            </h2>
             <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
               <p className="max-w-2xl text-2xl leading-snug font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
                 {dict.home.aboutStatement}
@@ -268,9 +275,9 @@ export default async function HomePage({
                   <MapPin className="size-4" aria-hidden="true" />
                   <span>{dict.home.contactLabels.address}</span>
                 </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
+                <address className="not-italic text-sm leading-relaxed text-muted-foreground">
                   {siteConfig.address.full}
-                </p>
+                </address>
               </div>
 
               <div className="space-y-2 lg:border-l lg:border-border lg:px-6">

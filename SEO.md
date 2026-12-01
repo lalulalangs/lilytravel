@@ -26,3 +26,20 @@ Sebelum deploy ke produksi, isi variabel berikut:
 - [ ] Pastikan setiap halaman hanya memiliki satu `<h1>` dan struktur heading berurutan (`h1` -> `h2` -> `h3`).
 - [ ] Verifikasi `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, dan `/id/opengraph-image` dapat diakses dengan HTTP 200.
 - [ ] Daftarkan `https://<domain>/sitemap.xml` di Google Search Console dan Bing Webmaster Tools setelah rilis.
+
+## 4. Roadmap Pengembangan SEO Lanjutan
+
+### A. Google Business Profile (Prioritas Lokal Tertinggi)
+- Klaim & verifikasi profil bisnis di `Wedoro Belahan No. 1, Waru, Sidoarjo, Jawa Timur` (Kategori utama: *Car Rental Agency*; sekunder: *Travel Agency*, *Airport Shuttle Service*).
+- Pastikan **NAP (Name, Address, Phone)** 100% konsisten dengan website: `Lily Global Travel`, `Wedoro Belahan No. 1, Waru, Sidoarjo, Jawa Timur`, `0822-4579-8889`.
+- Tambahkan area layanan: Sidoarjo, Waru, Surabaya, Bandara Internasional Juanda, dan Bromo.
+
+### B. Rencana Halaman Landing (Keyword Cluster)
+Saat siap menambah halaman konten, gunakan pola rute lokal berikut dan daftarkan di `staticRoutes` (`src/lib/seo/config.ts`):
+- `/id/rental-mobil-sidoarjo` — Target: sewa mobil harian/mingguan/bulanan, sopir & lepas kunci.
+- `/id/antar-jemput-bandara-juanda` — Target: antar-jemput Bandara Juanda T1/T2 (Sidoarjo & Surabaya).
+- `/id/paket-tour-bromo` — Target: paket Tour Bromo keluarga & rombongan.
+- `/id/sewa-mobil-korporasi` — Target: kebutuhan meeting & business trip.
+
+### C. Aset Visual
+- Ganti placeholder `Lorem ipsum` pada kartu layanan dengan foto asli armada & destinasi (WebP/AVIF) beserta atribut `alt` deskriptif.

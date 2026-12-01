@@ -9,8 +9,6 @@ import { staticRoutes } from "@/lib/seo/config";
 import { toAbsoluteUrl } from "@/lib/seo/metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
   return staticRoutes.flatMap((route) => {
     const languages: Record<string, string> = {};
 
@@ -26,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return LOCALES.map((locale) => ({
       url: toAbsoluteUrl(withLocalePath(locale, route.path)),
-      lastModified,
+      lastModified: new Date(route.lastModified),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
       alternates: {

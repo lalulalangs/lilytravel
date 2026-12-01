@@ -121,7 +121,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
   id: {
     seo: {
       title:
-        "Lily Global Travel | Rental Mobil Sidoarjo, Bandara Juanda & Paket Wisata",
+        "Lily Global Travel | Rental Mobil Sidoarjo & Bandara Juanda",
       description:
         "Lily Global Travel (CV Lily Global Group) di Waru, Sidoarjo menyediakan sewa mobil harian/mingguan/bulanan, antar-jemput Bandara Juanda, Tour Bromo, dan perjalanan bisnis.",
       keywords: [
@@ -212,7 +212,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
   en: {
     seo: {
       title:
-        "Lily Global Travel | Sidoarjo Car Rental, Juanda Airport & Tour Packages",
+        "Lily Global Travel | Sidoarjo Car Rental & Juanda Transfer",
       description:
         "Lily Global Travel (CV Lily Global Group) in Waru, Sidoarjo offers daily/weekly/monthly car rental, Juanda Airport transfers, Mount Bromo tours, and business travel.",
       keywords: [
