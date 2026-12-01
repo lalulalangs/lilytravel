@@ -10,6 +10,7 @@ export const siteConfig = {
   shortName: "Lily Travel",
   url: rawSiteUrl.replace(/\/+$/, ""),
   logoPath: "/logo.png",
+  iconPath: "/icon.webp",
   defaultLocale: DEFAULT_LOCALE,
   locales: LOCALES,
   verification: {

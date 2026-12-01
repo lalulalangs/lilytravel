@@ -92,8 +92,8 @@ export function buildBaseMetadata(locale: Locale): Metadata {
       },
     },
     icons: {
-      icon: [{ url: siteConfig.logoPath, type: "image/png" }],
-      apple: [{ url: siteConfig.logoPath, type: "image/png" }],
+      icon: [{ url: siteConfig.iconPath, type: "image/webp" }],
+      apple: [{ url: siteConfig.iconPath, type: "image/webp" }],
     },
     ...(Object.keys(verificationConfig).length > 0
       ? { verification: verificationConfig }
