@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Project Subagents (`.agents/agents/`)
+
+Before starting specialized tasks in this repository, check `.agents/agents/` for local agent definitions (`*.md`). When a matching agent file exists, read its instructions and delegate/invoke it using `define_subagent` and `invoke_subagent` (passing its system prompt and role) instead of handling specialized work ad hoc.
