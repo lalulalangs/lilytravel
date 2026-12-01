@@ -145,7 +145,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       heroLine1: "Siap untuk setiap",
       heroLine2: "perjalanan Anda",
       heroSubtitle:
-        "Rental mobil, antar-jemput Bandara Juanda, dan paket wisata dari Waru, Sidoarjo.",
+        "Rental mobil, antar-jemput Bandara Juanda, dan paket wisata.",
       heroCta: "Reservasi Sekarang",
       heroVisualPlaceholder:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -190,7 +190,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         },
       ],
       aboutStatement:
-        "Lily Global Travel di bawah naungan CV Lily Global Group melayani jasa rental mobil, antar-jemput Bandara Juanda, serta paket wisata dan perjalanan bisnis dari Waru, Sidoarjo.",
+        "Lily Global Travel di bawah naungan CV Lily Global Group melayani jasa rental mobil, antar-jemput Bandara Juanda, serta paket wisata dan perjalanan bisnis.",
       aboutCta: "Chat WhatsApp",
       contactLabels: {
         address: "Alamat",
@@ -235,7 +235,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       heroLine1: "Be prepared for",
       heroLine2: "every journey",
       heroSubtitle:
-        "Car rental, Juanda Airport transfers, and curated tour packages from Waru, Sidoarjo.",
+        "Car rental, Juanda Airport transfers, and tour packages.",
       heroCta: "Book Now",
       heroVisualPlaceholder:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -280,7 +280,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         },
       ],
       aboutStatement:
-        "Lily Global Travel under CV Lily Global Group provides car rental, Juanda Airport transfers, and tour or business travel services based in Waru, Sidoarjo, East Java.",
+        "Lily Global Travel under CV Lily Global Group provides car rental, Juanda Airport transfers, as well as tour packages and business travel.",
       aboutCta: "WhatsApp Us",
       contactLabels: {
         address: "Address",
