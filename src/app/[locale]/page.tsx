@@ -207,7 +207,7 @@ export default async function HomePage({
                   className="gap-0 border border-border bg-card py-0 ring-0 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary/40"
                 >
                   <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 border-b border-border bg-secondary px-5 text-center">
-                    <Icon className="size-7 text-highlight" aria-hidden="true" />
+                    <Icon className="size-7 text-primary" aria-hidden="true" />
                     <p className="text-sm leading-relaxed text-muted-foreground">
                       {service.placeholder}
                     </p>
@@ -218,7 +218,7 @@ export default async function HomePage({
                       <h3 className="text-base font-semibold text-foreground">
                         {service.title}
                       </h3>
-                      <span className="shrink-0 text-sm font-medium text-highlight">
+                      <span className="shrink-0 text-sm font-medium text-primary">
                         {service.tag}
                       </span>
                     </div>
@@ -264,7 +264,7 @@ export default async function HomePage({
               className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0"
             >
               <div className="space-y-2 lg:pr-6">
-                <div className="flex items-center gap-2 text-sm font-semibold text-highlight">
+                <div className="flex items-center gap-2 text-sm font-semibold text-primary">
                   <MapPin className="size-4" aria-hidden="true" />
                   <span>{dict.home.contactLabels.address}</span>
                 </div>
@@ -274,7 +274,7 @@ export default async function HomePage({
               </div>
 
               <div className="space-y-2 lg:border-l lg:border-border lg:px-6">
-                <div className="flex items-center gap-2 text-sm font-semibold text-highlight">
+                <div className="flex items-center gap-2 text-sm font-semibold text-primary">
                   <Phone className="size-4" aria-hidden="true" />
                   <span>{dict.home.contactLabels.reservation}</span>
                 </div>
@@ -292,7 +292,7 @@ export default async function HomePage({
               </div>
 
               <div className="space-y-2 lg:border-l lg:border-border lg:px-6">
-                <div className="flex items-center gap-2 text-sm font-semibold text-highlight">
+                <div className="flex items-center gap-2 text-sm font-semibold text-primary">
                   <Mail className="size-4" aria-hidden="true" />
                   <span>{dict.home.contactLabels.email}</span>
                 </div>
@@ -305,7 +305,7 @@ export default async function HomePage({
               </div>
 
               <div className="space-y-2 lg:border-l lg:border-border lg:pl-6">
-                <div className="flex items-center gap-2 text-sm font-semibold text-highlight">
+                <div className="flex items-center gap-2 text-sm font-semibold text-primary">
                   <ExternalLink className="size-4" aria-hidden="true" />
                   <span>{dict.home.contactLabels.instagram}</span>
                 </div>

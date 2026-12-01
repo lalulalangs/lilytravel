@@ -19,7 +19,6 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
-  --color-highlight: var(--highlight);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -39,7 +38,6 @@
   --popover-foreground: #F3F4F6;
   --primary: #D4A853;
   --primary-foreground: #0B0D10;
-  --highlight: #E5CE9A;
   --secondary: #1E242E;
   --secondary-foreground: #F3F4F6;
   --muted: #1E242E;
@@ -63,6 +61,10 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  ::selection {
+    background-color: #E5CE9A;
+    color: #0B0D10;
   }
 }
 
