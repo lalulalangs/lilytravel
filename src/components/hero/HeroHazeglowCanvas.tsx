@@ -2,7 +2,7 @@
 
 import { Hazeglow, parseConfig } from "hazeglow";
 
-const HERO_HAZEGLOW_CONFIG = parseConfig({
+const RAW_HAZEGLOW_CONFIG = {
   version: 1,
   seed: 1727930562,
   shape: "blob",
@@ -27,12 +27,28 @@ const HERO_HAZEGLOW_CONFIG = parseConfig({
   effect: "glass",
   effectSize: 34,
   effectAmount: 0.51,
+} as const;
+
+const HERO_HAZEGLOW_CONFIG = parseConfig({ ...RAW_HAZEGLOW_CONFIG });
+
+const HERO_HAZEGLOW_STATIC_CONFIG = parseConfig({
+  ...RAW_HAZEGLOW_CONFIG,
+  motion: "none",
 });
 
-export default function HeroHazeglowCanvas() {
+interface HeroHazeglowCanvasProps {
+  staticFrame?: boolean;
+  onUnsupported?: () => void;
+}
+
+export default function HeroHazeglowCanvas({
+  staticFrame = false,
+  onUnsupported,
+}: HeroHazeglowCanvasProps) {
   return (
     <Hazeglow
-      config={HERO_HAZEGLOW_CONFIG}
+      config={staticFrame ? HERO_HAZEGLOW_STATIC_CONFIG : HERO_HAZEGLOW_CONFIG}
+      onUnsupported={onUnsupported}
       style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
     />
   );

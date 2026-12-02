@@ -135,7 +135,11 @@ export function SpokeLandingView({ locale, page }: SpokeLandingViewProps) {
               alt={page.imageAlt[locale]}
               fill
               preload
-              sizes="(max-width: 1023px) 92vw, 460px"
+              sizes={
+                page.kind === "tour"
+                  ? "(max-width: 639px) 92vw, 380px"
+                  : "(max-width: 1023px) 92vw, 460px"
+              }
               className="object-cover object-center"
             />
           </div>
