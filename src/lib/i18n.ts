@@ -73,7 +73,6 @@ export interface ServiceItem {
   title: string;
   tag: string;
   description: string;
-  placeholder: string;
 }
 
 export interface Dictionary {
@@ -200,7 +199,6 @@ export interface Dictionary {
     heroLine2: string;
     heroSubtitle: string;
     heroCta: string;
-    heroVisualPlaceholder: string;
     servicesHeading: string;
     servicesCta: string;
     serviceLinks: {
@@ -424,8 +422,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       heroSubtitle:
         "Rental mobil, antar-jemput Bandara Juanda, dan paket wisata.",
       heroCta: "Pesan via WhatsApp",
-      heroVisualPlaceholder:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
       servicesHeading: "Layanan untuk setiap kebutuhan kamu",
       servicesCta: "Chat Yuly",
       serviceLinks: {
@@ -439,8 +435,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           tag: "Harian / Bulanan",
           description:
             "Sewa harian, mingguan, sampai bulanan. Mau lepas kunci atau pakai sopir, tinggal pilih.",
-          placeholder:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
         {
           id: "airport",
@@ -448,8 +442,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           tag: "Bandara Juanda",
           description:
             "Jemput dan antar tepat waktu termasuk rute Bandara Juanda biar perjalananmu bebas terburu-buru.",
-          placeholder:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
         {
           id: "tour",
@@ -457,8 +449,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           tag: "Tour Bromo",
           description:
             "Liburan seru bareng keluarga atau rombongan, termasuk paket Tour Bromo yang praktis.",
-          placeholder:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
         {
           id: "business",
@@ -466,8 +456,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           tag: "Korporasi",
           description:
             "Armada nyaman dan terjadwal rapi buat agenda meeting maupun perjalanan dinas kamu.",
-          placeholder:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
       ],
       aboutStatement:
@@ -686,8 +674,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       heroSubtitle:
         "Car rental, Juanda Airport transfers, and tour packages.",
       heroCta: "Chat on WhatsApp",
-      heroVisualPlaceholder:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
       servicesHeading: "Services built for every trip",
       servicesCta: "Chat with Yuly",
       serviceLinks: {
@@ -701,8 +687,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           tag: "Daily / Monthly",
           description:
             "Rent by the day, week, or month, with a driver or self-drive, whatever fits your plan.",
-          placeholder:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
         {
           id: "airport",
@@ -710,8 +694,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           tag: "Juanda Route",
           description:
             "On-time airport pickups and drop-offs including Juanda Airport so you never have to rush.",
-          placeholder:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
         {
           id: "tour",
@@ -719,8 +701,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           tag: "Bromo Tour",
           description:
             "Easy, well-paced trips for families and groups, including Mount Bromo tours.",
-          placeholder:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
         {
           id: "business",
@@ -728,8 +708,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           tag: "Corporate",
           description:
             "Comfortable, punctual rides tailored for meetings and corporate travel.",
-          placeholder:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
       ],
       aboutStatement:

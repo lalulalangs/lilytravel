@@ -147,14 +147,12 @@ export default async function HomePage({
                   key={service.id}
                   className="w-[80%] max-w-[300px] shrink-0 snap-start gap-0 border border-border bg-card py-0 ring-0 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary/40 sm:w-auto sm:max-w-none sm:shrink"
                 >
-                  <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 border-b border-border bg-secondary px-5 text-center">
-                    <Icon className="size-7 text-primary" aria-hidden="true" />
-                    <p
+                  <div className="flex h-28 items-center justify-center border-b border-border bg-secondary/70 bg-[radial-gradient(circle_at_center,rgba(212,168,83,0.12),transparent_70%)]">
+                    <Icon
+                      className="size-10 fill-primary/35 text-primary"
+                      strokeWidth={1.75}
                       aria-hidden="true"
-                      className="text-sm leading-relaxed text-muted-foreground"
-                    >
-                      {service.placeholder}
-                    </p>
+                    />
                   </div>
 
                   <CardContent className="flex flex-1 flex-col justify-between gap-2.5 p-5">

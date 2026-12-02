@@ -61,8 +61,8 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
 
   const gridClassName =
     mode === "with-driver"
-      ? "mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
-      : "mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3";
+      ? "mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"
+      : "mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3";
 
   return (
     <div className="mt-8">
@@ -158,7 +158,8 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
             mode={mode}
             preloadImage={index < 3}
             showDriverHint
-            imageSizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 360px"
+            compactMobile
+            imageSizes="(max-width: 639px) 44vw, (max-width: 1023px) 46vw, 360px"
           />
         ))}
       </div>
