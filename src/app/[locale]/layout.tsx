@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { isValidLocale, LOCALES } from "@/lib/i18n";
@@ -10,10 +11,18 @@ import {
 import { buildBaseMetadata } from "@/lib/seo/metadata";
 import "../globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const geist = Geist({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-plus-jakarta",
+  variable: "--font-geist-sans",
+});
+
+const switzer = localFont({
+  src: "../fonts/Switzer-Medium.woff2",
+  weight: "500",
+  style: "normal",
+  display: "swap",
+  variable: "--font-switzer",
 });
 
 export function generateStaticParams() {
@@ -50,7 +59,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${plusJakartaSans.variable} h-full antialiased`}
+      className={`${geist.variable} ${switzer.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <JsonLd data={buildTravelAgencyJsonLd(locale)} />
