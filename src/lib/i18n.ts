@@ -102,21 +102,28 @@ export interface Dictionary {
     seeAllCta: string;
     previewNoteSelfDrive: string;
     previewNoteWithDriver: string;
+    previewNoteMotor: string;
     catalogHeading: string;
     catalogSubtitle: string;
     breadcrumbAria: string;
     serviceToggleAria: string;
+    vehicleTypeAria: string;
     categoryFilterAria: string;
     sortLabel: string;
     serviceModes: {
       "self-drive": string;
       "with-driver": string;
     };
+    vehicleTypes: {
+      car: string;
+      motorcycle: string;
+    };
     categories: {
       all: string;
       mpv: string;
       suv: string;
       "sedan-hatch": string;
+      motor: string;
     };
     sortOptions: {
       featured: string;
@@ -135,6 +142,7 @@ export interface Dictionary {
       withDriverFromPrefix: string;
       seatsUnit: string;
       luggageUnit: string;
+      helmetsUnit: string;
       bookCta: string;
       imageAltSuffix: string;
     };
@@ -273,22 +281,30 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         "Ini 4 pilihan terfavorit dari total 9 mobil lepas kunci yang siap kamu pakai.",
       previewNoteWithDriver:
         "Ini 4 paket populer dengan sopir. Mau pakai Fortuner, Camry, atau Lexus dengan sopir juga? Langsung tanya aja.",
+      previewNoteMotor:
+        "Pilihan motor lepas kunci yang praktis buat mobilitas harian.",
       catalogHeading: "Pilih armada yang pas buat rencana kamu",
       catalogSubtitle:
         "Mau lepas kunci atau ditemani sopir, semua gampang. Bisa untuk sewa harian, mingguan, bulanan, antar-jemput Bandara Juanda, sampai perjalanan bisnis.",
       breadcrumbAria: "Breadcrumb",
       serviceToggleAria: "Pilih jenis layanan sewa",
-      categoryFilterAria: "Filter kategori mobil",
+      vehicleTypeAria: "Pilih jenis kendaraan",
+      categoryFilterAria: "Filter kategori armada",
       sortLabel: "Urutkan harga",
       serviceModes: {
         "self-drive": "Lepas Kunci",
         "with-driver": "Dengan Sopir",
+      },
+      vehicleTypes: {
+        car: "Mobil",
+        motorcycle: "Motor",
       },
       categories: {
         all: "Semua",
         mpv: "MPV & Minivan",
         suv: "SUV",
         "sedan-hatch": "Sedan & Hatchback",
+        motor: "Motor",
       },
       sortOptions: {
         featured: "Urutan pilihan",
@@ -307,6 +323,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         withDriverFromPrefix: "Dengan sopir mulai",
         seatsUnit: "kursi",
         luggageUnit: "koper",
+        helmetsUnit: "helm",
         bookCta: "Tanya unit ini",
         imageAltSuffix: "Sewa mobil Sidoarjo di Lily Global Travel",
       },
@@ -525,22 +542,30 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         "Showing 4 popular picks from 9 self-drive cars ready to book.",
       previewNoteWithDriver:
         "Showing 4 popular with-driver options. Want a Fortuner, Camry, or Lexus with a driver? Just ask us.",
+      previewNoteMotor:
+        "Easy self-drive scooter option for quick daily rides around town.",
       catalogHeading: "Find the right car for your trip",
       catalogSubtitle:
         "Self-drive or with a driver, it's up to you. Available for daily, weekly, or monthly rentals, Juanda Airport transfers, and business trips.",
       breadcrumbAria: "Breadcrumb",
       serviceToggleAria: "Select rental service mode",
+      vehicleTypeAria: "Select vehicle type",
       categoryFilterAria: "Filter by vehicle category",
       sortLabel: "Sort by price",
       serviceModes: {
         "self-drive": "Self-Drive",
         "with-driver": "With Driver",
       },
+      vehicleTypes: {
+        car: "Car",
+        motorcycle: "Motor",
+      },
       categories: {
         all: "All",
         mpv: "MPV & Minivan",
         suv: "SUV",
         "sedan-hatch": "Sedan & Hatchback",
+        motor: "Motor",
       },
       sortOptions: {
         featured: "Featured order",
@@ -559,6 +584,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         withDriverFromPrefix: "With driver from",
         seatsUnit: "seats",
         luggageUnit: "bags",
+        helmetsUnit: "helmets",
         bookCta: "Ask about this car",
         imageAltSuffix: "Car rental in Sidoarjo by Lily Global Travel",
       },

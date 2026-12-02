@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { Bike, ChevronRight } from "lucide-react";
 import { FleetCard } from "@/components/fleet/FleetCard";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,6 +27,7 @@ const CATEGORY_BUCKETS: FleetCategoryBucket[] = [
   "mpv",
   "suv",
   "sedan-hatch",
+  "motor",
 ];
 
 export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
@@ -111,13 +112,16 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
                     role="radio"
                     aria-checked={active}
                     onClick={() => setCategory(bucket)}
-                    className={`h-9 rounded-full border px-3.5 text-sm font-medium transition-[border-color,background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-[border-color,background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       active
                         ? "border-primary bg-primary/15 text-primary"
                         : "border-border bg-card text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    {dict.fleet.categories[bucket]}
+                    {bucket === "motor" && (
+                      <Bike className="size-4 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>{dict.fleet.categories[bucket]}</span>
                   </button>
                 );
               })}

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Briefcase, ChevronRight, Settings2, Users } from "lucide-react";
+import { Briefcase, ChevronRight, Gauge, Settings2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -113,18 +113,49 @@ export function FleetCard({
                 : "gap-4 text-sm"
             )}
           >
-            <span className="inline-flex items-center gap-1 sm:gap-1.5">
-              <Users className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
-              <span>
-                {vehicle.seats} {dict.fleet.card.seatsUnit}
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-1 sm:gap-1.5">
-              <Briefcase className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
-              <span>
-                {vehicle.luggage} {dict.fleet.card.luggageUnit}
-              </span>
-            </span>
+            {vehicle.vehicleType === "motorcycle" ? (
+              <>
+                {vehicle.engineCc && (
+                  <span className="inline-flex items-center gap-1 sm:gap-1.5">
+                    <Gauge
+                      className="size-3.5 shrink-0 sm:size-4"
+                      aria-hidden="true"
+                    />
+                    <span>{vehicle.engineCc}</span>
+                  </span>
+                )}
+                {vehicle.helmets !== undefined && (
+                  <span>
+                    {vehicle.helmets} {dict.fleet.card.helmetsUnit}
+                  </span>
+                )}
+              </>
+            ) : (
+              <>
+                {vehicle.seats !== undefined && (
+                  <span className="inline-flex items-center gap-1 sm:gap-1.5">
+                    <Users
+                      className="size-3.5 shrink-0 sm:size-4"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {vehicle.seats} {dict.fleet.card.seatsUnit}
+                    </span>
+                  </span>
+                )}
+                {vehicle.luggage !== undefined && (
+                  <span className="inline-flex items-center gap-1 sm:gap-1.5">
+                    <Briefcase
+                      className="size-3.5 shrink-0 sm:size-4"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {vehicle.luggage} {dict.fleet.card.luggageUnit}
+                    </span>
+                  </span>
+                )}
+              </>
+            )}
           </div>
         </div>
 

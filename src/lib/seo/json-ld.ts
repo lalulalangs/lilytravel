@@ -148,10 +148,12 @@ export function buildFleetItemListJsonLd(locale: Locale): JsonLdObject {
         "@type": "ListItem",
         position: index + 1,
         item: {
-          "@type": "Car",
+          "@type": vehicle.vehicleType === "motorcycle" ? "Motorcycle" : "Car",
           name: vehicle.name,
           bodyType: vehicle.bodyType,
-          seatingCapacity: vehicle.seats,
+          ...(vehicle.seats !== undefined
+            ? { seatingCapacity: vehicle.seats }
+            : {}),
           vehicleTransmission: dict.fleet.transmissions[vehicle.transmission],
           image: toAbsoluteUrl(vehicle.imagePath),
           offers,

@@ -1,20 +1,29 @@
 import type { Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/seo/config";
 
+export type FleetVehicleType = "car" | "motorcycle";
 export type FleetServiceMode = "self-drive" | "with-driver";
-export type FleetCategoryBucket = "all" | "mpv" | "suv" | "sedan-hatch";
+export type FleetCategoryBucket =
+  | "all"
+  | "mpv"
+  | "suv"
+  | "sedan-hatch"
+  | "motor";
 export type FleetTransmission = "auto-manual" | "automatic" | "manual";
 export type FleetSortOption = "featured" | "price-asc" | "price-desc";
 
 export interface FleetVehicle {
   id: string;
+  vehicleType: FleetVehicleType;
   name: string;
   bodyType: string;
   categoryBucket: Exclude<FleetCategoryBucket, "all">;
   transmission: FleetTransmission;
   withDriverTransmission?: FleetTransmission;
-  seats: number;
-  luggage: number;
+  seats?: number;
+  luggage?: number;
+  engineCc?: string;
+  helmets?: number;
   selfDrivePriceIdr: number;
   withDriverPriceIdr: number | null;
   featured: boolean;
@@ -22,12 +31,13 @@ export interface FleetVehicle {
 }
 
 /**
- * Canonical 9-car fleet dataset (motorcycles excluded).
- * First 4 featured entries match the 4 vehicles priced for both self-drive and with-driver.
+ * Canonical 10-unit fleet dataset (9 cars + Honda Beat motorcycle).
+ * First 4 featured entries match the 4 cars priced for both self-drive and with-driver.
  */
 export const FLEET_VEHICLES: readonly FleetVehicle[] = [
   {
     id: "toyota-avanza",
+    vehicleType: "car",
     name: "Toyota Avanza",
     bodyType: "MPV",
     categoryBucket: "mpv",
@@ -42,6 +52,7 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
   },
   {
     id: "innova-reborn",
+    vehicleType: "car",
     name: "Innova Reborn",
     bodyType: "Minivan",
     categoryBucket: "mpv",
@@ -56,6 +67,7 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
   },
   {
     id: "innova-zenix",
+    vehicleType: "car",
     name: "Innova Zenix",
     bodyType: "MPV",
     categoryBucket: "mpv",
@@ -70,6 +82,7 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
   },
   {
     id: "alphard",
+    vehicleType: "car",
     name: "Alphard",
     bodyType: "Minivan",
     categoryBucket: "mpv",
@@ -83,6 +96,7 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
   },
   {
     id: "toyota-yaris",
+    vehicleType: "car",
     name: "Toyota Yaris",
     bodyType: "Hatchback",
     categoryBucket: "sedan-hatch",
@@ -96,6 +110,7 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
   },
   {
     id: "terios",
+    vehicleType: "car",
     name: "Terios",
     bodyType: "SUV",
     categoryBucket: "suv",
@@ -109,6 +124,7 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
   },
   {
     id: "toyota-fortuner",
+    vehicleType: "car",
     name: "Toyota Fortuner",
     bodyType: "SUV",
     categoryBucket: "suv",
@@ -122,6 +138,7 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
   },
   {
     id: "camry",
+    vehicleType: "car",
     name: "Camry",
     bodyType: "Sedan",
     categoryBucket: "sedan-hatch",
@@ -135,6 +152,7 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
   },
   {
     id: "lexus-nx-300",
+    vehicleType: "car",
     name: "Lexus NX - 300",
     bodyType: "SUV",
     categoryBucket: "suv",
@@ -145,6 +163,20 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     withDriverPriceIdr: null,
     featured: false,
     imagePath: "/images/fleet/lexus.webp",
+  },
+  {
+    id: "honda-beat",
+    vehicleType: "motorcycle",
+    name: "Honda Beat",
+    bodyType: "Scooter",
+    categoryBucket: "motor",
+    transmission: "automatic",
+    engineCc: "110cc",
+    helmets: 2,
+    selfDrivePriceIdr: 90000,
+    withDriverPriceIdr: null,
+    featured: false,
+    imagePath: "/images/fleet/beat.webp",
   },
 ];
 

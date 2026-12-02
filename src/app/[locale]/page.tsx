@@ -69,7 +69,6 @@ export default async function HomePage({
   }
 
   const dict = getDictionary(locale);
-  const featuredVehicles = FLEET_VEHICLES.filter((v) => v.featured);
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-background bg-[radial-gradient(ellipse_80%_450px_at_50%_0%,rgba(212,168,83,0.10),transparent_70%)] text-foreground">
@@ -107,11 +106,7 @@ export default async function HomePage({
         </section>
 
         {/* Fleet Preview */}
-        <FleetPreview
-          locale={locale}
-          vehicles={featuredVehicles}
-          totalCount={FLEET_VEHICLES.length}
-        />
+        <FleetPreview locale={locale} vehicles={FLEET_VEHICLES} />
 
         {/* Services */}
         <section
