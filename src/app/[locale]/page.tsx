@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   Briefcase,
@@ -13,15 +11,15 @@ import {
   Phone,
   Plane,
 } from "lucide-react";
+import { FleetPreview } from "@/components/fleet/FleetPreview";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import { FLEET_VEHICLES } from "@/lib/fleet";
 import {
   getDictionary,
   isValidLocale,
-  LOCALE_META,
-  LOCALES,
-  withLocalePath,
   type ServiceItem,
 } from "@/lib/i18n";
 import { siteConfig } from "@/lib/seo/config";
@@ -69,108 +67,49 @@ export default async function HomePage({
   }
 
   const dict = getDictionary(locale);
+  const featuredVehicles = FLEET_VEHICLES.filter((v) => v.featured);
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-background bg-[radial-gradient(ellipse_80%_450px_at_50%_0%,rgba(212,168,83,0.10),transparent_70%)] text-foreground">
-      {/* Header */}
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
-          <Link
-            href={withLocalePath(locale)}
-            className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Image
-              src={siteConfig.logoPath}
-              alt={dict.home.logoAlt}
-              width={150}
-              height={98}
-              priority
-              className="h-12 w-auto object-contain sm:h-14"
-            />
-          </Link>
+      <SiteHeader locale={locale} currentPath="" />
 
-          <div className="flex items-center gap-6">
-            <nav
-              aria-label="Primary"
-              className="hidden items-center gap-6 text-sm text-muted-foreground sm:flex"
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="mx-auto w-full max-w-6xl px-6 pt-10 pb-20 text-center sm:pt-14 sm:pb-24">
+          <h1 className="mx-auto max-w-3xl text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-foreground">
+            {dict.home.heroLine1}
+            <br />
+            {dict.home.heroLine2}
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+            {dict.home.heroSubtitle}
+          </p>
+
+          <div className="mt-8 flex justify-center">
+            <Button
+              asChild
+              size="lg"
+              className="h-11 rounded-full px-7 text-sm font-semibold"
             >
               <a
-                href="#services"
-                className="transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground"
+                href={siteConfig.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {dict.nav.services}
+                {dict.home.heroCta}
+                <ChevronRight className="size-4" />
               </a>
-              <a
-                href="#about"
-                className="transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground"
-              >
-                {dict.nav.about}
-              </a>
-              <a
-                href="#contact"
-                className="transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground"
-              >
-                {dict.nav.contact}
-              </a>
-            </nav>
-
-            <nav
-              aria-label={dict.nav.languageLabel}
-              className="flex items-center gap-1 rounded-full border border-border bg-card p-1 text-sm"
-            >
-              {LOCALES.map((targetLocale) => {
-                const active = targetLocale === locale;
-                return (
-                  <Link
-                    key={targetLocale}
-                    href={withLocalePath(targetLocale)}
-                    hrefLang={LOCALE_META[targetLocale].hreflang}
-                    aria-current={active ? "page" : undefined}
-                    className={`rounded-full px-3 py-1 font-medium transition-[color,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      active
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {LOCALE_META[targetLocale].shortLabel}
-                  </Link>
-                );
-              })}
-            </nav>
+            </Button>
           </div>
-        </header>
+        </section>
 
-        <main className="flex-1">
-          {/* Hero */}
-          <section className="mx-auto w-full max-w-6xl px-6 pt-10 pb-20 text-center sm:pt-14 sm:pb-24">
-            <h1 className="mx-auto max-w-3xl text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-foreground">
-              {dict.home.heroLine1}
-              <br />
-              {dict.home.heroLine2}
-            </h1>
-
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
-              {dict.home.heroSubtitle}
-            </p>
-
-            <div className="mt-8 flex justify-center">
-              <Button
-                asChild
-                size="lg"
-                className="h-11 rounded-full px-7 text-sm font-semibold"
-              >
-                <a
-                  href={siteConfig.contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {dict.home.heroCta}
-                  <ChevronRight className="size-4" />
-                </a>
-              </Button>
-            </div>
-
-            <div className="mx-auto"></div>
-          </section>
+        {/* Fleet Preview */}
+        <FleetPreview
+          locale={locale}
+          vehicles={featuredVehicles}
+          totalCount={FLEET_VEHICLES.length}
+        />
 
         {/* Services */}
         <section
@@ -330,19 +269,7 @@ export default async function HomePage({
         </section>
       </main>
 
-      <footer className="bg-card text-sm text-muted-foreground">
-        <Separator className="bg-border" />
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-2 px-6 py-6 sm:flex-row sm:items-center">
-          <p>
-            &copy; 2026 {siteConfig.name}, {siteConfig.legalName}.{" "}
-            {dict.home.footerNote}
-          </p>
-          <p>
-            {siteConfig.address.addressLocality},{" "}
-            {siteConfig.address.addressRegion}
-          </p>
-        </div>
-      </footer>
+      <SiteFooter locale={locale} />
     </div>
   );
 }

@@ -83,10 +83,66 @@ export interface Dictionary {
     keywords: string[];
   };
   nav: {
+    home: string;
+    fleet: string;
     services: string;
     about: string;
     contact: string;
     languageLabel: string;
+  };
+  fleet: {
+    seo: {
+      title: string;
+      description: string;
+      keywords: string[];
+    };
+    previewHeading: string;
+    previewSubtitle: string;
+    seeAllCta: string;
+    previewNoteSelfDrive: string;
+    previewNoteWithDriver: string;
+    catalogHeading: string;
+    catalogSubtitle: string;
+    breadcrumbAria: string;
+    serviceToggleAria: string;
+    categoryFilterAria: string;
+    sortLabel: string;
+    serviceModes: {
+      "self-drive": string;
+      "with-driver": string;
+    };
+    categories: {
+      all: string;
+      mpv: string;
+      suv: string;
+      "sedan-hatch": string;
+    };
+    sortOptions: {
+      featured: string;
+      "price-asc": string;
+      "price-desc": string;
+    };
+    transmissions: {
+      "auto-manual": string;
+      automatic: string;
+      manual: string;
+    };
+    card: {
+      startFrom: string;
+      perDay: string;
+      withDriverNote: string;
+      withDriverFromPrefix: string;
+      seatsUnit: string;
+      luggageUnit: string;
+      bookCta: string;
+      imageAltSuffix: string;
+    };
+    clarityTitle: string;
+    clarityPoints: string[];
+    inquiryTitle: string;
+    inquirySubtitle: string;
+    inquiryCta: string;
+    inquiryWhatsappText: string;
   };
   home: {
     logoAlt: string;
@@ -135,10 +191,85 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       ],
     },
     nav: {
+      home: "Beranda",
+      fleet: "Armada",
       services: "Layanan",
       about: "Tentang",
       contact: "Kontak",
       languageLabel: "Bahasa",
+    },
+    fleet: {
+      seo: {
+        title: "Daftar Armada & Harga Sewa Mobil | Lily Global Travel",
+        description:
+          "Lihat pilihan armada mobil Lily Global Travel di Waru, Sidoarjo mulai Rp 400.000/hari. Tersedia Avanza, Innova Reborn, Zenix, Fortuner, hingga Alphard lepas kunci atau dengan sopir.",
+        keywords: [
+          "daftar armada Lily Global Travel",
+          "harga sewa mobil Sidoarjo",
+          "sewa mobil lepas kunci Sidoarjo",
+          "sewa mobil dengan sopir Surabaya",
+          "sewa Innova Reborn Sidoarjo",
+          "sewa Alphard Surabaya",
+        ],
+      },
+      previewHeading: "Pilihan armada unggulan",
+      previewSubtitle:
+        "Unit mobil terawat siap pakai untuk kebutuhan lepas kunci maupun dengan sopir.",
+      seeAllCta: "Lihat semua armada",
+      previewNoteSelfDrive:
+        "Menampilkan 4 unit unggulan dari 9 pilihan mobil lepas kunci yang tersedia.",
+      previewNoteWithDriver:
+        "Menampilkan 4 paket dengan sopir. Unit lain seperti Fortuner, Camry, atau Lexus tersedia berdasarkan permintaan.",
+      catalogHeading: "Daftar armada dan harga sewa mobil",
+      catalogSubtitle:
+        "Pilih layanan lepas kunci atau dengan sopir untuk sewa harian, mingguan, bulanan, antar-jemput Bandara Juanda, hingga perjalanan bisnis.",
+      breadcrumbAria: "Breadcrumb",
+      serviceToggleAria: "Pilih jenis layanan sewa",
+      categoryFilterAria: "Filter kategori mobil",
+      sortLabel: "Urutkan harga",
+      serviceModes: {
+        "self-drive": "Lepas Kunci",
+        "with-driver": "Dengan Sopir",
+      },
+      categories: {
+        all: "Semua",
+        mpv: "MPV & Minivan",
+        suv: "SUV",
+        "sedan-hatch": "Sedan & Hatchback",
+      },
+      sortOptions: {
+        featured: "Urutan pilihan",
+        "price-asc": "Harga terendah",
+        "price-desc": "Harga tertinggi",
+      },
+      transmissions: {
+        "auto-manual": "Matic / Manual",
+        automatic: "Matic",
+        manual: "Manual",
+      },
+      card: {
+        startFrom: "Mulai dari",
+        perDay: "/ hari",
+        withDriverNote: "Dengan sopir",
+        withDriverFromPrefix: "Dengan sopir mulai",
+        seatsUnit: "kursi",
+        luggageUnit: "koper",
+        bookCta: "Pesan via WhatsApp",
+        imageAltSuffix: "Sewa mobil Sidoarjo di Lily Global Travel",
+      },
+      clarityTitle: "Informasi tarif dan pemesanan",
+      clarityPoints: [
+        "Tarif yang tertera merupakan harga mulai harian sebagai acuan awal.",
+        "Penawaran sewa mingguan, bulanan, antar-jemput Bandara Juanda, Tour Bromo, dan perjalanan bisnis dikonsultasikan langsung lewat WhatsApp.",
+        "Unit lain seperti Toyota Fortuner, Camry, Lexus NX - 300, Terios, dan Toyota Yaris juga dapat diatur dengan layanan sopir sesuai jadwal Anda.",
+      ],
+      inquiryTitle:
+        "Butuh sewa mingguan, antar-jemput Bandara Juanda, atau paket Tour Bromo?",
+      inquirySubtitle:
+        "Hubungi Yuly untuk cek ketersediaan unit terbaru dan estimasi tarif sesuai rute perjalanan Anda.",
+      inquiryCta: "Tanya Ketersediaan di WhatsApp",
+      inquiryWhatsappText:
+        "Halo Yuly (Lily Global Travel), saya ingin menanyakan ketersediaan unit mobil dan penawaran tarif sewa.",
     },
     home: {
       logoAlt: "Logo Lily Global Travel",
@@ -225,10 +356,85 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       ],
     },
     nav: {
+      home: "Home",
+      fleet: "Fleet",
       services: "Services",
       about: "About",
       contact: "Contact",
       languageLabel: "Language",
+    },
+    fleet: {
+      seo: {
+        title: "Car Fleet & Daily Rental Rates | Lily Global Travel",
+        description:
+          "Browse Lily Global Travel car rental fleet in Waru, Sidoarjo starting from Rp 400.000/day. Avanza, Innova Reborn, Zenix, Fortuner, and Alphard for self-drive or with driver.",
+        keywords: [
+          "Lily Global Travel car fleet",
+          "Sidoarjo car rental rates",
+          "Surabaya car rental",
+          "Juanda Airport car rental",
+          "Innova Reborn rental Surabaya",
+          "Alphard rental Sidoarjo",
+        ],
+      },
+      previewHeading: "Featured car fleet",
+      previewSubtitle:
+        "Well-maintained vehicles ready for self-drive or chauffeured journeys.",
+      seeAllCta: "View full fleet",
+      previewNoteSelfDrive:
+        "Showing 4 featured cars out of 9 self-drive vehicles available.",
+      previewNoteWithDriver:
+        "Showing 4 chauffeured options. Additional units like Fortuner, Camry, or Lexus are available with driver upon request.",
+      catalogHeading: "Car fleet and daily rental rates",
+      catalogSubtitle:
+        "Compare self-drive and with-driver vehicles for daily, weekly, or monthly rentals, Juanda Airport transfers, tours, and business trips.",
+      breadcrumbAria: "Breadcrumb",
+      serviceToggleAria: "Select rental service mode",
+      categoryFilterAria: "Filter by vehicle category",
+      sortLabel: "Sort by price",
+      serviceModes: {
+        "self-drive": "Self-Drive",
+        "with-driver": "With Driver",
+      },
+      categories: {
+        all: "All",
+        mpv: "MPV & Minivan",
+        suv: "SUV",
+        "sedan-hatch": "Sedan & Hatchback",
+      },
+      sortOptions: {
+        featured: "Featured order",
+        "price-asc": "Lowest price",
+        "price-desc": "Highest price",
+      },
+      transmissions: {
+        "auto-manual": "Auto / Manual",
+        automatic: "Automatic",
+        manual: "Manual",
+      },
+      card: {
+        startFrom: "Starting from",
+        perDay: "/ day",
+        withDriverNote: "With driver",
+        withDriverFromPrefix: "With driver from",
+        seatsUnit: "seats",
+        luggageUnit: "bags",
+        bookCta: "Book via WhatsApp",
+        imageAltSuffix: "Car rental in Sidoarjo by Lily Global Travel",
+      },
+      clarityTitle: "Pricing and booking notes",
+      clarityPoints: [
+        "Displayed rates are indicative daily starting prices.",
+        "Weekly or monthly rentals, Juanda Airport transfers, Mount Bromo tours, and corporate bookings are quoted directly via WhatsApp.",
+        "Other vehicles including Toyota Fortuner, Camry, Lexus NX - 300, Terios, and Toyota Yaris can also be arranged with a driver by request.",
+      ],
+      inquiryTitle:
+        "Need weekly rental rates, Juanda Airport pickup, or a Mount Bromo tour?",
+      inquirySubtitle:
+        "Message Yuly on WhatsApp to confirm live vehicle availability and custom itinerary pricing.",
+      inquiryCta: "Ask Availability on WhatsApp",
+      inquiryWhatsappText:
+        "Hello Yuly (Lily Global Travel), I would like to ask about car availability and rental pricing.",
     },
     home: {
       logoAlt: "Lily Global Travel Logo",

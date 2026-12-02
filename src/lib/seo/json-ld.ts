@@ -1,3 +1,4 @@
+import { FLEET_VEHICLES } from "@/lib/fleet";
 import {
   getDictionary,
   LOCALE_META,
@@ -92,5 +93,69 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): JsonLdObject {
       name: item.name,
       item: toAbsoluteUrl(item.path),
     })),
+  };
+}
+
+export function buildFleetItemListJsonLd(locale: Locale): JsonLdObject {
+  const dict = getDictionary(locale);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: dict.fleet.catalogHeading,
+    description: dict.fleet.seo.description,
+    url: toAbsoluteUrl(withLocalePath(locale, "/armada")),
+    numberOfItems: FLEET_VEHICLES.length,
+    itemListElement: FLEET_VEHICLES.map((vehicle, index) => {
+      const offers = [
+        {
+          "@type": "Offer",
+          name: dict.fleet.serviceModes["self-drive"],
+          priceCurrency: "IDR",
+          price: vehicle.selfDrivePriceIdr,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: vehicle.selfDrivePriceIdr,
+            priceCurrency: "IDR",
+            unitCode: "DAY",
+          },
+          offeredBy: {
+            "@id": ORGANIZATION_ID,
+          },
+        },
+      ];
+
+      if (vehicle.withDriverPriceIdr !== null) {
+        offers.push({
+          "@type": "Offer",
+          name: dict.fleet.serviceModes["with-driver"],
+          priceCurrency: "IDR",
+          price: vehicle.withDriverPriceIdr,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: vehicle.withDriverPriceIdr,
+            priceCurrency: "IDR",
+            unitCode: "DAY",
+          },
+          offeredBy: {
+            "@id": ORGANIZATION_ID,
+          },
+        });
+      }
+
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Car",
+          name: vehicle.name,
+          bodyType: vehicle.bodyType,
+          seatingCapacity: vehicle.seats,
+          vehicleTransmission: dict.fleet.transmissions[vehicle.transmission],
+          image: toAbsoluteUrl(vehicle.imagePath),
+          offers,
+        },
+      };
+    }),
   };
 }

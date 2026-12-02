@@ -58,4 +58,10 @@ export const staticRoutes: StaticRouteEntry[] = [
     priority: 1.0,
     lastModified: "2026-12-01",
   },
+  {
+    path: "/armada",
+    changeFrequency: "weekly",
+    priority: 0.9,
+    lastModified: "2026-12-02",
+  },
 ];
