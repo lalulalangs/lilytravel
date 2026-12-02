@@ -80,8 +80,8 @@ export default async function HomePage({
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="mx-auto w-full max-w-6xl px-6 pt-10 pb-20 text-center sm:pt-14 sm:pb-24">
-          <h1 className="mx-auto max-w-3xl text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-foreground">
+        <section className="mx-auto w-full max-w-6xl px-6 pt-8 pb-12 text-center sm:pt-12 sm:pb-16">
+          <h1 className="mx-auto max-w-4xl text-[clamp(2.5rem,6vw,5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-foreground">
             {dict.home.heroLine1}
             <br />
             {dict.home.heroLine2}
@@ -138,7 +138,7 @@ export default async function HomePage({
             </Button>
           </div>
 
-          <div className="mt-8 -mx-6 flex gap-4 overflow-x-auto px-6 pb-2 snap-x snap-mandatory sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+          <div className="mt-8 -mx-6 flex gap-4 overflow-x-auto px-6 pb-2 snap-x snap-mandatory scroll-pl-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
             {dict.home.services.map((service) => {
               const Icon = SERVICE_ICONS[service.id];
               return (
@@ -219,7 +219,7 @@ export default async function HomePage({
                 >
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-5 text-left select-none [&::-webkit-details-marker]:hidden focus-visible:rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <div>
-                      <span className="block text-xs font-medium text-primary">
+                      <span className="block text-sm font-medium text-primary">
                         {item.category}
                       </span>
                       <span className="mt-1 block text-base font-semibold leading-snug text-foreground">

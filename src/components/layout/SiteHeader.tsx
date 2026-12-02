@@ -44,7 +44,7 @@ export function SiteHeader({ locale, currentPath = "" }: SiteHeaderProps) {
           <Link
             href={fleetPath}
             aria-current={isFleetActive ? "page" : undefined}
-            className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-[color,border-color,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`inline-flex min-h-10 items-center rounded-full border px-3.5 py-2 text-sm font-medium transition-[color,border-color,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isFleetActive
                 ? "border-primary/50 bg-primary/15 text-primary"
                 : "border-border bg-card text-foreground hover:border-primary/40"
@@ -55,7 +55,7 @@ export function SiteHeader({ locale, currentPath = "" }: SiteHeaderProps) {
           <Link
             href={toursPath}
             aria-current={isToursActive ? "page" : undefined}
-            className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-[color,border-color,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`inline-flex min-h-10 items-center rounded-full border px-3.5 py-2 text-sm font-medium transition-[color,border-color,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isToursActive
                 ? "border-primary/50 bg-primary/15 text-primary"
                 : "border-border bg-card text-foreground hover:border-primary/40"
@@ -122,7 +122,7 @@ export function SiteHeader({ locale, currentPath = "" }: SiteHeaderProps) {
                 href={withLocalePath(targetLocale, currentPath)}
                 hrefLang={LOCALE_META[targetLocale].hreflang}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-2.5 py-1 font-medium transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-3 ${
+                className={`inline-flex min-h-9 items-center rounded-full px-3 py-1.5 font-medium transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   active
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground"

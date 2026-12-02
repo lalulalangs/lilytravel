@@ -50,27 +50,16 @@ export function FleetCard({
       )}
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-[#E5E7EB]">
-        <span
-          className={cn(
-            "absolute z-10 rounded-full border border-white/10 bg-[#0B0D10]/80 font-medium text-[#F3F4F6] backdrop-blur-sm",
-            compactMobile
-              ? "top-2 left-2 px-2 py-0.5 text-xs sm:top-3 sm:left-3 sm:px-3 sm:py-1 sm:text-sm"
-              : "top-3 left-3 px-3 py-1 text-sm"
-          )}
-        >
-          {vehicle.bodyType}
-        </span>
-
         {isEv && (
           <span
             className={cn(
-              "absolute z-10 inline-flex items-center gap-1 rounded-full bg-sky-500/95 font-medium text-white shadow-sm backdrop-blur-sm",
+              "absolute z-10 inline-flex items-center gap-1 rounded-full bg-sky-400 font-semibold text-[#0B0D10] shadow-sm",
               compactMobile
-                ? "top-2 right-2 px-2 py-0.5 text-xs sm:top-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-sm"
+                ? "top-2 right-2 px-2 py-0.5 text-[13px] sm:top-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-sm"
                 : "top-3 right-3 px-2.5 py-1 text-sm"
             )}
           >
-            <Zap className="size-3 shrink-0 fill-current sm:size-3.5" aria-hidden="true" />
+            <Zap className="size-3.5 shrink-0 fill-current" aria-hidden="true" />
             <span>EV</span>
           </span>
         )}
@@ -110,12 +99,22 @@ export function FleetCard({
             {vehicle.name}
           </h3>
 
+          <p
+            className={cn(
+              "font-medium",
+              isEv ? "text-sky-400" : "text-muted-foreground",
+              compactMobile ? "text-[13px] sm:text-sm" : "text-sm"
+            )}
+          >
+            {vehicle.bodyType}
+          </p>
+
           {transmissionLabel && (
             <div
               className={cn(
                 "flex items-center gap-1.5",
                 isEv ? "text-sky-400" : "text-muted-foreground",
-                compactMobile ? "text-xs sm:gap-2 sm:text-sm" : "gap-2 text-sm"
+                compactMobile ? "text-[13px] sm:gap-2 sm:text-sm" : "gap-2 text-sm"
               )}
             >
               {isEv ? (
@@ -137,7 +136,7 @@ export function FleetCard({
             className={cn(
               "flex flex-wrap items-center text-muted-foreground",
               compactMobile
-                ? "gap-x-2.5 gap-y-1 text-xs sm:gap-x-4 sm:text-sm"
+                ? "gap-x-2.5 gap-y-1 text-[13px] sm:gap-x-4 sm:text-sm"
                 : "gap-4 text-sm"
             )}
           >
@@ -181,7 +180,7 @@ export function FleetCard({
                 <p
                   className={cn(
                     "text-muted-foreground",
-                    compactMobile ? "text-xs sm:text-sm" : "text-sm"
+                    compactMobile ? "text-[13px] sm:text-sm" : "text-sm"
                   )}
                 >
                   {dict.fleet.card.startFrom}
@@ -198,7 +197,7 @@ export function FleetCard({
                   <span
                     className={cn(
                       "font-normal text-muted-foreground",
-                      compactMobile ? "text-xs sm:text-sm" : "text-sm"
+                      compactMobile ? "text-[13px] sm:text-sm" : "text-sm"
                     )}
                   >
                     {dict.fleet.card.perDay}
@@ -210,7 +209,7 @@ export function FleetCard({
                 <p
                   className={cn(
                     "text-muted-foreground",
-                    compactMobile ? "text-xs sm:text-sm" : "text-sm"
+                    compactMobile ? "text-[13px] sm:text-sm" : "text-sm"
                   )}
                 >
                   {mode === "with-driver"
@@ -220,7 +219,7 @@ export function FleetCard({
                 <p
                   className={cn(
                     "mt-1 font-semibold text-foreground",
-                    compactMobile ? "text-sm sm:text-lg" : "text-lg"
+                    compactMobile ? "text-sm sm:text-base" : "text-base"
                   )}
                 >
                   {dict.fleet.card.priceInquiryValue}
@@ -235,7 +234,7 @@ export function FleetCard({
             className={cn(
               "w-full rounded-full border-border bg-secondary/60 font-medium text-foreground transition-[background-color,border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary hover:bg-primary hover:text-primary-foreground",
               compactMobile
-                ? "h-9 px-2.5 text-xs sm:h-10 sm:px-4 sm:text-sm"
+                ? "h-9 px-2.5 text-[13px] sm:h-10 sm:px-4 sm:text-sm"
                 : "h-10 text-sm"
             )}
           >

@@ -69,7 +69,7 @@ export function TourDestinationCatalog({
         <div
           role="radiogroup"
           aria-label={dict.tours.regionFilterAria}
-          className="flex flex-wrap items-center gap-2"
+          className="flex items-center gap-1 overflow-x-auto border-b border-border pb-px [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {REGION_FILTERS.map((filterKey) => {
             const active = region === filterKey;
@@ -84,10 +84,10 @@ export function TourDestinationCatalog({
                 role="radio"
                 aria-checked={active}
                 onClick={() => handleRegionChange(filterKey)}
-                className={`h-9 rounded-full border px-3.5 text-sm font-medium transition-[border-color,background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`shrink-0 whitespace-nowrap border-b-2 px-3.5 py-2.5 text-sm font-medium transition-[border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   active
-                    ? "border-primary bg-primary/15 text-primary"
-                    : "border-border bg-card text-muted-foreground hover:text-foreground"
+                    ? "border-primary text-primary"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {dict.tours.regions[filterKey]} ({count})

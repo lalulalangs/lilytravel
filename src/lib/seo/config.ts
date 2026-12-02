@@ -9,7 +9,7 @@ export const siteConfig = {
   legalName: "CV Lily Global Group",
   shortName: "Lily Travel",
   url: rawSiteUrl.replace(/\/+$/, ""),
-  logoPath: "/logo.png",
+  logoPath: "/logo.webp",
   iconPath: "/icon.webp",
   defaultLocale: DEFAULT_LOCALE,
   locales: LOCALES,

@@ -72,76 +72,36 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
 
   return (
     <div className="mt-8">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <div
-            role="radiogroup"
-            aria-label={dict.fleet.serviceToggleAria}
-            className="inline-flex w-full rounded-full border border-border bg-card p-1 sm:w-auto"
-          >
-            {SERVICE_MODES.map((serviceMode) => {
-              const active = mode === serviceMode;
-              const count =
-                serviceMode === "self-drive" ? selfDriveCount : withDriverCount;
-              return (
-                <button
-                  key={serviceMode}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => handleModeChange(serviceMode)}
-                  className={`min-h-9 flex-1 rounded-full px-4 py-1.5 text-sm font-medium transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:flex-initial ${
-                    active
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {dict.fleet.serviceModes[serviceMode]} ({count})
-                </button>
-              );
-            })}
-          </div>
-
-          <div
-            role="radiogroup"
-            aria-label={dict.fleet.categoryFilterAria}
-            className="flex flex-wrap items-center gap-2"
-          >
-            {categoryBuckets.map((bucket) => {
-              const active = category === bucket;
-              const isEvBucket = bucket === "ev";
-              return (
-                <button
-                  key={bucket}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => setCategory(bucket)}
-                  className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-[border-color,background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    active
-                      ? isEvBucket
-                        ? "border-sky-400 bg-sky-500/15 text-sky-400"
-                        : "border-primary bg-primary/15 text-primary"
-                      : "border-border bg-card text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {isEvBucket && (
-                    <Zap
-                      className="size-3.5 shrink-0 fill-current text-sky-400"
-                      aria-hidden="true"
-                    />
-                  )}
-                  {bucket === "motor" && (
-                    <Bike className="size-4 shrink-0" aria-hidden="true" />
-                  )}
-                  <span>{dict.fleet.categories[bucket]}</span>
-                </button>
-              );
-            })}
-          </div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          role="radiogroup"
+          aria-label={dict.fleet.serviceToggleAria}
+          className="inline-flex w-full rounded-full border border-border bg-card p-1 sm:w-auto"
+        >
+          {SERVICE_MODES.map((serviceMode) => {
+            const active = mode === serviceMode;
+            const count =
+              serviceMode === "self-drive" ? selfDriveCount : withDriverCount;
+            return (
+              <button
+                key={serviceMode}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => handleModeChange(serviceMode)}
+                className={`min-h-9 flex-1 rounded-full px-4 py-1.5 text-sm font-medium transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:flex-initial ${
+                  active
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {dict.fleet.serviceModes[serviceMode]} ({count})
+              </button>
+            );
+          })}
         </div>
 
-        <div className="flex items-center gap-2 self-start lg:self-auto">
+        <div className="flex items-center gap-2 self-start sm:self-auto">
           <label
             htmlFor="fleet-sort-select"
             className="text-sm text-muted-foreground"
@@ -152,7 +112,7 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
             id="fleet-sort-select"
             value={sort}
             onChange={(e) => setSort(e.target.value as FleetSortOption)}
-            className="h-10 rounded-full border border-border bg-card px-4 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-10 rounded-full border border-muted-foreground/45 bg-card px-4 text-sm text-foreground transition-[border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="featured">{dict.fleet.sortOptions.featured}</option>
             <option value="price-asc">
@@ -163,6 +123,44 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
             </option>
           </select>
         </div>
+      </div>
+
+      <div
+        role="radiogroup"
+        aria-label={dict.fleet.categoryFilterAria}
+        className="mt-4 flex items-center gap-1 overflow-x-auto border-b border-border pb-px [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {categoryBuckets.map((bucket) => {
+          const active = category === bucket;
+          const isEvBucket = bucket === "ev";
+          return (
+            <button
+              key={bucket}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => setCategory(bucket)}
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3.5 py-2.5 text-sm font-medium transition-[border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                active
+                  ? isEvBucket
+                    ? "border-sky-400 text-sky-400"
+                    : "border-primary text-primary"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {isEvBucket && (
+                <Zap
+                  className="size-3.5 shrink-0 fill-current text-sky-400"
+                  aria-hidden="true"
+                />
+              )}
+              {bucket === "motor" && (
+                <Bike className="size-4 shrink-0" aria-hidden="true" />
+              )}
+              <span>{dict.fleet.categories[bucket]}</span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
@@ -181,15 +179,27 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
 
       <section
         aria-labelledby="pricing-clarity-heading"
-        className="mt-12 rounded-xl border border-border bg-card p-6"
+        className="mt-14 grid grid-cols-1 gap-6 border-t border-border pt-12 md:grid-cols-[1fr_1.6fr] md:gap-10"
       >
-        <h2
-          id="pricing-clarity-heading"
-          className="text-base font-semibold text-foreground"
-        >
-          {dict.fleet.clarityTitle}
-        </h2>
-        <ul className="mt-3 space-y-2 text-base leading-relaxed text-muted-foreground">
+        <div className="space-y-3">
+          <h2
+            id="pricing-clarity-heading"
+            className="text-2xl font-semibold tracking-[-0.02em] text-foreground"
+          >
+            {dict.fleet.clarityTitle}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            {dict.fleet.toursCrossLinkPrompt}{" "}
+            <Link
+              href={withLocalePath(locale, "/paket-wisata")}
+              className="font-medium text-primary hover:underline"
+            >
+              {dict.fleet.toursCrossLinkLabel}
+            </Link>
+          </p>
+        </div>
+
+        <ul className="space-y-3 text-base leading-relaxed text-muted-foreground">
           {dict.fleet.clarityPoints.map((point) => (
             <li key={point} className="flex items-start gap-2.5">
               <span
@@ -202,9 +212,9 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
         </ul>
       </section>
 
-      <section className="mt-6 flex flex-col items-start justify-between gap-5 rounded-xl border border-border bg-secondary/40 p-6 sm:flex-row sm:items-center">
-        <div className="max-w-2xl space-y-1.5">
-          <h2 className="text-base font-semibold text-foreground">
+      <section className="mt-12 flex flex-col items-start justify-between gap-5 border-t border-border pt-12 sm:flex-row sm:items-center">
+        <div className="max-w-2xl space-y-2">
+          <h2 className="text-2xl font-semibold tracking-[-0.02em] text-foreground">
             {dict.fleet.inquiryTitle}
           </h2>
           <p className="text-base text-muted-foreground">
@@ -212,29 +222,16 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
           </p>
         </div>
 
-        <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="h-11 rounded-full border-border bg-transparent px-6 text-sm font-medium text-foreground hover:bg-secondary"
-          >
-            <Link href={withLocalePath(locale, "/paket-wisata")}>
-              <span>{dict.nav.tours}</span>
-              <ChevronRight className="size-4" aria-hidden="true" />
-            </Link>
-          </Button>
-          <Button
-            asChild
-            size="lg"
-            className="h-11 rounded-full px-6 text-sm font-semibold"
-          >
-            <a href={inquiryHref} target="_blank" rel="noopener noreferrer">
-              <span>{dict.fleet.inquiryCta}</span>
-              <ChevronRight className="size-4" aria-hidden="true" />
-            </a>
-          </Button>
-        </div>
+        <Button
+          asChild
+          size="lg"
+          className="h-11 shrink-0 rounded-full px-6 text-sm font-semibold"
+        >
+          <a href={inquiryHref} target="_blank" rel="noopener noreferrer">
+            <span>{dict.fleet.inquiryCta}</span>
+            <ChevronRight className="size-4" aria-hidden="true" />
+          </a>
+        </Button>
       </section>
     </div>
   );

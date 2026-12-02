@@ -126,7 +126,7 @@ export function CustomTripBuilder({ locale }: CustomTripBuilderProps) {
                   onChange={(e) =>
                     setDuration(e.target.value as CustomDurationKey)
                   }
-                  className="mt-2 h-11 w-full rounded-lg border border-border bg-background px-3.5 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="mt-2 h-11 w-full rounded-lg border border-muted-foreground/45 bg-background px-3.5 text-sm text-foreground transition-[border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {CUSTOM_DURATIONS.map((dur) => (
                     <option key={dur} value={dur}>
@@ -149,7 +149,7 @@ export function CustomTripBuilder({ locale }: CustomTripBuilderProps) {
                   onChange={(e) =>
                     setGroupSize(e.target.value as CustomGroupSizeKey)
                   }
-                  className="mt-2 h-11 w-full rounded-lg border border-border bg-background px-3.5 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="mt-2 h-11 w-full rounded-lg border border-muted-foreground/45 bg-background px-3.5 text-sm text-foreground transition-[border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {CUSTOM_GROUP_SIZES.map((size) => (
                     <option key={size} value={size}>
@@ -170,7 +170,7 @@ export function CustomTripBuilder({ locale }: CustomTripBuilderProps) {
                   id="custom-trip-pickup"
                   value={pickup}
                   onChange={(e) => setPickup(e.target.value as CustomPickupKey)}
-                  className="mt-2 h-11 w-full rounded-lg border border-border bg-background px-3.5 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="mt-2 h-11 w-full rounded-lg border border-muted-foreground/45 bg-background px-3.5 text-sm text-foreground transition-[border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {CUSTOM_PICKUPS.map((loc) => (
                     <option key={loc} value={loc}>

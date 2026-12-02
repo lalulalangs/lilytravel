@@ -158,6 +158,8 @@ export interface Dictionary {
     };
     clarityTitle: string;
     clarityPoints: string[];
+    toursCrossLinkPrompt: string;
+    toursCrossLinkLabel: string;
     inquiryTitle: string;
     inquirySubtitle: string;
     inquiryCta: string;
@@ -358,6 +360,8 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         "Untuk unit yang belum tercantum harga, layanan dengan sopir, sewa mingguan, bulanan, jemput Bandara Juanda, atau Tour Bromo, langsung ngobrol lewat WhatsApp.",
         "Tersedia juga pilihan mobil listrik (Denza D9 & BYD M6) dan minibus rombongan (Toyota Hiace & Isuzu Elf) sesuai jadwal kamu.",
       ],
+      toursCrossLinkPrompt: "Sekalian cari paket wisata Bromo atau kota lainnya?",
+      toursCrossLinkLabel: "Lihat paket wisata",
       inquiryTitle:
         "Butuh sewa mingguan, jemput di Bandara Juanda, atau paket Tour Bromo?",
       inquirySubtitle:
@@ -673,6 +677,9 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         "For units without a listed price, with-driver bookings, weekly/monthly rentals, Juanda Airport pickup, or Mount Bromo tours, chat with us on WhatsApp.",
         "Electric vehicles (Denza D9 & BYD M6) and group minibuses (Toyota Hiace & Isuzu Elf) are also available to arrange for your schedule.",
       ],
+      toursCrossLinkPrompt:
+        "Also looking for Mount Bromo or regional tour packages?",
+      toursCrossLinkLabel: "Explore tour packages",
       inquiryTitle:
         "Need weekly rates, Juanda Airport pickup, or a Mount Bromo tour?",
       inquirySubtitle:

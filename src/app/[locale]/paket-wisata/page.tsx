@@ -125,7 +125,7 @@ export default async function PaketWisataPage({
                 {dict.tours.bromo.subtitle}
               </p>
 
-              <ul className="grid grid-cols-1 gap-3 pt-1 text-sm text-muted-foreground sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-3 pt-1 text-base text-muted-foreground sm:grid-cols-2">
                 {dict.tours.bromo.highlights.map((item, idx) => {
                   const Icon =
                     idx === 0

@@ -53,7 +53,7 @@ export default async function ArmadaPage({
   const fleetPath = withLocalePath(locale, "/armada");
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-background bg-[radial-gradient(ellipse_80%_420px_at_50%_0%,rgba(212,168,83,0.09),transparent_70%)] text-foreground">
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: dict.nav.home, path: homePath },
@@ -82,7 +82,7 @@ export default async function ArmadaPage({
         </nav>
 
         <header className="mt-4 max-w-3xl">
-          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.08]">
+          <h1 className="text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-foreground">
             {dict.fleet.catalogHeading}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">

@@ -48,14 +48,9 @@ export default async function OpenGraphImage({
           <div
             style={{
               display: "flex",
-              padding: "10px 20px",
-              borderRadius: "9999px",
-              border: "1px solid #262B36",
-              background: "#14171D",
               color: "#D4A853",
-              fontSize: "20px",
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
+              fontSize: "22px",
+              fontWeight: 600,
             }}
           >
             {siteConfig.legalName}
