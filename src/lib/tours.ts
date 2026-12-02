@@ -2,11 +2,8 @@ import { formatIdr } from "@/lib/fleet";
 import type { Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/seo/config";
 
-export type TourPackageIcon = "map-pin" | "sun" | "calendar" | "users";
-
 export interface TourPackageItem {
   id: string;
-  icon: TourPackageIcon;
   category: string;
   seats: number;
   unitInfo: string;
@@ -20,7 +17,6 @@ export interface TourPackageItem {
 export const STANDARD_TOUR_PACKAGES: readonly TourPackageItem[] = [
   {
     id: "tour-city",
-    icon: "map-pin",
     category: "City Tour",
     seats: 6,
     unitInfo: "Avanza",
@@ -35,7 +31,6 @@ export const STANDARD_TOUR_PACKAGES: readonly TourPackageItem[] = [
   },
   {
     id: "tour-fullday",
-    icon: "sun",
     category: "Full Day",
     seats: 6,
     unitInfo: "Innova Reborn",
@@ -50,7 +45,6 @@ export const STANDARD_TOUR_PACKAGES: readonly TourPackageItem[] = [
   },
   {
     id: "tour-2d1n",
-    icon: "calendar",
     category: "Overnight",
     seats: 6,
     unitInfo: "Innova Zenix",
@@ -65,7 +59,6 @@ export const STANDARD_TOUR_PACKAGES: readonly TourPackageItem[] = [
   },
   {
     id: "tour-group",
-    icon: "users",
     category: "Group Tour",
     seats: 14,
     unitInfo: "Toyota Hiace",

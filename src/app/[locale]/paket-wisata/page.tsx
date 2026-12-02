@@ -1,15 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  CalendarDays,
-  Car,
-  ChevronRight,
-  Clock,
-  MapPin,
-  Sun,
-  Users,
-} from "lucide-react";
+import { Car, ChevronRight, Clock, MapPin, Users } from "lucide-react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -27,15 +19,7 @@ import {
   buildBromoWhatsappUrl,
   buildTourWhatsappUrl,
   STANDARD_TOUR_PACKAGES,
-  type TourPackageIcon,
 } from "@/lib/tours";
-
-const TOUR_ICONS: Record<TourPackageIcon, typeof MapPin> = {
-  "map-pin": MapPin,
-  sun: Sun,
-  calendar: CalendarDays,
-  users: Users,
-};
 
 export async function generateMetadata({
   params,
@@ -77,7 +61,7 @@ export default async function PaketWisataPage({
   const bromoWhatsappHref = buildBromoWhatsappUrl(locale);
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-background bg-[radial-gradient(ellipse_80%_420px_at_50%_0%,rgba(212,168,83,0.09),transparent_70%)] text-foreground">
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: dict.nav.home, path: homePath },
@@ -88,43 +72,41 @@ export default async function PaketWisataPage({
 
       <SiteHeader locale={locale} currentPath="/paket-wisata" />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-6 pt-6 pb-20 sm:pt-10 sm:pb-24">
-        <nav
-          aria-label={dict.fleet.breadcrumbAria}
-          className="flex items-center gap-2 text-sm text-muted-foreground"
-        >
-          <Link
-            href={homePath}
-            className="transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground"
+      <main className="flex-1">
+        <div className="mx-auto w-full max-w-6xl px-6 pt-6 pb-12 sm:pt-10 sm:pb-16">
+          <nav
+            aria-label={dict.fleet.breadcrumbAria}
+            className="flex items-center gap-2 text-sm text-muted-foreground"
           >
-            {dict.nav.home}
-          </Link>
-          <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
-          <span aria-current="page" className="font-medium text-foreground">
-            {dict.nav.tours}
-          </span>
-        </nav>
+            <Link
+              href={homePath}
+              className="transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground"
+            >
+              {dict.nav.home}
+            </Link>
+            <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
+            <span aria-current="page" className="font-medium text-foreground">
+              {dict.nav.tours}
+            </span>
+          </nav>
 
-        <header className="mt-4 max-w-3xl">
-          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.08]">
-            {dict.tours.pageHeading}
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            {dict.tours.pageSubtitle}
-          </p>
-        </header>
+          <header className="mt-4 max-w-3xl">
+            <h1 className="text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-foreground">
+              {dict.tours.pageHeading}
+            </h1>
+            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
+              {dict.tours.pageSubtitle}
+            </p>
+          </header>
+        </div>
 
-        {/* Featured Mount Bromo Spotlight */}
+        {/* Mount Bromo Editorial Band */}
         <section
           aria-labelledby="bromo-tour-heading"
-          className="relative mt-8 overflow-hidden rounded-2xl border border-primary/35 bg-card bg-[radial-gradient(ellipse_70%_90%_at_90%_0%,rgba(212,168,83,0.12),transparent_65%)] p-6 sm:p-8"
+          className="border-y border-border bg-card bg-[radial-gradient(ellipse_60%_90%_at_90%_0%,rgba(212,168,83,0.10),transparent_65%)] py-14 sm:py-16"
         >
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-8">
+          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-6 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-10">
             <div className="space-y-4">
-              <span className="inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-                {dict.tours.bromo.badge}
-              </span>
-
               <h2
                 id="bromo-tour-heading"
                 className="text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl"
@@ -159,7 +141,7 @@ export default async function PaketWisataPage({
               </ul>
             </div>
 
-            <div className="flex flex-col gap-4 rounded-xl border border-border bg-secondary/40 p-5">
+            <div className="flex flex-col gap-4 border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
               <div>
                 <p className="text-sm text-muted-foreground">
                   {dict.tours.bromo.priceLabel}
@@ -200,7 +182,7 @@ export default async function PaketWisataPage({
         {/* Standard Tour Packages Grid */}
         <section
           aria-labelledby="standard-tours-heading"
-          className="mt-14"
+          className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20"
         >
           <div>
             <h2
@@ -214,27 +196,21 @@ export default async function PaketWisataPage({
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STANDARD_TOUR_PACKAGES.map((pkg) => {
-              const Icon = TOUR_ICONS[pkg.icon];
               const whatsappHref = buildTourWhatsappUrl(pkg, locale);
 
               return (
                 <Card
                   key={pkg.id}
-                  className="flex flex-col gap-0 rounded-xl border border-border bg-card p-5 ring-0 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary/40"
+                  className="flex flex-col gap-0 rounded-xl border border-border bg-card p-6 ring-0 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary/40"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="flex size-10 items-center justify-center rounded-lg border border-border bg-secondary text-primary">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <span className="rounded-full border border-border bg-secondary/50 px-3 py-1 text-sm font-medium text-foreground">
-                      {pkg.category}
-                    </span>
-                  </div>
-
-                  <CardContent className="mt-4 flex flex-1 flex-col justify-between gap-4 px-0">
+                  <CardContent className="flex flex-1 flex-col justify-between gap-5 p-0">
                     <div className="space-y-2.5">
+                      <p className="text-sm font-medium text-primary">
+                        {pkg.category}
+                      </p>
+
                       <h3 className="text-base font-semibold leading-snug text-foreground">
                         {pkg.name[locale]}
                       </h3>
@@ -303,18 +279,30 @@ export default async function PaketWisataPage({
         {/* Interactive Custom Trip Builder */}
         <CustomTripBuilder locale={locale} />
 
-        {/* Transparency & Fleet Cross-Link */}
+        {/* Focused Reading Strip: Transparency & Fleet Cross-Link */}
         <section
           aria-labelledby="tours-clarity-heading"
-          className="mt-8 rounded-xl border border-border bg-card p-6"
+          className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 px-6 py-16 md:grid-cols-[1fr_1.6fr] md:gap-10"
         >
-          <h2
-            id="tours-clarity-heading"
-            className="text-base font-semibold text-foreground"
-          >
-            {dict.tours.clarityTitle}
-          </h2>
-          <ul className="mt-3 space-y-2 text-base leading-relaxed text-muted-foreground">
+          <div className="space-y-3">
+            <h2
+              id="tours-clarity-heading"
+              className="text-2xl font-semibold tracking-[-0.02em] text-foreground"
+            >
+              {dict.tours.clarityTitle}
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              {dict.tours.fleetCrossLinkPrompt}{" "}
+              <Link
+                href={withLocalePath(locale, "/armada")}
+                className="font-medium text-primary hover:underline"
+              >
+                {dict.tours.fleetCrossLinkLabel}
+              </Link>
+            </p>
+          </div>
+
+          <ul className="space-y-3 text-base leading-relaxed text-muted-foreground">
             {dict.tours.clarityPoints.map((point) => (
               <li key={point} className="flex items-start gap-2.5">
                 <span
@@ -325,15 +313,6 @@ export default async function PaketWisataPage({
               </li>
             ))}
           </ul>
-          <p className="mt-4 border-t border-border pt-4 text-sm text-muted-foreground">
-            {dict.tours.fleetCrossLinkPrompt}{" "}
-            <Link
-              href={withLocalePath(locale, "/armada")}
-              className="font-medium text-primary hover:underline"
-            >
-              {dict.tours.fleetCrossLinkLabel}
-            </Link>
-          </p>
         </section>
       </main>
 

@@ -155,7 +155,6 @@ export interface Dictionary {
     pageHeading: string;
     pageSubtitle: string;
     bromo: {
-      badge: string;
       title: string;
       subtitle: string;
       highlights: string[];
@@ -347,7 +346,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       pageSubtitle:
         "Pilihan perjalanan private dari Waru, Sidoarjo, Surabaya, dan Bandara Juanda. Pilih paket siap jalan atau susun rute Custom Trip Anda sendiri.",
       bromo: {
-        badge: "Paket Unggulan · Private Trip",
         title: "Paket Tour Bromo",
         subtitle:
           "Perjalanan private menuju Gunung Bromo dengan penjemputan langsung dari Sidoarjo, Surabaya, atau Bandara Juanda.",
@@ -610,7 +608,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       pageSubtitle:
         "Private tours departing from Waru, Sidoarjo, Surabaya, and Juanda Airport. Choose a ready-made package or build your own Custom Trip.",
       bromo: {
-        badge: "Featured · Private Trip",
         title: "Mount Bromo Tour Package",
         subtitle:
           "Private Mount Bromo trip with direct pickup from Sidoarjo, Surabaya, or Juanda International Airport.",
