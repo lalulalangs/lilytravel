@@ -42,7 +42,17 @@ export function buildTravelAgencyJsonLd(locale: Locale): JsonLdObject {
       email: siteConfig.contact.email,
       availableLanguage,
     },
-    areaServed: ["Sidoarjo", "Surabaya", "Jawa Timur"],
+    areaServed: [
+      "Surabaya",
+      "Sidoarjo",
+      "Malang",
+      "Batu",
+      "Jawa Timur",
+      "Bali",
+      "DI Yogyakarta",
+      "Jawa Tengah",
+      "Jawa Barat",
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.streetAddress,
@@ -197,5 +207,65 @@ export function buildFaqPageJsonLd(locale: Locale): JsonLdObject {
         text: item.answer,
       },
     })),
+  };
+}
+
+export function buildSpokeFaqJsonLd(
+  faqs: { question: string; answer: string }[]
+): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function buildSpokeOfferingJsonLd({
+  kind,
+  name,
+  description,
+  placeName,
+  imagePath,
+}: {
+  kind: "rental" | "tour";
+  name: string;
+  description: string;
+  placeName: string;
+  imagePath: string;
+}): JsonLdObject {
+  if (kind === "tour") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "TouristTrip",
+      name,
+      description,
+      image: toAbsoluteUrl(imagePath),
+      provider: {
+        "@id": ORGANIZATION_ID,
+      },
+      itinerary: {
+        "@type": "Place",
+        name: placeName,
+      },
+    };
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: name,
+    description,
+    areaServed: placeName,
+    image: toAbsoluteUrl(imagePath),
+    provider: {
+      "@id": ORGANIZATION_ID,
+    },
   };
 }

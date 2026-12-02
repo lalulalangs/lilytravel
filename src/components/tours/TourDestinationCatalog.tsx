@@ -2,15 +2,26 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, withLocalePath, type Locale } from "@/lib/i18n";
 import {
   buildTourWhatsappUrl,
   type TourDestination,
   type TourRegion,
 } from "@/lib/tours";
+
+const SPOKE_SLUG_MAP: Record<string, string> = {
+  bromo: "bromo",
+  ijen: "ijen",
+  bali: "bali",
+  karimunjawa: "karimunjawa",
+  yogyakarta: "jogja",
+  bandung: "bandung",
+  dieng: "dieng",
+};
 
 type RegionFilter = "all" | TourRegion;
 
@@ -126,7 +137,19 @@ export function TourDestinationCatalog({
                     {dict.tours.regions[dest.region]}
                   </p>
                   <h3 className="text-base font-semibold leading-snug text-foreground">
-                    {name}
+                    {SPOKE_SLUG_MAP[dest.id] ? (
+                      <Link
+                        href={withLocalePath(
+                          locale,
+                          `/paket-wisata/${SPOKE_SLUG_MAP[dest.id]}`
+                        )}
+                        className="transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-primary"
+                      >
+                        {name}
+                      </Link>
+                    ) : (
+                      name
+                    )}
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {dest.description[locale]}
