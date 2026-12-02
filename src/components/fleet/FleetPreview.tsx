@@ -15,11 +15,16 @@ import { getDictionary, withLocalePath, type Locale } from "@/lib/i18n";
 interface FleetPreviewProps {
   locale: Locale;
   vehicles: readonly FleetVehicle[];
+  totalCount?: number;
 }
 
 const SERVICE_MODES: FleetServiceMode[] = ["self-drive", "with-driver"];
 
-export function FleetPreview({ locale, vehicles }: FleetPreviewProps) {
+export function FleetPreview({
+  locale,
+  vehicles,
+  totalCount,
+}: FleetPreviewProps) {
   const dict = getDictionary(locale);
   const [mode, setMode] = useState<FleetServiceMode>("self-drive");
   const [vehicleType, setVehicleType] = useState<FleetVehicleType>("car");
@@ -170,7 +175,7 @@ export function FleetPreview({ locale, vehicles }: FleetPreviewProps) {
         >
           <Link href={withLocalePath(locale, "/armada")}>
             <span>
-              {dict.fleet.seeAllCta} ({vehicles.length})
+              {dict.fleet.seeAllCta} ({totalCount ?? vehicles.length})
             </span>
             <ChevronRight className="size-4" aria-hidden="true" />
           </Link>
