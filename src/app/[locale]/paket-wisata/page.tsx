@@ -94,7 +94,7 @@ export default async function PaketWisataPage({
             <h1 className="text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-foreground">
               {dict.tours.pageHeading}
             </h1>
-            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
               {dict.tours.pageSubtitle}
             </p>
           </header>
@@ -114,7 +114,7 @@ export default async function PaketWisataPage({
                 {dict.tours.bromo.title}
               </h2>
 
-              <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground">
+              <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {dict.tours.bromo.subtitle}
               </p>
 
@@ -191,7 +191,7 @@ export default async function PaketWisataPage({
             >
               {dict.tours.standardHeading}
             </h2>
-            <p className="mt-2 max-w-[60ch] text-base text-muted-foreground">
+            <p className="mt-2 max-w-[60ch] text-base text-muted-foreground sm:text-lg">
               {dict.tours.standardSubtitle}
             </p>
           </div>

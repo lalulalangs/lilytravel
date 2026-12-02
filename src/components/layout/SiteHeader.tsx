@@ -108,12 +108,6 @@ export function SiteHeader({ locale, currentPath = "" }: SiteHeaderProps) {
           >
             {dict.nav.about}
           </Link>
-          <Link
-            href={`${homePath}#contact`}
-            className="transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground"
-          >
-            {dict.nav.contact}
-          </Link>
         </nav>
 
         <nav

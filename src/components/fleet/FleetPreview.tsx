@@ -44,7 +44,7 @@ export function FleetPreview({
           >
             {dict.fleet.previewHeading}
           </h2>
-          <p className="mt-2 max-w-[60ch] text-base text-muted-foreground">
+          <p className="mt-2 max-w-[60ch] text-base text-muted-foreground sm:text-lg">
             {dict.fleet.previewSubtitle}
           </p>
         </div>

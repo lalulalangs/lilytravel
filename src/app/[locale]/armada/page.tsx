@@ -85,7 +85,7 @@ export default async function ArmadaPage({
           <h1 className="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.08]">
             {dict.fleet.catalogHeading}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             {dict.fleet.catalogSubtitle}
           </p>
         </header>

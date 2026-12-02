@@ -73,7 +73,7 @@ export function CustomTripBuilder({ locale }: CustomTripBuilderProps) {
           >
             {copy.heading}
           </h2>
-          <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
             {copy.subtitle}
           </p>
         </div>

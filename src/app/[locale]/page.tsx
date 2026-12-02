@@ -84,7 +84,7 @@ export default async function HomePage({
             {dict.home.heroLine2}
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {dict.home.heroSubtitle}
           </p>
 
