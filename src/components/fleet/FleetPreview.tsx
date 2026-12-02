@@ -44,7 +44,7 @@ export function FleetPreview({ locale, vehicles }: FleetPreviewProps) {
 
   const displayedVehicles = vehicles.filter((vehicle) => {
     if (mode === "with-driver") {
-      return vehicle.featured && vehicle.withDriverPriceIdr !== null;
+      return vehicle.featured && vehicle.vehicleType === "car";
     }
     if (vehicleType === "motorcycle") {
       return vehicle.vehicleType === "motorcycle";

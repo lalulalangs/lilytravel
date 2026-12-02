@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Bike, ChevronRight } from "lucide-react";
+import { Bike, ChevronRight, Zap } from "lucide-react";
 import { FleetCard } from "@/components/fleet/FleetCard";
 import { Button } from "@/components/ui/button";
 import {
   filterAndSortFleet,
-  getVehiclePrice,
   type FleetCategoryBucket,
   type FleetServiceMode,
   type FleetSortOption,
@@ -22,12 +21,22 @@ interface FleetCatalogProps {
 }
 
 const SERVICE_MODES: FleetServiceMode[] = ["self-drive", "with-driver"];
-const CATEGORY_BUCKETS: FleetCategoryBucket[] = [
+const ALL_CATEGORIES: FleetCategoryBucket[] = [
   "all",
   "mpv",
+  "ev",
   "suv",
-  "sedan-hatch",
+  "hatchback",
+  "minibus",
   "motor",
+];
+const CAR_CATEGORIES: FleetCategoryBucket[] = [
+  "all",
+  "mpv",
+  "ev",
+  "suv",
+  "hatchback",
+  "minibus",
 ];
 
 export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
@@ -36,11 +45,9 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
   const [category, setCategory] = useState<FleetCategoryBucket>("all");
   const [sort, setSort] = useState<FleetSortOption>("featured");
 
-  const selfDriveCount = vehicles.filter(
-    (v) => getVehiclePrice(v, "self-drive") !== null
-  ).length;
+  const selfDriveCount = vehicles.length;
   const withDriverCount = vehicles.filter(
-    (v) => getVehiclePrice(v, "with-driver") !== null
+    (v) => v.vehicleType === "car"
   ).length;
 
   const visibleVehicles = filterAndSortFleet(vehicles, {
@@ -51,19 +58,17 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
 
   const handleModeChange = (nextMode: FleetServiceMode) => {
     setMode(nextMode);
-    if (nextMode === "with-driver") {
+    if (nextMode === "with-driver" && category === "motor") {
       setCategory("all");
     }
   };
 
+  const categoryBuckets =
+    mode === "with-driver" ? CAR_CATEGORIES : ALL_CATEGORIES;
+
   const inquiryHref = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
     dict.fleet.inquiryWhatsappText
   )}`;
-
-  const gridClassName =
-    mode === "with-driver"
-      ? "mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"
-      : "mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3";
 
   return (
     <div className="mt-8">
@@ -97,36 +102,43 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
             })}
           </div>
 
-          {mode === "self-drive" && (
-            <div
-              role="radiogroup"
-              aria-label={dict.fleet.categoryFilterAria}
-              className="flex flex-wrap items-center gap-2"
-            >
-              {CATEGORY_BUCKETS.map((bucket) => {
-                const active = category === bucket;
-                return (
-                  <button
-                    key={bucket}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => setCategory(bucket)}
-                    className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-[border-color,background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      active
-                        ? "border-primary bg-primary/15 text-primary"
-                        : "border-border bg-card text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {bucket === "motor" && (
-                      <Bike className="size-4 shrink-0" aria-hidden="true" />
-                    )}
-                    <span>{dict.fleet.categories[bucket]}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          <div
+            role="radiogroup"
+            aria-label={dict.fleet.categoryFilterAria}
+            className="flex flex-wrap items-center gap-2"
+          >
+            {categoryBuckets.map((bucket) => {
+              const active = category === bucket;
+              const isEvBucket = bucket === "ev";
+              return (
+                <button
+                  key={bucket}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setCategory(bucket)}
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-[border-color,background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    active
+                      ? isEvBucket
+                        ? "border-sky-400 bg-sky-500/15 text-sky-400"
+                        : "border-primary bg-primary/15 text-primary"
+                      : "border-border bg-card text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {isEvBucket && (
+                    <Zap
+                      className="size-3.5 shrink-0 fill-current text-sky-400"
+                      aria-hidden="true"
+                    />
+                  )}
+                  {bucket === "motor" && (
+                    <Bike className="size-4 shrink-0" aria-hidden="true" />
+                  )}
+                  <span>{dict.fleet.categories[bucket]}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="flex items-center gap-2 self-start lg:self-auto">
@@ -153,7 +165,7 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
         </div>
       </div>
 
-      <div className={gridClassName}>
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {visibleVehicles.map((vehicle, index) => (
           <FleetCard
             key={vehicle.id}
@@ -161,7 +173,6 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
             locale={locale}
             mode={mode}
             preloadImage={index < 3}
-            showDriverHint
             compactMobile
             imageSizes="(max-width: 639px) 44vw, (max-width: 1023px) 46vw, 360px"
           />
@@ -201,7 +212,7 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center shrink-0">
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
           <Button
             asChild
             variant="outline"

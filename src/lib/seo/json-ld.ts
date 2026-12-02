@@ -108,41 +108,24 @@ export function buildFleetItemListJsonLd(locale: Locale): JsonLdObject {
     url: toAbsoluteUrl(withLocalePath(locale, "/armada")),
     numberOfItems: FLEET_VEHICLES.length,
     itemListElement: FLEET_VEHICLES.map((vehicle, index) => {
-      const offers = [
-        {
-          "@type": "Offer",
-          name: dict.fleet.serviceModes["self-drive"],
-          priceCurrency: "IDR",
-          price: vehicle.selfDrivePriceIdr,
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: vehicle.selfDrivePriceIdr,
-            priceCurrency: "IDR",
-            unitCode: "DAY",
-          },
-          offeredBy: {
-            "@id": ORGANIZATION_ID,
-          },
-        },
-      ];
-
-      if (vehicle.withDriverPriceIdr !== null) {
-        offers.push({
-          "@type": "Offer",
-          name: dict.fleet.serviceModes["with-driver"],
-          priceCurrency: "IDR",
-          price: vehicle.withDriverPriceIdr,
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: vehicle.withDriverPriceIdr,
-            priceCurrency: "IDR",
-            unitCode: "DAY",
-          },
-          offeredBy: {
-            "@id": ORGANIZATION_ID,
-          },
-        });
-      }
+      const offer =
+        vehicle.priceIdr !== null
+          ? {
+              "@type": "Offer",
+              name: dict.fleet.serviceModes["self-drive"],
+              priceCurrency: "IDR",
+              price: vehicle.priceIdr,
+              priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                price: vehicle.priceIdr,
+                priceCurrency: "IDR",
+                unitCode: "DAY",
+              },
+              offeredBy: {
+                "@id": ORGANIZATION_ID,
+              },
+            }
+          : undefined;
 
       return {
         "@type": "ListItem",
@@ -151,12 +134,16 @@ export function buildFleetItemListJsonLd(locale: Locale): JsonLdObject {
           "@type": vehicle.vehicleType === "motorcycle" ? "Motorcycle" : "Car",
           name: vehicle.name,
           bodyType: vehicle.bodyType,
-          ...(vehicle.seats !== undefined
-            ? { seatingCapacity: vehicle.seats }
+          seatingCapacity: vehicle.seats,
+          ...(vehicle.transmission !== null
+            ? {
+                vehicleTransmission:
+                  dict.fleet.transmissions[vehicle.transmission],
+              }
             : {}),
-          vehicleTransmission: dict.fleet.transmissions[vehicle.transmission],
+          ...(vehicle.isElectric ? { fuelType: "Electric" } : {}),
           image: toAbsoluteUrl(vehicle.imagePath),
-          offers,
+          ...(offer ? { offers: offer } : {}),
         },
       };
     }),

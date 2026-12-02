@@ -6,10 +6,12 @@ export type FleetServiceMode = "self-drive" | "with-driver";
 export type FleetCategoryBucket =
   | "all"
   | "mpv"
+  | "ev"
   | "suv"
-  | "sedan-hatch"
+  | "hatchback"
+  | "minibus"
   | "motor";
-export type FleetTransmission = "auto-manual" | "automatic" | "manual";
+export type FleetTransmission = "automatic" | "manual" | "ev";
 export type FleetSortOption = "featured" | "price-asc" | "price-desc";
 
 export interface FleetVehicle {
@@ -18,109 +20,219 @@ export interface FleetVehicle {
   name: string;
   bodyType: string;
   categoryBucket: Exclude<FleetCategoryBucket, "all">;
-  transmission: FleetTransmission;
-  withDriverTransmission?: FleetTransmission;
-  seats?: number;
-  luggage?: number;
+  transmission: FleetTransmission | null;
+  seats: number;
   engineCc?: string;
   helmets?: number;
-  selfDrivePriceIdr: number;
-  withDriverPriceIdr: number | null;
+  isElectric?: boolean;
+  priceIdr: number | null;
   featured: boolean;
   imagePath: string;
+  sourceImageName: string;
 }
 
 /**
- * Canonical 10-unit fleet dataset (9 cars + Honda Beat motorcycle).
- * First 4 featured entries match the 4 cars priced for both self-drive and with-driver.
+ * Canonical 23-unit fleet dataset (20 cars + 3 motorcycles including preserved Honda Beat).
+ * Featured 4 units appear on the homepage preview.
  */
 export const FLEET_VEHICLES: readonly FleetVehicle[] = [
   {
-    id: "toyota-avanza",
+    id: "avanza-fwd-matic",
     vehicleType: "car",
-    name: "Toyota Avanza",
+    name: "Avanza FWD Matic",
     bodyType: "MPV",
     categoryBucket: "mpv",
-    transmission: "auto-manual",
-    withDriverTransmission: "automatic",
+    transmission: "automatic",
     seats: 7,
-    luggage: 2,
-    selfDrivePriceIdr: 400000,
-    withDriverPriceIdr: 650000,
+    priceIdr: 400000,
     featured: true,
-    imagePath: "/images/fleet/avanza.webp",
+    imagePath: "/images/fleet/Avanza-FWD-Matic.webp",
+    sourceImageName: "Avanza-FWD-Matic.jpg",
+  },
+  {
+    id: "grand-avanza-new-matic",
+    vehicleType: "car",
+    name: "Grand Avanza New Matic",
+    bodyType: "MPV",
+    categoryBucket: "mpv",
+    transmission: "automatic",
+    seats: 7,
+    priceIdr: 350000,
+    featured: false,
+    imagePath: "/images/fleet/Toyota-Grand-New-Avanza-Matic.webp",
+    sourceImageName: "Toyota-Grand-New-Avanza-Matic.jpg",
+  },
+  {
+    id: "xenia-matic",
+    vehicleType: "car",
+    name: "Xenia Matic",
+    bodyType: "MPV",
+    categoryBucket: "mpv",
+    transmission: "automatic",
+    seats: 7,
+    priceIdr: 350000,
+    featured: false,
+    imagePath: "/images/fleet/Daihatsu-Xenia-Matic.webp",
+    sourceImageName: "Daihatsu-Xenia-Matic.jpg",
+  },
+  {
+    id: "mobilio-matic",
+    vehicleType: "car",
+    name: "Mobilio Matic",
+    bodyType: "MPV",
+    categoryBucket: "mpv",
+    transmission: "automatic",
+    seats: 7,
+    priceIdr: 350000,
+    featured: false,
+    imagePath: "/images/fleet/Honda-Mobilio-Matic.webp",
+    sourceImageName: "Honda-Mobilio-Matic.jpg",
+  },
+  {
+    id: "brio",
+    vehicleType: "car",
+    name: "Brio",
+    bodyType: "Hatchback",
+    categoryBucket: "hatchback",
+    transmission: null,
+    seats: 5,
+    priceIdr: 350000,
+    featured: false,
+    imagePath: "/images/fleet/Honda-Brio-RS.webp",
+    sourceImageName: "Honda-Brio-RS.jpg",
+  },
+  {
+    id: "ertiga-mt",
+    vehicleType: "car",
+    name: "Ertiga MT",
+    bodyType: "MPV",
+    categoryBucket: "mpv",
+    transmission: "manual",
+    seats: 7,
+    priceIdr: 350000,
+    featured: false,
+    imagePath: "/images/fleet/Suzuki-Ertiga-MT.webp",
+    sourceImageName: "Suzuki-Ertiga-MT.jpg",
+  },
+  {
+    id: "xpander-at",
+    vehicleType: "car",
+    name: "Xpander AT",
+    bodyType: "MPV",
+    categoryBucket: "mpv",
+    transmission: "automatic",
+    seats: 7,
+    priceIdr: 450000,
+    featured: false,
+    imagePath: "/images/fleet/Mitsubishi-Xpander-AT.webp",
+    sourceImageName: "Mitsubishi-Xpander-AT.jpg",
+  },
+  {
+    id: "new-yaris-at",
+    vehicleType: "car",
+    name: "New Yaris AT",
+    bodyType: "Hatchback",
+    categoryBucket: "hatchback",
+    transmission: "automatic",
+    seats: 5,
+    priceIdr: 400000,
+    featured: false,
+    imagePath: "/images/fleet/Toyota-New-Yaris-AT.webp",
+    sourceImageName: "Toyota-New-Yaris-AT.jpg",
   },
   {
     id: "innova-reborn",
     vehicleType: "car",
     name: "Innova Reborn",
-    bodyType: "Minivan",
-    categoryBucket: "mpv",
-    transmission: "manual",
-    withDriverTransmission: "automatic",
-    seats: 7,
-    luggage: 3,
-    selfDrivePriceIdr: 550000,
-    withDriverPriceIdr: 850000,
-    featured: true,
-    imagePath: "/images/fleet/reborn.webp",
-  },
-  {
-    id: "innova-zenix",
-    vehicleType: "car",
-    name: "Innova Zenix",
     bodyType: "MPV",
     categoryBucket: "mpv",
-    transmission: "auto-manual",
-    withDriverTransmission: "automatic",
+    transmission: null,
     seats: 7,
-    luggage: 3,
-    selfDrivePriceIdr: 750000,
-    withDriverPriceIdr: 1050000,
+    priceIdr: 550000,
     featured: true,
-    imagePath: "/images/fleet/zenix.webp",
+    imagePath: "/images/fleet/Toyota-Kijang-Innova-Reborn.webp",
+    sourceImageName: "Toyota-Kijang-Innova-Reborn.jpg",
   },
   {
-    id: "alphard",
+    id: "zenix-g-biasa",
     vehicleType: "car",
-    name: "Alphard",
-    bodyType: "Minivan",
+    name: "Zenix G Biasa",
+    bodyType: "MPV",
     categoryBucket: "mpv",
     transmission: "automatic",
     seats: 7,
-    luggage: 4,
-    selfDrivePriceIdr: 1850000,
-    withDriverPriceIdr: 2250000,
-    featured: true,
-    imagePath: "/images/fleet/alphard.webp",
-  },
-  {
-    id: "toyota-yaris",
-    vehicleType: "car",
-    name: "Toyota Yaris",
-    bodyType: "Hatchback",
-    categoryBucket: "sedan-hatch",
-    transmission: "auto-manual",
-    seats: 5,
-    luggage: 2,
-    selfDrivePriceIdr: 450000,
-    withDriverPriceIdr: null,
+    priceIdr: 600000,
     featured: false,
-    imagePath: "/images/fleet/yaris.webp",
+    imagePath: "/images/fleet/Toyota-Kijang-Innova-Zenix-G-Gasoline.webp",
+    sourceImageName: "Toyota-Kijang-Innova-Zenix-G-Gasoline.jpg",
   },
   {
-    id: "terios",
+    id: "zenix-g-hybrid",
     vehicleType: "car",
-    name: "Terios",
-    bodyType: "SUV",
-    categoryBucket: "suv",
-    transmission: "auto-manual",
+    name: "Zenix G Hybrid",
+    bodyType: "MPV",
+    categoryBucket: "mpv",
+    transmission: "automatic",
     seats: 7,
-    luggage: 2,
-    selfDrivePriceIdr: 450000,
-    withDriverPriceIdr: null,
+    priceIdr: 700000,
+    featured: true,
+    imagePath: "/images/fleet/Toyota-Kijang-Innova-Zenix-G-Hybrid.webp",
+    sourceImageName: "Toyota-Kijang-Innova-Zenix-G-Hybrid.jpg",
+  },
+  {
+    id: "zenix-q",
+    vehicleType: "car",
+    name: "Zenix Q",
+    bodyType: "MPV",
+    categoryBucket: "mpv",
+    transmission: "automatic",
+    seats: 7,
+    priceIdr: null,
     featured: false,
-    imagePath: "/images/fleet/terios.webp",
+    // shortcut: no dedicated Zenix Q file in asset-lily, reusing Zenix G Hybrid image until dedicated photo is supplied
+    imagePath: "/images/fleet/Toyota-Kijang-Innova-Zenix-G-Hybrid.webp",
+    sourceImageName: "Toyota-Kijang-Innova-Zenix-G-Hybrid.jpg",
+  },
+  {
+    id: "denza-d9",
+    vehicleType: "car",
+    name: "Denza D9",
+    bodyType: "Electric MPV",
+    categoryBucket: "ev",
+    transmission: "ev",
+    seats: 7,
+    isElectric: true,
+    priceIdr: null,
+    featured: true,
+    imagePath: "/images/fleet/Denza-D9.webp",
+    sourceImageName: "Denza-D9.jpg",
+  },
+  {
+    id: "byd-m6",
+    vehicleType: "car",
+    name: "BYD M6",
+    bodyType: "Electric MPV",
+    categoryBucket: "ev",
+    transmission: "ev",
+    seats: 7,
+    isElectric: true,
+    priceIdr: null,
+    featured: false,
+    imagePath: "/images/fleet/BYD-M6.webp",
+    sourceImageName: "BYD-M6.jpg",
+  },
+  {
+    id: "toyota-alphard-hybrid",
+    vehicleType: "car",
+    name: "Toyota Alphard Hybrid",
+    bodyType: "Luxury MPV",
+    categoryBucket: "mpv",
+    transmission: "automatic",
+    seats: 7,
+    priceIdr: null,
+    featured: false,
+    imagePath: "/images/fleet/Alphard-Hybrid-Luxury-FC.webp",
+    sourceImageName: "Alphard-Hybrid-Luxury-FC.jpg",
   },
   {
     id: "toyota-fortuner",
@@ -128,41 +240,64 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     name: "Toyota Fortuner",
     bodyType: "SUV",
     categoryBucket: "suv",
-    transmission: "automatic",
+    transmission: null,
     seats: 7,
-    luggage: 3,
-    selfDrivePriceIdr: 1150000,
-    withDriverPriceIdr: null,
+    priceIdr: null,
     featured: false,
-    imagePath: "/images/fleet/fortuner.webp",
+    imagePath: "/images/fleet/Fortuner-GR-Sport.webp",
+    sourceImageName: "Fortuner-GR-Sport.jpg",
   },
   {
-    id: "camry",
+    id: "mitsubishi-pajero-sport",
     vehicleType: "car",
-    name: "Camry",
-    bodyType: "Sedan",
-    categoryBucket: "sedan-hatch",
-    transmission: "automatic",
-    seats: 5,
-    luggage: 3,
-    selfDrivePriceIdr: 1250000,
-    withDriverPriceIdr: null,
-    featured: false,
-    imagePath: "/images/fleet/camry.webp",
-  },
-  {
-    id: "lexus-nx-300",
-    vehicleType: "car",
-    name: "Lexus NX - 300",
+    name: "Mitsubishi Pajero Sport",
     bodyType: "SUV",
     categoryBucket: "suv",
-    transmission: "automatic",
-    seats: 5,
-    luggage: 3,
-    selfDrivePriceIdr: 1650000,
-    withDriverPriceIdr: null,
+    transmission: null,
+    seats: 7,
+    priceIdr: null,
     featured: false,
-    imagePath: "/images/fleet/lexus.webp",
+    imagePath: "/images/fleet/Pajero-Sport.webp",
+    sourceImageName: "Pajero-Sport.jpg",
+  },
+  {
+    id: "hyundai-stargazer",
+    vehicleType: "car",
+    name: "Hyundai Stargazer",
+    bodyType: "MPV",
+    categoryBucket: "mpv",
+    transmission: null,
+    seats: 7,
+    priceIdr: null,
+    featured: false,
+    imagePath: "/images/fleet/Hyundai-Stargazer.webp",
+    sourceImageName: "Hyundai-Stargazer.jpg",
+  },
+  {
+    id: "isuzu-elf",
+    vehicleType: "car",
+    name: "Isuzu Elf",
+    bodyType: "Minibus",
+    categoryBucket: "minibus",
+    transmission: "manual",
+    seats: 19,
+    priceIdr: null,
+    featured: false,
+    imagePath: "/images/fleet/Isuzu-Elf.webp",
+    sourceImageName: "Isuzu-Elf.jpg",
+  },
+  {
+    id: "toyota-hiace",
+    vehicleType: "car",
+    name: "Toyota Hiace",
+    bodyType: "Minibus",
+    categoryBucket: "minibus",
+    transmission: "manual",
+    seats: 15,
+    priceIdr: null,
+    featured: false,
+    imagePath: "/images/fleet/Hiace-Commuter.webp",
+    sourceImageName: "Hiace-Commuter.jpg",
   },
   {
     id: "honda-beat",
@@ -171,12 +306,39 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     bodyType: "Scooter",
     categoryBucket: "motor",
     transmission: "automatic",
+    seats: 2,
     engineCc: "110cc",
     helmets: 2,
-    selfDrivePriceIdr: 90000,
-    withDriverPriceIdr: null,
+    priceIdr: 90000,
     featured: false,
     imagePath: "/images/fleet/beat.webp",
+    sourceImageName: "beat.webp",
+  },
+  {
+    id: "honda-vario-150",
+    vehicleType: "motorcycle",
+    name: "Honda Vario 150",
+    bodyType: "Scooter",
+    categoryBucket: "motor",
+    transmission: "automatic",
+    seats: 2,
+    priceIdr: null,
+    featured: false,
+    imagePath: "/images/fleet/Honda-Vario-150.webp",
+    sourceImageName: "Honda-Vario-150.jpg",
+  },
+  {
+    id: "maxi",
+    vehicleType: "motorcycle",
+    name: "Maxi",
+    bodyType: "Maxi Scooter",
+    categoryBucket: "motor",
+    transmission: "automatic",
+    seats: 2,
+    priceIdr: null,
+    featured: false,
+    imagePath: "/images/fleet/Honda-PCX.webp",
+    sourceImageName: "Honda-PCX.jpg",
   },
 ];
 
@@ -194,19 +356,10 @@ export function getVehiclePrice(
   vehicle: FleetVehicle,
   mode: FleetServiceMode
 ): number | null {
-  return mode === "with-driver"
-    ? vehicle.withDriverPriceIdr
-    : vehicle.selfDrivePriceIdr;
-}
-
-export function getVehicleTransmission(
-  vehicle: FleetVehicle,
-  mode: FleetServiceMode
-): FleetTransmission {
-  if (mode === "with-driver" && vehicle.withDriverTransmission) {
-    return vehicle.withDriverTransmission;
+  if (mode === "with-driver") {
+    return null;
   }
-  return vehicle.transmission;
+  return vehicle.priceIdr;
 }
 
 export function buildFleetWhatsappUrl(
@@ -244,8 +397,10 @@ export function filterAndSortFleet(
   }
 ): FleetVehicle[] {
   const filtered = vehicles.filter((vehicle) => {
-    if (getVehiclePrice(vehicle, mode) === null) return false;
-    if (mode === "self-drive" && category !== "all") {
+    if (mode === "with-driver" && vehicle.vehicleType !== "car") {
+      return false;
+    }
+    if (category !== "all") {
       return vehicle.categoryBucket === category;
     }
     return true;
@@ -256,8 +411,13 @@ export function filterAndSortFleet(
   }
 
   return [...filtered].sort((a, b) => {
-    const priceA = getVehiclePrice(a, mode) ?? 0;
-    const priceB = getVehiclePrice(b, mode) ?? 0;
+    const priceA = getVehiclePrice(a, mode);
+    const priceB = getVehiclePrice(b, mode);
+
+    if (priceA === null && priceB === null) return 0;
+    if (priceA === null) return 1;
+    if (priceB === null) return -1;
+
     return sort === "price-asc" ? priceA - priceB : priceB - priceA;
   });
 }

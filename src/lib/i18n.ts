@@ -121,8 +121,10 @@ export interface Dictionary {
     categories: {
       all: string;
       mpv: string;
+      ev: string;
       suv: string;
-      "sedan-hatch": string;
+      hatchback: string;
+      minibus: string;
       motor: string;
     };
     sortOptions: {
@@ -131,17 +133,18 @@ export interface Dictionary {
       "price-desc": string;
     };
     transmissions: {
-      "auto-manual": string;
       automatic: string;
       manual: string;
+      ev: string;
     };
     card: {
       startFrom: string;
       perDay: string;
       withDriverNote: string;
-      withDriverFromPrefix: string;
+      priceInquiryLabel: string;
+      priceInquiryValue: string;
+      electricBadge: string;
       seatsUnit: string;
-      luggageUnit: string;
       helmetsUnit: string;
       bookCta: string;
       imageAltSuffix: string;
@@ -263,7 +266,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       seo: {
         title: "Daftar Armada & Harga Sewa Mobil | Lily Global Travel",
         description:
-          "Lihat pilihan armada mobil Lily Global Travel mulai Rp 400.000/hari. Tersedia Avanza, Innova Reborn, Zenix, Fortuner, hingga Alphard lepas kunci atau dengan sopir.",
+          "Lihat pilihan armada mobil Lily Global Travel mulai Rp 350.000/hari. Tersedia Avanza, Brio, Innova Reborn, Zenix Hybrid, Mobil Listrik Denza D9 & BYD M6, hingga Hiace dan Elf.",
         keywords: [
           "daftar armada Lily Global Travel",
           "harga sewa mobil Sidoarjo",
@@ -278,11 +281,11 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         "Unitnya terawat dan siap dipakai jalan, mau lepas kunci atau pakai sopir tinggal pilih.",
       seeAllCta: "Lihat semua armada",
       previewNoteSelfDrive:
-        "Ini 4 pilihan terfavorit dari total 9 mobil lepas kunci yang siap kamu pakai.",
+        "Ini 4 pilihan terfavorit dari total 20 mobil dan 3 motor yang siap kamu pilih.",
       previewNoteWithDriver:
-        "Ini 4 paket populer dengan sopir. Mau pakai Fortuner, Camry, atau Lexus dengan sopir juga? Langsung tanya aja.",
+        "Tersedia layanan dengan sopir untuk seluruh 20 unit mobil. Langsung chat Yuly buat cek jadwal dan tarif.",
       previewNoteMotor:
-        "Pilihan motor lepas kunci yang praktis buat mobilitas harian.",
+        "3 pilihan motor matic praktis buat mobilitas harian.",
       catalogHeading: "Pilih armada yang pas buat rencana kamu",
       catalogSubtitle:
         "Mau lepas kunci atau ditemani sopir, semua gampang. Bisa untuk sewa harian, mingguan, bulanan, antar-jemput Bandara Juanda, sampai perjalanan bisnis.",
@@ -301,9 +304,11 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       categories: {
         all: "Semua",
-        mpv: "MPV & Minivan",
+        mpv: "MPV & Luxury",
+        ev: "Mobil Listrik",
         suv: "SUV",
-        "sedan-hatch": "Sedan & Hatchback",
+        hatchback: "Hatchback",
+        minibus: "Minibus",
         motor: "Motor",
       },
       sortOptions: {
@@ -312,17 +317,18 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         "price-desc": "Harga tertinggi",
       },
       transmissions: {
-        "auto-manual": "Matic / Manual",
         automatic: "Matic",
         manual: "Manual",
+        ev: "Matic (EV)",
       },
       card: {
         startFrom: "Mulai dari",
         perDay: "/ hari",
         withDriverNote: "Dengan sopir",
-        withDriverFromPrefix: "Dengan sopir mulai",
+        priceInquiryLabel: "Harga sewa",
+        priceInquiryValue: "Tanya via WhatsApp",
+        electricBadge: "Mobil Listrik",
         seatsUnit: "kursi",
-        luggageUnit: "koper",
         helmetsUnit: "helm",
         bookCta: "Tanya unit ini",
         imageAltSuffix: "Sewa mobil Sidoarjo di Lily Global Travel",
@@ -330,8 +336,8 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       clarityTitle: "Info tarif dan cara pesan",
       clarityPoints: [
         "Tarif yang tampil adalah harga mulai per hari biar kamu gampang bandingin bujet.",
-        "Butuh sewa mingguan, bulanan, jemput Bandara Juanda, Tour Bromo, atau perjalanan dinas? Langsung ngobrol aja lewat WhatsApp.",
-        "Unit lain seperti Toyota Fortuner, Camry, Lexus NX - 300, Terios, dan Toyota Yaris juga bisa diatur pakai sopir sesuai jadwal kamu.",
+        "Untuk unit yang belum tercantum harga, layanan dengan sopir, sewa mingguan, bulanan, jemput Bandara Juanda, atau Tour Bromo, langsung ngobrol lewat WhatsApp.",
+        "Tersedia juga pilihan mobil listrik (Denza D9 & BYD M6) dan minibus rombongan (Toyota Hiace & Isuzu Elf) sesuai jadwal kamu.",
       ],
       inquiryTitle:
         "Butuh sewa mingguan, jemput di Bandara Juanda, atau paket Tour Bromo?",
@@ -524,7 +530,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       seo: {
         title: "Car Fleet & Daily Rental Rates | Lily Global Travel",
         description:
-          "Browse Lily Global Travel car rental fleet starting from Rp 400.000/day. Avanza, Innova Reborn, Zenix, Fortuner, and Alphard for self-drive or with driver.",
+          "Browse Lily Global Travel fleet starting from Rp 350.000/day. Avanza, Brio, Innova Reborn, Zenix Hybrid, Electric EVs (Denza D9 & BYD M6), Hiace, and Elf.",
         keywords: [
           "Lily Global Travel car fleet",
           "Sidoarjo car rental rates",
@@ -539,11 +545,11 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         "Well-maintained rides ready to go, whether you drive yourself or go with our driver.",
       seeAllCta: "View full fleet",
       previewNoteSelfDrive:
-        "Showing 4 popular picks from 9 self-drive cars ready to book.",
+        "Showing 4 popular picks from 20 cars and 3 motorbikes ready to book.",
       previewNoteWithDriver:
-        "Showing 4 popular with-driver options. Want a Fortuner, Camry, or Lexus with a driver? Just ask us.",
+        "With-driver service is available across all 20 cars. Chat with Yuly for dates and custom quotes.",
       previewNoteMotor:
-        "Easy self-drive scooter option for quick daily rides around town.",
+        "3 practical scooter options ready for daily city rides.",
       catalogHeading: "Find the right car for your trip",
       catalogSubtitle:
         "Self-drive or with a driver, it's up to you. Available for daily, weekly, or monthly rentals, Juanda Airport transfers, and business trips.",
@@ -562,9 +568,11 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       categories: {
         all: "All",
-        mpv: "MPV & Minivan",
+        mpv: "MPV & Luxury",
+        ev: "Electric EV",
         suv: "SUV",
-        "sedan-hatch": "Sedan & Hatchback",
+        hatchback: "Hatchback",
+        minibus: "Minibus",
         motor: "Motor",
       },
       sortOptions: {
@@ -573,17 +581,18 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         "price-desc": "Highest price",
       },
       transmissions: {
-        "auto-manual": "Auto / Manual",
         automatic: "Automatic",
         manual: "Manual",
+        ev: "Automatic (EV)",
       },
       card: {
         startFrom: "Starting from",
         perDay: "/ day",
         withDriverNote: "With driver",
-        withDriverFromPrefix: "With driver from",
+        priceInquiryLabel: "Rental rate",
+        priceInquiryValue: "Ask via WhatsApp",
+        electricBadge: "Electric EV",
         seatsUnit: "seats",
-        luggageUnit: "bags",
         helmetsUnit: "helmets",
         bookCta: "Ask about this car",
         imageAltSuffix: "Car rental in Sidoarjo by Lily Global Travel",
@@ -591,8 +600,8 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       clarityTitle: "Rates and how booking works",
       clarityPoints: [
         "Displayed rates are daily starting prices so you can compare your budget right away.",
-        "Need weekly or monthly rentals, Juanda Airport pickup, a Mount Bromo tour, or business travel? Just chat with us on WhatsApp.",
-        "Other models like Toyota Fortuner, Camry, Lexus NX - 300, Terios, and Toyota Yaris can also be arranged with a driver on request.",
+        "For units without a listed price, with-driver bookings, weekly/monthly rentals, Juanda Airport pickup, or Mount Bromo tours, chat with us on WhatsApp.",
+        "Electric vehicles (Denza D9 & BYD M6) and group minibuses (Toyota Hiace & Isuzu Elf) are also available to arrange for your schedule.",
       ],
       inquiryTitle:
         "Need weekly rates, Juanda Airport pickup, or a Mount Bromo tour?",

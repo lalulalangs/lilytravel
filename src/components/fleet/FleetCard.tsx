@@ -1,12 +1,11 @@
 import Image from "next/image";
-import { Briefcase, ChevronRight, Gauge, Settings2, Users } from "lucide-react";
+import { ChevronRight, Gauge, Settings2, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   buildFleetWhatsappUrl,
   formatIdr,
   getVehiclePrice,
-  getVehicleTransmission,
   type FleetServiceMode,
   type FleetVehicle,
 } from "@/lib/fleet";
@@ -19,7 +18,6 @@ interface FleetCardProps {
   mode: FleetServiceMode;
   imageSizes: string;
   preloadImage?: boolean;
-  showDriverHint?: boolean;
   compactMobile?: boolean;
   className?: string;
 }
@@ -30,25 +28,24 @@ export function FleetCard({
   mode,
   imageSizes,
   preloadImage = false,
-  showDriverHint = false,
   compactMobile = false,
   className,
 }: FleetCardProps) {
   const dict = getDictionary(locale);
   const price = getVehiclePrice(vehicle, mode);
-
-  if (price === null) {
-    return null;
-  }
-
-  const transmission = getVehicleTransmission(vehicle, mode);
-  const transmissionLabel = dict.fleet.transmissions[transmission];
+  const transmissionLabel = vehicle.transmission
+    ? dict.fleet.transmissions[vehicle.transmission]
+    : null;
   const whatsappHref = buildFleetWhatsappUrl(vehicle.name, mode, locale);
+  const isEv = Boolean(vehicle.isElectric);
 
   return (
     <Card
       className={cn(
-        "group flex flex-col gap-0 overflow-hidden rounded-xl border border-border bg-card py-0 ring-0 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary/40",
+        "group flex flex-col gap-0 overflow-hidden rounded-xl border bg-card py-0 ring-0 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5",
+        isEv
+          ? "border-sky-500/45 border-t-2 border-t-sky-400 hover:border-sky-400/80"
+          : "border-border hover:border-primary/40",
         className
       )}
     >
@@ -63,6 +60,20 @@ export function FleetCard({
         >
           {vehicle.bodyType}
         </span>
+
+        {isEv && (
+          <span
+            className={cn(
+              "absolute z-10 inline-flex items-center gap-1 rounded-full bg-sky-500/95 font-medium text-white shadow-sm backdrop-blur-sm",
+              compactMobile
+                ? "top-2 right-2 px-2 py-0.5 text-xs sm:top-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-sm"
+                : "top-3 right-3 px-2.5 py-1 text-sm"
+            )}
+          >
+            <Zap className="size-3 shrink-0 fill-current sm:size-3.5" aria-hidden="true" />
+            <span>EV</span>
+          </span>
+        )}
 
         <Image
           src={vehicle.imagePath}
@@ -85,7 +96,11 @@ export function FleetCard({
           compactMobile ? "gap-3 p-3 sm:gap-4 sm:p-5" : "gap-4 p-5"
         )}
       >
-        <div className={compactMobile ? "space-y-1.5 sm:space-y-2.5" : "space-y-2.5"}>
+        <div
+          className={
+            compactMobile ? "space-y-1.5 sm:space-y-2.5" : "space-y-2.5"
+          }
+        >
           <h3
             className={cn(
               "font-semibold leading-snug text-foreground",
@@ -95,15 +110,28 @@ export function FleetCard({
             {vehicle.name}
           </h3>
 
-          <div
-            className={cn(
-              "flex items-center gap-1.5 text-muted-foreground",
-              compactMobile ? "text-xs sm:gap-2 sm:text-sm" : "gap-2 text-sm"
-            )}
-          >
-            <Settings2 className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
-            <span>{transmissionLabel}</span>
-          </div>
+          {transmissionLabel && (
+            <div
+              className={cn(
+                "flex items-center gap-1.5",
+                isEv ? "text-sky-400" : "text-muted-foreground",
+                compactMobile ? "text-xs sm:gap-2 sm:text-sm" : "gap-2 text-sm"
+              )}
+            >
+              {isEv ? (
+                <Zap
+                  className="size-3.5 shrink-0 fill-current sm:size-4"
+                  aria-hidden="true"
+                />
+              ) : (
+                <Settings2
+                  className="size-3.5 shrink-0 sm:size-4"
+                  aria-hidden="true"
+                />
+              )}
+              <span>{transmissionLabel}</span>
+            </div>
+          )}
 
           <div
             className={cn(
@@ -113,48 +141,30 @@ export function FleetCard({
                 : "gap-4 text-sm"
             )}
           >
-            {vehicle.vehicleType === "motorcycle" ? (
-              <>
-                {vehicle.engineCc && (
-                  <span className="inline-flex items-center gap-1 sm:gap-1.5">
-                    <Gauge
-                      className="size-3.5 shrink-0 sm:size-4"
-                      aria-hidden="true"
-                    />
-                    <span>{vehicle.engineCc}</span>
-                  </span>
-                )}
-                {vehicle.helmets !== undefined && (
-                  <span>
-                    {vehicle.helmets} {dict.fleet.card.helmetsUnit}
-                  </span>
-                )}
-              </>
-            ) : (
-              <>
-                {vehicle.seats !== undefined && (
-                  <span className="inline-flex items-center gap-1 sm:gap-1.5">
-                    <Users
-                      className="size-3.5 shrink-0 sm:size-4"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {vehicle.seats} {dict.fleet.card.seatsUnit}
-                    </span>
-                  </span>
-                )}
-                {vehicle.luggage !== undefined && (
-                  <span className="inline-flex items-center gap-1 sm:gap-1.5">
-                    <Briefcase
-                      className="size-3.5 shrink-0 sm:size-4"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {vehicle.luggage} {dict.fleet.card.luggageUnit}
-                    </span>
-                  </span>
-                )}
-              </>
+            <span className="inline-flex items-center gap-1 sm:gap-1.5">
+              <Users
+                className="size-3.5 shrink-0 sm:size-4"
+                aria-hidden="true"
+              />
+              <span>
+                {vehicle.seats} {dict.fleet.card.seatsUnit}
+              </span>
+            </span>
+
+            {vehicle.engineCc && (
+              <span className="inline-flex items-center gap-1 sm:gap-1.5">
+                <Gauge
+                  className="size-3.5 shrink-0 sm:size-4"
+                  aria-hidden="true"
+                />
+                <span>{vehicle.engineCc}</span>
+              </span>
+            )}
+
+            {vehicle.helmets !== undefined && (
+              <span>
+                {vehicle.helmets} {dict.fleet.card.helmetsUnit}
+              </span>
             )}
           </div>
         </div>
@@ -166,48 +176,57 @@ export function FleetCard({
           )}
         >
           <div>
-            <p
-              className={cn(
-                "text-muted-foreground",
-                compactMobile ? "text-xs sm:text-sm" : "text-sm"
-              )}
-            >
-              {dict.fleet.card.startFrom}
-              {mode === "with-driver"
-                ? ` · ${dict.fleet.card.withDriverNote}`
-                : ""}
-            </p>
-            <p className="mt-1 flex flex-wrap items-baseline gap-x-1">
-              <span
-                className={cn(
-                  "font-semibold tracking-[-0.02em] text-foreground tabular-nums whitespace-nowrap",
-                  compactMobile ? "text-base sm:text-2xl" : "text-2xl"
-                )}
-              >
-                {formatIdr(price)}
-              </span>
-              <span
-                className={cn(
-                  "font-normal text-muted-foreground",
-                  compactMobile ? "text-xs sm:text-sm" : "text-sm"
-                )}
-              >
-                {dict.fleet.card.perDay}
-              </span>
-            </p>
-            {showDriverHint &&
-              mode === "self-drive" &&
-              vehicle.withDriverPriceIdr !== null && (
+            {price !== null ? (
+              <>
                 <p
                   className={cn(
-                    "mt-1 text-muted-foreground tabular-nums",
+                    "text-muted-foreground",
                     compactMobile ? "text-xs sm:text-sm" : "text-sm"
                   )}
                 >
-                  {dict.fleet.card.withDriverFromPrefix}{" "}
-                  {formatIdr(vehicle.withDriverPriceIdr)}
+                  {dict.fleet.card.startFrom}
                 </p>
-              )}
+                <p className="mt-1 flex flex-wrap items-baseline gap-x-1">
+                  <span
+                    className={cn(
+                      "font-semibold tracking-[-0.02em] text-foreground tabular-nums whitespace-nowrap",
+                      compactMobile ? "text-base sm:text-2xl" : "text-2xl"
+                    )}
+                  >
+                    {formatIdr(price)}
+                  </span>
+                  <span
+                    className={cn(
+                      "font-normal text-muted-foreground",
+                      compactMobile ? "text-xs sm:text-sm" : "text-sm"
+                    )}
+                  >
+                    {dict.fleet.card.perDay}
+                  </span>
+                </p>
+              </>
+            ) : (
+              <>
+                <p
+                  className={cn(
+                    "text-muted-foreground",
+                    compactMobile ? "text-xs sm:text-sm" : "text-sm"
+                  )}
+                >
+                  {mode === "with-driver"
+                    ? dict.fleet.card.withDriverNote
+                    : dict.fleet.card.priceInquiryLabel}
+                </p>
+                <p
+                  className={cn(
+                    "mt-1 font-semibold text-foreground",
+                    compactMobile ? "text-sm sm:text-lg" : "text-lg"
+                  )}
+                >
+                  {dict.fleet.card.priceInquiryValue}
+                </p>
+              </>
+            )}
           </div>
 
           <Button
