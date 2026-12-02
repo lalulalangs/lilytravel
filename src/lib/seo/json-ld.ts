@@ -182,3 +182,20 @@ export function buildTourPackagesItemListJsonLd(locale: Locale): JsonLdObject {
     })),
   };
 }
+
+export function buildFaqPageJsonLd(locale: Locale): JsonLdObject {
+  const dict = getDictionary(locale);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: dict.home.faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}

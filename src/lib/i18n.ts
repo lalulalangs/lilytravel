@@ -75,6 +75,13 @@ export interface ServiceItem {
   description: string;
 }
 
+export interface FaqItem {
+  id: number;
+  category: string;
+  question: string;
+  answer: string;
+}
+
 export interface Dictionary {
   seo: {
     title: string;
@@ -224,6 +231,11 @@ export interface Dictionary {
       tour: string;
     };
     services: ServiceItem[];
+    faq: {
+      heading: string;
+      subtitle: string;
+      items: FaqItem[];
+    };
     aboutStatement: string;
     aboutCta: string;
     contactLabels: {
@@ -495,6 +507,50 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
             "Armada nyaman dan terjadwal rapi buat agenda meeting maupun perjalanan dinas kamu.",
         },
       ],
+      faq: {
+        heading: "Pertanyaan seputar sewa lepas kunci",
+        subtitle:
+          "Ketentuan singkat yang perlu kamu siapkan sebelum ambil unit lepas kunci di Lily Global Travel.",
+        items: [
+          {
+            id: 1,
+            category: "Persyaratan Umum",
+            question: "Apa saja persyaratan untuk sewa mobil lepas kunci?",
+            answer:
+              "Untuk sewa lepas kunci, penyewa wajib memenuhi persyaratan berikut: berdomisili di Surabaya atau Sidoarjo, menjaminkan motor beserta STNK asli (tahun 2020 ke atas), menyerahkan KTP asli penyewa, KK asli penyewa, bersedia dilakukan survei tempat tinggal, melampirkan KTM asli penyewa (khusus mahasiswa), serta membayar uang deposit.",
+          },
+          {
+            id: 2,
+            category: "Domisili",
+            question:
+              "Apakah penyewa dari luar kota bisa menyewa lepas kunci?",
+            answer:
+              "Layanan sewa lepas kunci khusus diperuntukkan bagi penyewa yang berdomisili di area Surabaya atau Sidoarjo.",
+          },
+          {
+            id: 3,
+            category: "Jaminan Kendaraan",
+            question:
+              "Apa saja syarat jaminan motor untuk sewa lepas kunci?",
+            answer:
+              "Penyewa wajib menyertakan unit motor beserta STNK asli dengan tahun pembuatan minimal 2020 ke atas (2020 Up).",
+          },
+          {
+            id: 4,
+            category: "Dokumen Identitas",
+            question: "Dokumen identitas apa saja yang harus disiapkan?",
+            answer:
+              "Penyewa wajib menyerahkan KTP asli dan Kartu Keluarga (KK) asli penyewa. Khusus bagi mahasiswa, wajib menambahkan Kartu Tanda Mahasiswa (KTM) asli.",
+          },
+          {
+            id: 5,
+            category: "Prosedur Verifikasi & Biaya",
+            question: "Apakah ada proses survei dan uang deposit?",
+            answer:
+              "Ya, penyewa wajib bersedia menjalani proses survei tempat tinggal dan menyerahkan uang deposit sesuai ketentuan.",
+          },
+        ],
+      },
       aboutStatement:
         "Lily Global Travel di bawah naungan CV Lily Global Group melayani jasa rental mobil, antar-jemput Bandara Juanda, serta paket wisata dan perjalanan bisnis.",
       aboutCta: "Chat Yuly di WhatsApp",
@@ -766,6 +822,49 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
             "Comfortable, punctual rides tailored for meetings and corporate travel.",
         },
       ],
+      faq: {
+        heading: "Self-drive rental FAQ",
+        subtitle:
+          "Quick requirements to prepare before picking up a self-drive car at Lily Global Travel.",
+        items: [
+          {
+            id: 1,
+            category: "General Requirements",
+            question: "What are the requirements for self-drive car rental?",
+            answer:
+              "For self-drive rental, renters must meet these requirements: reside in Surabaya or Sidoarjo, leave a motorcycle along with its original STNK (2020 model year or newer) as collateral, provide the renter's original ID card (KTP) and Family Card (KK), agree to a home address survey, attach an original Student ID (KTM, for students only), and pay a security deposit.",
+          },
+          {
+            id: 2,
+            category: "Domicile",
+            question: "Can out-of-town renters book a self-drive car?",
+            answer:
+              "Self-drive rental service is exclusively available for renters domiciled in the Surabaya or Sidoarjo area.",
+          },
+          {
+            id: 3,
+            category: "Vehicle Collateral",
+            question:
+              "What are the motorcycle collateral requirements for self-drive?",
+            answer:
+              "Renters must provide a motorcycle unit along with its original STNK with a manufacture year of 2020 or newer (2020 Up).",
+          },
+          {
+            id: 4,
+            category: "Identity Documents",
+            question: "Which identity documents need to be prepared?",
+            answer:
+              "Renters must submit their original KTP and original Family Card (KK). Students are also required to provide an original Student ID card (KTM).",
+          },
+          {
+            id: 5,
+            category: "Verification & Deposit",
+            question: "Is there a survey process and security deposit?",
+            answer:
+              "Yes, renters must agree to a residence verification survey and pay a security deposit according to our terms.",
+          },
+        ],
+      },
       aboutStatement:
         "Lily Global Travel under CV Lily Global Group provides car rental, Juanda Airport transfers, as well as tour packages and business travel.",
       aboutCta: "Chat on WhatsApp",
