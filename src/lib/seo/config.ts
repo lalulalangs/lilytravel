@@ -21,8 +21,16 @@ export const siteConfig = {
     contactName: "Yuly",
     email: "lylytravel@gmail.com",
     telephone: "+62-822-4579-8889",
-    telephones: ["+62-822-4579-8889", "+62-895-2332-0888"] as const,
-    displayPhones: ["0822-4579-8889", "0895-2332-0888"] as const,
+    telephones: [
+      "+62-822-4579-8889",
+      "+62-851-1995-7775",
+      "+62-895-2332-0888",
+    ] as const,
+    displayPhones: [
+      "0822-4579-8889",
+      "0851-1995-7775",
+      "0895-2332-0888",
+    ] as const,
     whatsappUrl: "https://wa.me/6282245798889",
   },
   address: {
