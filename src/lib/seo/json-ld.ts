@@ -1,4 +1,5 @@
 import { FLEET_VEHICLES } from "@/lib/fleet";
+import { STANDARD_TOUR_PACKAGES } from "@/lib/tours";
 import {
   getDictionary,
   LOCALE_META,
@@ -157,5 +158,61 @@ export function buildFleetItemListJsonLd(locale: Locale): JsonLdObject {
         },
       };
     }),
+  };
+}
+
+export function buildTourPackagesItemListJsonLd(locale: Locale): JsonLdObject {
+  const dict = getDictionary(locale);
+
+  const bromoTrip = {
+    "@type": "TouristTrip",
+    name: dict.tours.bromo.title,
+    description: dict.tours.bromo.subtitle,
+    touristType: locale === "id" ? "Private Trip" : "Private Tour",
+    provider: {
+      "@id": ORGANIZATION_ID,
+    },
+    itinerary: {
+      "@type": "Place",
+      name: "Gunung Bromo, Jawa Timur",
+    },
+  };
+
+  const standardTrips = STANDARD_TOUR_PACKAGES.map((pkg) => ({
+    "@type": "TouristTrip",
+    name: pkg.name[locale],
+    description: pkg.description[locale],
+    touristType: pkg.category,
+    provider: {
+      "@id": ORGANIZATION_ID,
+    },
+    itinerary: {
+      "@type": "Place",
+      name: pkg.placeName,
+    },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "IDR",
+      price: pkg.priceIdr,
+      offeredBy: {
+        "@id": ORGANIZATION_ID,
+      },
+    },
+  }));
+
+  const allTrips = [bromoTrip, ...standardTrips];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: dict.tours.pageHeading,
+    description: dict.tours.seo.description,
+    url: toAbsoluteUrl(withLocalePath(locale, "/paket-wisata")),
+    numberOfItems: allTrips.length,
+    itemListElement: allTrips.map((trip, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: trip,
+    })),
   };
 }

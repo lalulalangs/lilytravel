@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { FleetCard } from "@/components/fleet/FleetCard";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,7 @@ import {
   type FleetSortOption,
   type FleetVehicle,
 } from "@/lib/fleet";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, withLocalePath, type Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/seo/config";
 
 interface FleetCatalogProps {
@@ -195,16 +196,29 @@ export function FleetCatalog({ locale, vehicles }: FleetCatalogProps) {
           </p>
         </div>
 
-        <Button
-          asChild
-          size="lg"
-          className="h-11 shrink-0 rounded-full px-6 text-sm font-semibold"
-        >
-          <a href={inquiryHref} target="_blank" rel="noopener noreferrer">
-            <span>{dict.fleet.inquiryCta}</span>
-            <ChevronRight className="size-4" aria-hidden="true" />
-          </a>
-        </Button>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center shrink-0">
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="h-11 rounded-full border-border bg-transparent px-6 text-sm font-medium text-foreground hover:bg-secondary"
+          >
+            <Link href={withLocalePath(locale, "/paket-wisata")}>
+              <span>{dict.nav.tours}</span>
+              <ChevronRight className="size-4" aria-hidden="true" />
+            </Link>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            className="h-11 rounded-full px-6 text-sm font-semibold"
+          >
+            <a href={inquiryHref} target="_blank" rel="noopener noreferrer">
+              <span>{dict.fleet.inquiryCta}</span>
+              <ChevronRight className="size-4" aria-hidden="true" />
+            </a>
+          </Button>
+        </div>
       </section>
     </div>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   Briefcase,
@@ -20,6 +21,7 @@ import { FLEET_VEHICLES } from "@/lib/fleet";
 import {
   getDictionary,
   isValidLocale,
+  withLocalePath,
   type ServiceItem,
 } from "@/lib/i18n";
 import { siteConfig } from "@/lib/seo/config";
@@ -167,6 +169,24 @@ export default async function HomePage({
                     <p className="text-sm leading-relaxed text-muted-foreground">
                       {service.description}
                     </p>
+                    {service.id === "car-rental" && (
+                      <Link
+                        href={withLocalePath(locale, "/armada")}
+                        className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-primary transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:underline"
+                      >
+                        <span>{dict.home.serviceLinks.carRental}</span>
+                        <ChevronRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    )}
+                    {service.id === "tour" && (
+                      <Link
+                        href={withLocalePath(locale, "/paket-wisata")}
+                        className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-primary transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:underline"
+                      >
+                        <span>{dict.home.serviceLinks.tour}</span>
+                        <ChevronRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    )}
                   </CardContent>
                 </Card>
               );

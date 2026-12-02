@@ -34,6 +34,12 @@ export function SiteFooter({ locale }: SiteFooterProps) {
             {dict.nav.fleet}
           </Link>
           <Link
+            href={withLocalePath(locale, "/paket-wisata")}
+            className="transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground"
+          >
+            {dict.nav.tours}
+          </Link>
+          <Link
             href={`${homePath}#services`}
             className="transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground"
           >
