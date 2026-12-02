@@ -564,7 +564,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       vehicleTypes: {
         car: "Car",
-        motorcycle: "Motor",
+        motorcycle: "Scooter",
       },
       categories: {
         all: "All",
@@ -573,7 +573,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         suv: "SUV",
         hatchback: "Hatchback",
         minibus: "Minibus",
-        motor: "Motor",
+        motor: "Scooter",
       },
       sortOptions: {
         featured: "Featured order",
