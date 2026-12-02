@@ -14,6 +14,7 @@ import {
   Plane,
 } from "lucide-react";
 import { FleetPreview } from "@/components/fleet/FleetPreview";
+import { HeroHazeglow } from "@/components/hero/HeroHazeglow";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -74,38 +75,42 @@ export default async function HomePage({
   const dict = getDictionary(locale);
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-background bg-[radial-gradient(ellipse_80%_450px_at_50%_0%,rgba(212,168,83,0.10),transparent_70%)] text-foreground">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
       <JsonLd data={buildFaqPageJsonLd(locale)} />
-      <SiteHeader locale={locale} currentPath="" />
+      <SiteHeader locale={locale} currentPath="" overlay />
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="mx-auto w-full max-w-6xl px-6 pt-8 pb-12 text-center sm:pt-12 sm:pb-16">
-          <h1 className="mx-auto max-w-4xl text-[clamp(2.5rem,6vw,5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-foreground">
-            {dict.home.heroLine1}
-            <br />
-            {dict.home.heroLine2}
-          </h1>
+        <section className="relative overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-20">
+          <HeroHazeglow />
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {dict.home.heroSubtitle}
-          </p>
+          <div className="relative z-10 mx-auto w-full max-w-6xl px-6 text-center">
+            <h1 className="mx-auto max-w-4xl text-[clamp(2.5rem,6vw,5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-foreground drop-shadow-[0_2px_16px_rgba(11,13,16,0.65)]">
+              {dict.home.heroLine1}
+              <br />
+              {dict.home.heroLine2}
+            </h1>
 
-          <div className="mt-8 flex justify-center">
-            <Button
-              asChild
-              size="lg"
-              className="h-11 rounded-full px-7 text-sm font-semibold"
-            >
-              <a
-                href={siteConfig.contact.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-foreground/85 drop-shadow-[0_1px_12px_rgba(11,13,16,0.65)] sm:text-lg">
+              {dict.home.heroSubtitle}
+            </p>
+
+            <div className="mt-8 flex justify-center">
+              <Button
+                asChild
+                size="lg"
+                className="h-11 rounded-full px-7 text-sm font-semibold"
               >
-                {dict.home.heroCta}
-                <ChevronRight className="size-4" />
-              </a>
-            </Button>
+                <a
+                  href={siteConfig.contact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {dict.home.heroCta}
+                  <ChevronRight className="size-4" />
+                </a>
+              </Button>
+            </div>
           </div>
         </section>
 

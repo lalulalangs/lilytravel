@@ -12,9 +12,14 @@ import { siteConfig } from "@/lib/seo/config";
 interface SiteHeaderProps {
   locale: Locale;
   currentPath?: "" | "/armada" | "/paket-wisata";
+  overlay?: boolean;
 }
 
-export function SiteHeader({ locale, currentPath = "" }: SiteHeaderProps) {
+export function SiteHeader({
+  locale,
+  currentPath = "",
+  overlay = false,
+}: SiteHeaderProps) {
   const dict = getDictionary(locale);
   const homePath = withLocalePath(locale);
   const fleetPath = withLocalePath(locale, "/armada");
@@ -24,7 +29,11 @@ export function SiteHeader({ locale, currentPath = "" }: SiteHeaderProps) {
   const isToursActive = currentPath === "/paket-wisata";
 
   return (
-    <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:px-6 sm:py-5">
+    <header
+      className={`${
+        overlay ? "absolute inset-x-0 top-0 z-20" : "relative z-10"
+      } mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:px-6 sm:py-5`}
+    >
       <Link
         href={homePath}
         className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
