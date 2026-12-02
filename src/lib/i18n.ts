@@ -35,32 +35,6 @@ export function isValidLocale(value: string): value is Locale {
 }
 
 /**
- * Picks the best supported locale from an Accept-Language header,
- * falling back to DEFAULT_LOCALE when no match is found.
- */
-export function detectLocaleFromHeader(acceptLanguage: string | null): Locale {
-  if (!acceptLanguage) return DEFAULT_LOCALE;
-
-  const candidates = acceptLanguage
-    .split(",")
-    .map((part) => {
-      const [tag, qPart] = part.trim().split(";");
-      const q = qPart?.startsWith("q=") ? Number.parseFloat(qPart.slice(2)) : 1;
-      const primary = tag.toLowerCase().split("-")[0];
-      return { primary, q: Number.isFinite(q) ? q : 0 };
-    })
-    .sort((a, b) => b.q - a.q);
-
-  for (const { primary } of candidates) {
-    if (isValidLocale(primary)) {
-      return primary;
-    }
-  }
-
-  return DEFAULT_LOCALE;
-}
-
-/**
  * Normalizes a route pathname with the given locale prefix and no trailing slash.
  */
 export function withLocalePath(locale: Locale, pathname = ""): string {
