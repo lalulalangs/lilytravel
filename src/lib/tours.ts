@@ -14,70 +14,15 @@ export interface TourDestination {
 
 export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   {
-    id: "bromo",
-    region: "east-java",
-    name: { id: "Gunung Bromo", en: "Mount Bromo" },
-    placeName: "Gunung Bromo, Jawa Timur",
+    id: "bali",
+    region: "bali-nusra",
+    name: { id: "Bali", en: "Bali" },
+    placeName: "Bali",
     description: {
-      id: "Trip private sunrise Bromo atau 2H1M dengan jemputan fleksibel dari Surabaya, Sidoarjo, atau Juanda.",
-      en: "Private Bromo sunrise or 2D1N trip with flexible pickup from Surabaya, Sidoarjo, or Juanda.",
+      id: "Paket perjalanan ke Bali untuk liburan keluarga, rombongan, maupun agenda kantor.",
+      en: "Comfortable Bali trip planning for families, groups, or corporate retreats.",
     },
-    imagePath: "/images/tours/bromo.webp",
-  },
-  {
-    id: "malang",
-    region: "east-java",
-    name: { id: "Malang & Batu", en: "Malang & Batu" },
-    placeName: "Malang & Batu, Jawa Timur",
-    description: {
-      id: "Liburan keluarga ke udara sejuk Batu, taman wisata, dan kuliner Malang yang nyaman.",
-      en: "Family getaway to cool Batu highlands, theme parks, and Malang favorites.",
-    },
-    imagePath: "/images/tours/malang.webp",
-  },
-  {
-    id: "ijen",
-    region: "east-java",
-    name: { id: "Kawah Ijen", en: "Ijen Crater" },
-    placeName: "Kawah Ijen, Jawa Timur",
-    description: {
-      id: "Perjalanan private ke Kawah Ijen untuk menyaksikan blue fire dan panorama kawah belerang.",
-      en: "Private trip to Ijen Crater for blue fire views and dramatic volcanic scenery.",
-    },
-    imagePath: "/images/tours/ijen.webp",
-  },
-  {
-    id: "banyuwangi",
-    region: "east-java",
-    name: { id: "Banyuwangi", en: "Banyuwangi" },
-    placeName: "Banyuwangi, Jawa Timur",
-    description: {
-      id: "Eksplorasi pantai, hutan De Djawatan, dan wisata alam ujung timur Pulau Jawa.",
-      en: "Discover beaches, De Djawatan forest, and natural gems on East Java's eastern tip.",
-    },
-    imagePath: "/images/tours/banyuwangi.webp",
-  },
-  {
-    id: "madura",
-    region: "east-java",
-    name: { id: "Madura", en: "Madura" },
-    placeName: "Madura, Jawa Timur",
-    description: {
-      id: "Wisata Bukit Jaddih, kuliner khas Madura, dan ziarah atau kunjungan keluarga lewat Suramadu.",
-      en: "Visit Jaddih limestone cliffs, local culinary stops, and family trips across Suramadu.",
-    },
-    imagePath: "/images/tours/madura.webp",
-  },
-  {
-    id: "blitar",
-    region: "east-java",
-    name: { id: "Blitar", en: "Blitar" },
-    placeName: "Blitar, Jawa Timur",
-    description: {
-      id: "Kunjungan sejarah Makam Bung Karno, Candi Penataran, dan wisata keluarga di Blitar.",
-      en: "Heritage stops at Bung Karno Memorial, Penataran Temple, and family spots in Blitar.",
-    },
-    imagePath: "/images/tours/blitar.webp",
+    imagePath: "/images/tours/bali.webp",
   },
   {
     id: "kediri",
@@ -91,10 +36,21 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
     imagePath: "/images/tours/kediri.webp",
   },
   {
+    id: "malang",
+    region: "east-java",
+    name: { id: "Malang", en: "Malang" },
+    placeName: "Malang & Batu, Jawa Timur",
+    description: {
+      id: "Liburan keluarga ke udara sejuk Batu, taman wisata, dan kuliner Malang yang nyaman.",
+      en: "Family getaway to cool Batu highlands, theme parks, and Malang favorites.",
+    },
+    imagePath: "/images/tours/malang.webp",
+  },
+  {
     id: "yogyakarta",
     region: "central-west-java",
-    name: { id: "Yogyakarta", en: "Yogyakarta" },
-    placeName: "Yogyakarta",
+    name: { id: "Jogjakarta", en: "Jogjakarta" },
+    placeName: "Jogjakarta",
     description: {
       id: "Nikmati suasana Malioboro, candi bersejarah, pantai selatan, dan kuliner khas Jogja.",
       en: "Enjoy Malioboro, historic temples, southern beaches, and iconic Jogja dining.",
@@ -102,15 +58,15 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
     imagePath: "/images/tours/yogyakarta.webp",
   },
   {
-    id: "solo",
+    id: "bandung",
     region: "central-west-java",
-    name: { id: "Solo", en: "Solo" },
-    placeName: "Surakarta, Jawa Tengah",
+    name: { id: "Bandung", en: "Bandung" },
+    placeName: "Bandung, Jawa Barat",
     description: {
-      id: "Jelajahi keraton, kampung batik, dan wisata kuliner hangat di Kota Solo.",
-      en: "Explore royal heritage, batik villages, and warm local food scenes in Solo.",
+      id: "Perjalanan santai ke Lembang, Kawah Putih, wisata belanja, dan kuliner Bandung.",
+      en: "Relaxed trip covering Lembang, Kawah Putih, shopping, and Bandung cafes.",
     },
-    imagePath: "/images/tours/solo.webp",
+    imagePath: "/images/tours/bandung.webp",
   },
   {
     id: "semarang",
@@ -126,7 +82,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   {
     id: "dieng",
     region: "central-west-java",
-    name: { id: "Dieng", en: "Dieng Plateau" },
+    name: { id: "Dieng", en: "Dieng" },
     placeName: "Dataran Tinggi Dieng, Jawa Tengah",
     description: {
       id: "Trip pegunungan sejuk ke Kawah Sikidang, Telaga Warna, dan sunrise Bukit Sikunir.",
@@ -135,37 +91,15 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
     imagePath: "/images/tours/dieng.webp",
   },
   {
-    id: "karimunjawa",
+    id: "solo",
     region: "central-west-java",
-    name: { id: "Karimunjawa", en: "Karimunjawa" },
-    placeName: "Karimunjawa, Jawa Tengah",
+    name: { id: "Solo", en: "Solo" },
+    placeName: "Surakarta, Jawa Tengah",
     description: {
-      id: "Antar-jemput nyaman menuju Pelabuhan Jepara untuk liburan pulau Karimunjawa.",
-      en: "Smooth overland transfer to Jepara port for your Karimunjawa island escape.",
+      id: "Jelajahi keraton, kampung batik, dan wisata kuliner hangat di Kota Solo.",
+      en: "Explore royal heritage, batik villages, and warm local food scenes in Solo.",
     },
-    imagePath: "/images/tours/karimunjawa.webp",
-  },
-  {
-    id: "bandung",
-    region: "central-west-java",
-    name: { id: "Bandung", en: "Bandung" },
-    placeName: "Bandung, Jawa Barat",
-    description: {
-      id: "Perjalanan santai ke Lembang, Kawah Putih, wisata belanja, dan kuliner Bandung.",
-      en: "Relaxed trip covering Lembang, Kawah Putih, shopping, and Bandung cafes.",
-    },
-    imagePath: "/images/tours/bandung.webp",
-  },
-  {
-    id: "bali",
-    region: "bali-nusra",
-    name: { id: "Bali", en: "Bali" },
-    placeName: "Bali",
-    description: {
-      id: "Paket perjalanan ke Bali untuk liburan keluarga, rombongan, maupun agenda kantor.",
-      en: "Comfortable Bali trip planning for families, groups, or corporate retreats.",
-    },
-    imagePath: "/images/tours/bali.webp",
+    imagePath: "/images/tours/solo.webp",
   },
   {
     id: "lombok",
@@ -179,6 +113,17 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
     imagePath: "/images/tours/lombok.webp",
   },
   {
+    id: "madura",
+    region: "east-java",
+    name: { id: "Madura", en: "Madura" },
+    placeName: "Madura, Jawa Timur",
+    description: {
+      id: "Wisata Bukit Jaddih, kuliner khas Madura, dan ziarah atau kunjungan keluarga lewat Suramadu.",
+      en: "Visit Jaddih limestone cliffs, local culinary stops, and family trips across Suramadu.",
+    },
+    imagePath: "/images/tours/madura.webp",
+  },
+  {
     id: "labuanbajo",
     region: "bali-nusra",
     name: { id: "Labuan Bajo", en: "Labuan Bajo" },
@@ -188,6 +133,61 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
       en: "Custom trip coordination for Labuan Bajo and Komodo National Park.",
     },
     imagePath: "/images/tours/labuanbajo.webp",
+  },
+  {
+    id: "banyuwangi",
+    region: "east-java",
+    name: { id: "Banyuwangi", en: "Banyuwangi" },
+    placeName: "Banyuwangi, Jawa Timur",
+    description: {
+      id: "Eksplorasi pantai, hutan De Djawatan, dan wisata alam ujung timur Pulau Jawa.",
+      en: "Discover beaches, De Djawatan forest, and natural gems on East Java's eastern tip.",
+    },
+    imagePath: "/images/tours/banyuwangi.webp",
+  },
+  {
+    id: "ijen",
+    region: "east-java",
+    name: { id: "Ijen", en: "Ijen" },
+    placeName: "Kawah Ijen, Jawa Timur",
+    description: {
+      id: "Perjalanan private ke Kawah Ijen untuk menyaksikan blue fire dan panorama kawah belerang.",
+      en: "Private trip to Ijen Crater for blue fire views and dramatic volcanic scenery.",
+    },
+    imagePath: "/images/tours/ijen.webp",
+  },
+  {
+    id: "bromo",
+    region: "east-java",
+    name: { id: "Bromo", en: "Bromo" },
+    placeName: "Gunung Bromo, Jawa Timur",
+    description: {
+      id: "Trip private sunrise Bromo atau 2H1M dengan jemputan fleksibel dari Surabaya, Sidoarjo, atau Juanda.",
+      en: "Private Bromo sunrise or 2D1N trip with flexible pickup from Surabaya, Sidoarjo, or Juanda.",
+    },
+    imagePath: "/images/tours/bromo.webp",
+  },
+  {
+    id: "karimunjawa",
+    region: "central-west-java",
+    name: { id: "Karimunjawa", en: "Karimunjawa" },
+    placeName: "Karimunjawa, Jawa Tengah",
+    description: {
+      id: "Antar-jemput nyaman menuju Pelabuhan Jepara untuk liburan pulau Karimunjawa.",
+      en: "Smooth overland transfer to Jepara port for your Karimunjawa island escape.",
+    },
+    imagePath: "/images/tours/karimunjawa.webp",
+  },
+  {
+    id: "blitar",
+    region: "east-java",
+    name: { id: "Blitar", en: "Blitar" },
+    placeName: "Blitar, Jawa Timur",
+    description: {
+      id: "Kunjungan sejarah Makam Bung Karno, Candi Penataran, dan wisata keluarga di Blitar.",
+      en: "Heritage stops at Bung Karno Memorial, Penataran Temple, and family spots in Blitar.",
+    },
+    imagePath: "/images/tours/blitar.webp",
   },
 ];
 
