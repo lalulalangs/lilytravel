@@ -81,7 +81,7 @@ export default async function HomePage({
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative overflow-hidden pt-24 pb-28 sm:pt-32 sm:pb-36">
+        <section className="relative flex min-h-[75svh] flex-col justify-center overflow-hidden pt-24 pb-28 sm:pt-32 sm:pb-36">
           <HeroHazeglow />
 
           <div className="relative z-10 mx-auto w-full max-w-6xl px-6 text-center">
