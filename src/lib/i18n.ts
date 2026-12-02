@@ -179,9 +179,13 @@ export interface Dictionary {
     regionFilterAria: string;
     regions: {
       all: string;
-      "east-java": string;
-      "central-west-java": string;
-      "bali-nusra": string;
+      "jawa-timur": string;
+      "jawa-tengah": string;
+      diy: string;
+      "jawa-barat": string;
+      bali: string;
+      ntb: string;
+      ntt: string;
     };
     bookCta: string;
     customTrip: {
@@ -387,13 +391,17 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       standardHeading: "Pilih destinasi wisata favorit kamu",
       standardSubtitle:
-        "Tersedia 16 destinasi populer mulai dari Jawa Timur, Jawa Tengah, Bandung, sampai Bali, Lombok, dan Labuan Bajo.",
-      regionFilterAria: "Filter wilayah destinasi",
+        "Tersedia 16 destinasi populer di Jawa Timur, Jawa Tengah, DI Yogyakarta, Jawa Barat, Bali, NTB, dan NTT.",
+      regionFilterAria: "Filter provinsi destinasi",
       regions: {
         all: "Semua",
-        "east-java": "Jawa Timur",
-        "central-west-java": "Jateng, DIY & Bandung",
-        "bali-nusra": "Bali, Lombok & NTT",
+        "jawa-timur": "Jawa Timur",
+        "jawa-tengah": "Jawa Tengah",
+        diy: "DI Yogyakarta",
+        "jawa-barat": "Jawa Barat",
+        bali: "Bali",
+        ntb: "Nusa Tenggara Barat",
+        ntt: "Nusa Tenggara Timur",
       },
       bookCta: "Tanya paket ini",
       customTrip: {
@@ -654,13 +662,17 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       standardHeading: "Pick your next destination",
       standardSubtitle:
-        "16 popular routes across East Java, Central Java, Bandung, Bali, Lombok, and Labuan Bajo.",
-      regionFilterAria: "Filter destinations by region",
+        "16 popular destinations across East Java, Central Java, DI Yogyakarta, West Java, Bali, West Nusa Tenggara, and East Nusa Tenggara.",
+      regionFilterAria: "Filter destinations by province",
       regions: {
         all: "All",
-        "east-java": "East Java",
-        "central-west-java": "Central Java & Bandung",
-        "bali-nusra": "Bali, Lombok & NTT",
+        "jawa-timur": "East Java",
+        "jawa-tengah": "Central Java",
+        diy: "DI Yogyakarta",
+        "jawa-barat": "West Java",
+        bali: "Bali",
+        ntb: "West Nusa Tenggara",
+        ntt: "East Nusa Tenggara",
       },
       bookCta: "Ask about this tour",
       customTrip: {

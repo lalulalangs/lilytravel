@@ -176,8 +176,8 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     seats: 7,
     priceIdr: 700000,
     featured: true,
-    imagePath: "/images/fleet/Toyota-Kijang-Innova-Zenix-G-Hybrid.webp",
-    sourceImageName: "Toyota-Kijang-Innova-Zenix-G-Hybrid.jpg",
+    imagePath: "/images/fleet/Zenix-G-Hybrid.webp",
+    sourceImageName: "Zenix-G-Hybrid.jpg",
   },
   {
     id: "zenix-q",
@@ -189,9 +189,8 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     seats: 7,
     priceIdr: null,
     featured: false,
-    // shortcut: no dedicated Zenix Q file in asset-lily, reusing Zenix G Hybrid image until dedicated photo is supplied
-    imagePath: "/images/fleet/Toyota-Kijang-Innova-Zenix-G-Hybrid.webp",
-    sourceImageName: "Toyota-Kijang-Innova-Zenix-G-Hybrid.jpg",
+    imagePath: "/images/fleet/Zenix-Q.webp",
+    sourceImageName: "Zenix-Q.jpg",
   },
   {
     id: "denza-d9",

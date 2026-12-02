@@ -21,9 +21,13 @@ interface TourDestinationCatalogProps {
 
 const REGION_FILTERS: RegionFilter[] = [
   "all",
-  "east-java",
-  "central-west-java",
-  "bali-nusra",
+  "jawa-timur",
+  "jawa-tengah",
+  "diy",
+  "jawa-barat",
+  "bali",
+  "ntb",
+  "ntt",
 ];
 
 export function TourDestinationCatalog({
@@ -49,7 +53,7 @@ export function TourDestinationCatalog({
       aria-labelledby="standard-tours-heading"
       className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20"
     >
-      <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
+      <div className="flex flex-col gap-5">
         <div>
           <h2
             id="standard-tours-heading"

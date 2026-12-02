@@ -1,7 +1,14 @@
 import type { Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/seo/config";
 
-export type TourRegion = "east-java" | "central-west-java" | "bali-nusra";
+export type TourRegion =
+  | "jawa-timur"
+  | "jawa-tengah"
+  | "diy"
+  | "jawa-barat"
+  | "bali"
+  | "ntb"
+  | "ntt";
 
 export interface TourDestination {
   id: string;
@@ -15,7 +22,7 @@ export interface TourDestination {
 export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   {
     id: "bali",
-    region: "bali-nusra",
+    region: "bali",
     name: { id: "Bali", en: "Bali" },
     placeName: "Bali",
     description: {
@@ -26,7 +33,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "kediri",
-    region: "east-java",
+    region: "jawa-timur",
     name: { id: "Kediri", en: "Kediri" },
     placeName: "Kediri, Jawa Timur",
     description: {
@@ -37,7 +44,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "malang",
-    region: "east-java",
+    region: "jawa-timur",
     name: { id: "Malang", en: "Malang" },
     placeName: "Malang & Batu, Jawa Timur",
     description: {
@@ -48,9 +55,9 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "yogyakarta",
-    region: "central-west-java",
+    region: "diy",
     name: { id: "Jogjakarta", en: "Jogjakarta" },
-    placeName: "Jogjakarta",
+    placeName: "Jogjakarta, DI Yogyakarta",
     description: {
       id: "Nikmati suasana Malioboro, candi bersejarah, pantai selatan, dan kuliner khas Jogja.",
       en: "Enjoy Malioboro, historic temples, southern beaches, and iconic Jogja dining.",
@@ -59,7 +66,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "bandung",
-    region: "central-west-java",
+    region: "jawa-barat",
     name: { id: "Bandung", en: "Bandung" },
     placeName: "Bandung, Jawa Barat",
     description: {
@@ -70,7 +77,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "semarang",
-    region: "central-west-java",
+    region: "jawa-tengah",
     name: { id: "Semarang", en: "Semarang" },
     placeName: "Semarang, Jawa Tengah",
     description: {
@@ -81,7 +88,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "dieng",
-    region: "central-west-java",
+    region: "jawa-tengah",
     name: { id: "Dieng", en: "Dieng" },
     placeName: "Dataran Tinggi Dieng, Jawa Tengah",
     description: {
@@ -92,7 +99,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "solo",
-    region: "central-west-java",
+    region: "jawa-tengah",
     name: { id: "Solo", en: "Solo" },
     placeName: "Surakarta, Jawa Tengah",
     description: {
@@ -103,9 +110,9 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "lombok",
-    region: "bali-nusra",
+    region: "ntb",
     name: { id: "Lombok", en: "Lombok" },
-    placeName: "Lombok, NTB",
+    placeName: "Lombok, Nusa Tenggara Barat",
     description: {
       id: "Rencanakan wisata pantai eksotis, Mandalika, dan Gili di Pulau Lombok.",
       en: "Plan scenic beach, Mandalika, and Gili island getaways across Lombok.",
@@ -114,7 +121,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "madura",
-    region: "east-java",
+    region: "jawa-timur",
     name: { id: "Madura", en: "Madura" },
     placeName: "Madura, Jawa Timur",
     description: {
@@ -125,9 +132,9 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "labuanbajo",
-    region: "bali-nusra",
+    region: "ntt",
     name: { id: "Labuan Bajo", en: "Labuan Bajo" },
-    placeName: "Labuan Bajo, NTT",
+    placeName: "Labuan Bajo, Nusa Tenggara Timur",
     description: {
       id: "Konsultasi perjalanan wisata ke Labuan Bajo dan Taman Nasional Komodo.",
       en: "Custom trip coordination for Labuan Bajo and Komodo National Park.",
@@ -136,7 +143,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "banyuwangi",
-    region: "east-java",
+    region: "jawa-timur",
     name: { id: "Banyuwangi", en: "Banyuwangi" },
     placeName: "Banyuwangi, Jawa Timur",
     description: {
@@ -147,7 +154,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "ijen",
-    region: "east-java",
+    region: "jawa-timur",
     name: { id: "Ijen", en: "Ijen" },
     placeName: "Kawah Ijen, Jawa Timur",
     description: {
@@ -158,7 +165,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "bromo",
-    region: "east-java",
+    region: "jawa-timur",
     name: { id: "Bromo", en: "Bromo" },
     placeName: "Gunung Bromo, Jawa Timur",
     description: {
@@ -169,7 +176,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "karimunjawa",
-    region: "central-west-java",
+    region: "jawa-tengah",
     name: { id: "Karimunjawa", en: "Karimunjawa" },
     placeName: "Karimunjawa, Jawa Tengah",
     description: {
@@ -180,7 +187,7 @@ export const TOUR_DESTINATIONS: readonly TourDestination[] = [
   },
   {
     id: "blitar",
-    region: "east-java",
+    region: "jawa-timur",
     name: { id: "Blitar", en: "Blitar" },
     placeName: "Blitar, Jawa Timur",
     description: {
