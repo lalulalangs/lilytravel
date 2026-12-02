@@ -19,6 +19,7 @@ export function SiteHeader({ locale, currentPath = "" }: SiteHeaderProps) {
   const homePath = withLocalePath(locale);
   const fleetPath = withLocalePath(locale, "/armada");
   const toursPath = withLocalePath(locale, "/paket-wisata");
+  const isHomeActive = currentPath === "";
   const isFleetActive = currentPath === "/armada";
   const isToursActive = currentPath === "/paket-wisata";
 
@@ -69,6 +70,17 @@ export function SiteHeader({ locale, currentPath = "" }: SiteHeaderProps) {
           className="hidden items-center gap-6 text-sm text-muted-foreground sm:flex"
         >
           <Link
+            href={homePath}
+            aria-current={isHomeActive ? "page" : undefined}
+            className={`transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isHomeActive
+                ? "font-medium text-primary"
+                : "hover:text-foreground"
+            }`}
+          >
+            {dict.nav.home}
+          </Link>
+          <Link
             href={fleetPath}
             aria-current={isFleetActive ? "page" : undefined}
             className={`transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -89,12 +101,6 @@ export function SiteHeader({ locale, currentPath = "" }: SiteHeaderProps) {
             }`}
           >
             {dict.nav.tours}
-          </Link>
-          <Link
-            href={`${homePath}#services`}
-            className="transition-[color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground"
-          >
-            {dict.nav.services}
           </Link>
           <Link
             href={`${homePath}#about`}
