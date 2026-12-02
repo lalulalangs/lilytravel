@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n";
+import { detectLocaleFromHeader, LOCALES } from "@/lib/i18n";
 
 const PUBLIC_FILE = /\.(.*)$/;
 
@@ -27,11 +27,13 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const targetPath =
-    pathname === "/" ? `/${DEFAULT_LOCALE}` : `/${DEFAULT_LOCALE}${pathname}`;
+  const locale = detectLocaleFromHeader(request.headers.get("accept-language"));
+  const targetPath = pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
   const redirectUrl = new URL(`${targetPath}${search}`, request.url);
 
-  return NextResponse.redirect(redirectUrl);
+  const response = NextResponse.redirect(redirectUrl);
+  response.headers.set("Vary", "Accept-Language");
+  return response;
 }
 
 export const config = {
