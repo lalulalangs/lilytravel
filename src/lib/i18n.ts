@@ -233,7 +233,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       title:
         "Lily Global Travel | Rental Mobil Sidoarjo & Bandara Juanda",
       description:
-        "Lily Global Travel (CV Lily Global Group) di Waru, Sidoarjo menyediakan sewa mobil harian/mingguan/bulanan, antar-jemput Bandara Juanda, Tour Bromo, dan perjalanan bisnis.",
+        "Lily Global Travel (CV Lily Global Group) menyediakan sewa mobil harian/mingguan/bulanan, antar-jemput Bandara Juanda, Tour Bromo, dan perjalanan bisnis.",
       keywords: [
         "Lily Global Travel",
         "CV Lily Global Group",
@@ -241,7 +241,6 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         "sewa mobil Surabaya",
         "antar jemput Bandara Juanda",
         "paket Tour Bromo",
-        "rental mobil Waru Sidoarjo",
       ],
     },
     nav: {
@@ -258,7 +257,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       seo: {
         title: "Daftar Armada & Harga Sewa Mobil | Lily Global Travel",
         description:
-          "Lihat pilihan armada mobil Lily Global Travel di Waru, Sidoarjo mulai Rp 400.000/hari. Tersedia Avanza, Innova Reborn, Zenix, Fortuner, hingga Alphard lepas kunci atau dengan sopir.",
+          "Lihat pilihan armada mobil Lily Global Travel mulai Rp 400.000/hari. Tersedia Avanza, Innova Reborn, Zenix, Fortuner, hingga Alphard lepas kunci atau dengan sopir.",
         keywords: [
           "daftar armada Lily Global Travel",
           "harga sewa mobil Sidoarjo",
@@ -344,7 +343,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       pageHeading: "Jalan-jalan ke Bromo dan Jawa Timur tanpa ribet",
       pageSubtitle:
-        "Berangkat nyaman dari Waru, Sidoarjo, Surabaya, atau Bandara Juanda. Pilih paket yang sudah siap atau atur sendiri rute Custom Trip kamu.",
+        "Berangkat nyaman dari Surabaya atau Bandara Juanda. Pilih paket yang sudah siap atau atur sendiri rute Custom Trip kamu.",
       bromo: {
         title: "Paket Tour Bromo",
         subtitle:
@@ -496,7 +495,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       title:
         "Lily Global Travel | Sidoarjo Car Rental & Juanda Transfer",
       description:
-        "Lily Global Travel (CV Lily Global Group) in Waru, Sidoarjo offers daily/weekly/monthly car rental, Juanda Airport transfers, Mount Bromo tours, and business travel.",
+        "Lily Global Travel (CV Lily Global Group) offers daily/weekly/monthly car rental, Juanda Airport transfers, Mount Bromo tours, and business travel.",
       keywords: [
         "Lily Global Travel",
         "CV Lily Global Group",
@@ -520,7 +519,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       seo: {
         title: "Car Fleet & Daily Rental Rates | Lily Global Travel",
         description:
-          "Browse Lily Global Travel car rental fleet in Waru, Sidoarjo starting from Rp 400.000/day. Avanza, Innova Reborn, Zenix, Fortuner, and Alphard for self-drive or with driver.",
+          "Browse Lily Global Travel car rental fleet starting from Rp 400.000/day. Avanza, Innova Reborn, Zenix, Fortuner, and Alphard for self-drive or with driver.",
         keywords: [
           "Lily Global Travel car fleet",
           "Sidoarjo car rental rates",
@@ -606,7 +605,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       pageHeading: "Explore Mount Bromo and East Java with ease",
       pageSubtitle:
-        "Smooth private pickups from Waru, Sidoarjo, Surabaya, or Juanda Airport. Pick a ready-made package or build your own Custom Trip.",
+        "Smooth private pickups from Surabaya or Juanda Airport. Pick a ready-made package or build your own Custom Trip.",
       bromo: {
         title: "Mount Bromo Tour Package",
         subtitle:
