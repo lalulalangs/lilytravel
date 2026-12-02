@@ -196,36 +196,36 @@ export default async function PaketWisataPage({
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          <div className="mt-8 -mx-6 flex gap-4 overflow-x-auto px-6 pb-2 snap-x snap-mandatory scroll-pl-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
             {STANDARD_TOUR_PACKAGES.map((pkg) => {
               const whatsappHref = buildTourWhatsappUrl(pkg, locale);
 
               return (
                 <Card
                   key={pkg.id}
-                  className="flex flex-col gap-0 rounded-xl border border-border bg-card p-3.5 ring-0 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary/40 sm:p-6"
+                  className="flex w-[82%] max-w-[300px] shrink-0 snap-start flex-col gap-0 rounded-xl border border-border bg-card p-6 ring-0 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary/40 sm:w-auto sm:max-w-none sm:shrink"
                 >
-                  <CardContent className="flex flex-1 flex-col justify-between gap-3.5 p-0 sm:gap-5">
-                    <div className="space-y-1.5 sm:space-y-2.5">
-                      <p className="text-xs font-medium text-primary sm:text-sm">
+                  <CardContent className="flex flex-1 flex-col justify-between gap-5 p-0">
+                    <div className="space-y-2.5">
+                      <p className="text-sm font-medium text-primary">
                         {pkg.category}
                       </p>
 
-                      <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-base">
+                      <h3 className="text-base font-semibold leading-snug text-foreground">
                         {pkg.name[locale]}
                       </h3>
 
-                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground sm:gap-2 sm:text-sm">
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <Clock
-                          className="size-3.5 shrink-0 sm:size-4"
+                          className="size-4 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{pkg.duration[locale]}</span>
                       </div>
 
-                      <div className="flex items-start gap-1.5 text-xs text-muted-foreground sm:items-center sm:gap-2 sm:text-sm">
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <Users
-                          className="mt-0.5 size-3.5 shrink-0 sm:mt-0 sm:size-4"
+                          className="size-4 shrink-0"
                           aria-hidden="true"
                         />
                         <span>
@@ -234,21 +234,21 @@ export default async function PaketWisataPage({
                         </span>
                       </div>
 
-                      <p className="pt-0.5 text-xs leading-relaxed text-muted-foreground sm:pt-1 sm:text-sm">
+                      <p className="pt-1 text-sm leading-relaxed text-muted-foreground">
                         {pkg.description[locale]}
                       </p>
                     </div>
 
-                    <div className="flex flex-col gap-2.5 border-t border-border pt-3 sm:gap-3 sm:pt-4">
+                    <div className="flex flex-col gap-3 border-t border-border pt-4">
                       <div>
-                        <p className="text-xs text-muted-foreground sm:text-sm">
+                        <p className="text-sm text-muted-foreground">
                           {dict.tours.startFrom}
                         </p>
-                        <p className="mt-1 flex flex-wrap items-baseline gap-x-1">
-                          <span className="text-base font-semibold tracking-[-0.02em] text-foreground tabular-nums whitespace-nowrap sm:text-2xl">
+                        <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
+                          <span className="text-2xl font-semibold tracking-[-0.02em] text-foreground tabular-nums whitespace-nowrap">
                             {formatIdr(pkg.priceIdr)}
                           </span>
-                          <span className="text-xs font-normal text-muted-foreground sm:text-sm">
+                          <span className="text-sm font-normal text-muted-foreground">
                             {dict.tours.perPackage}
                           </span>
                         </p>
@@ -257,7 +257,7 @@ export default async function PaketWisataPage({
                       <Button
                         asChild
                         variant="outline"
-                        className="h-9 w-full rounded-full border-border bg-secondary/60 px-2.5 text-xs font-medium text-foreground transition-[background-color,border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary hover:bg-primary hover:text-primary-foreground sm:h-10 sm:px-4 sm:text-sm"
+                        className="h-10 w-full rounded-full border-border bg-secondary/60 text-sm font-medium text-foreground transition-[background-color,border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary hover:bg-primary hover:text-primary-foreground"
                       >
                         <a
                           href={whatsappHref}
@@ -265,7 +265,7 @@ export default async function PaketWisataPage({
                           rel="noopener noreferrer"
                         >
                           <span>{dict.tours.bookCta}</span>
-                          <ChevronRight className="size-3.5 sm:size-4" aria-hidden="true" />
+                          <ChevronRight className="size-4" aria-hidden="true" />
                         </a>
                       </Button>
                     </div>
