@@ -239,7 +239,11 @@ export function FleetCard({
             )}
           >
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-              <span>{dict.fleet.card.bookCta}</span>
+              <span>
+                {vehicle.vehicleType === "motorcycle"
+                  ? dict.fleet.card.bookCtaScooter
+                  : dict.fleet.card.bookCta}
+              </span>
               <ChevronRight className="size-3.5 sm:size-4" aria-hidden="true" />
             </a>
           </Button>

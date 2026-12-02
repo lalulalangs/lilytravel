@@ -154,6 +154,7 @@ export interface Dictionary {
       seatsUnit: string;
       helmetsUnit: string;
       bookCta: string;
+      bookCtaScooter: string;
       imageAltSuffix: string;
     };
     clarityTitle: string;
@@ -352,6 +353,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         seatsUnit: "kursi",
         helmetsUnit: "helm",
         bookCta: "Tanya unit ini",
+        bookCtaScooter: "Tanya unit ini",
         imageAltSuffix: "Sewa mobil Sidoarjo di Lily Global Travel",
       },
       clarityTitle: "Info tarif dan cara pesan",
@@ -669,6 +671,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         seatsUnit: "seats",
         helmetsUnit: "helmets",
         bookCta: "Ask about this car",
+        bookCtaScooter: "Ask about this scooter",
         imageAltSuffix: "Car rental in Sidoarjo by Lily Global Travel",
       },
       clarityTitle: "Rates and how booking works",
