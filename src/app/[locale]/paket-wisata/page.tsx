@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Car, ChevronRight, Clock, MapPin, Users } from "lucide-react";
@@ -6,20 +7,15 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CustomTripBuilder } from "@/components/tours/CustomTripBuilder";
+import { TourDestinationCatalog } from "@/components/tours/TourDestinationCatalog";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { formatIdr } from "@/lib/fleet";
 import { getDictionary, isValidLocale, withLocalePath } from "@/lib/i18n";
 import {
   buildBreadcrumbJsonLd,
   buildTourPackagesItemListJsonLd,
 } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import {
-  buildBromoWhatsappUrl,
-  buildTourWhatsappUrl,
-  STANDARD_TOUR_PACKAGES,
-} from "@/lib/tours";
+import { buildBromoWhatsappUrl, TOUR_DESTINATIONS } from "@/lib/tours";
 
 export async function generateMetadata({
   params,
@@ -105,7 +101,18 @@ export default async function PaketWisataPage({
           aria-labelledby="bromo-tour-heading"
           className="border-y border-border bg-card bg-[radial-gradient(ellipse_60%_90%_at_90%_0%,rgba(212,168,83,0.10),transparent_65%)] py-14 sm:py-16"
         >
-          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-6 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-10">
+          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-6 lg:grid-cols-[280px_1.25fr_1fr] lg:items-center lg:gap-10">
+            <div className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-xl border border-border bg-secondary lg:mx-0">
+              <Image
+                src="/images/tours/bromo.webp"
+                alt={`Explore Bromo - ${dict.tours.bromo.title}`}
+                fill
+                preload
+                sizes="(max-width: 1023px) 280px, 280px"
+                className="object-cover object-center"
+              />
+            </div>
+
             <div className="space-y-4">
               <h2
                 id="bromo-tour-heading"
@@ -141,7 +148,7 @@ export default async function PaketWisataPage({
               </ul>
             </div>
 
-            <div className="flex flex-col gap-4 border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+            <div className="flex flex-col gap-4 border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
               <div>
                 <p className="text-sm text-muted-foreground">
                   {dict.tours.bromo.priceLabel}
@@ -179,102 +186,11 @@ export default async function PaketWisataPage({
           </div>
         </section>
 
-        {/* Standard Tour Packages Grid */}
-        <section
-          aria-labelledby="standard-tours-heading"
-          className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20"
-        >
-          <div>
-            <h2
-              id="standard-tours-heading"
-              className="text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl"
-            >
-              {dict.tours.standardHeading}
-            </h2>
-            <p className="mt-2 max-w-[60ch] text-base text-muted-foreground sm:text-lg">
-              {dict.tours.standardSubtitle}
-            </p>
-          </div>
-
-          <div className="mt-8 -mx-6 flex gap-4 overflow-x-auto px-6 pb-2 snap-x snap-mandatory scroll-pl-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
-            {STANDARD_TOUR_PACKAGES.map((pkg) => {
-              const whatsappHref = buildTourWhatsappUrl(pkg, locale);
-
-              return (
-                <Card
-                  key={pkg.id}
-                  className="flex w-[82%] max-w-[300px] shrink-0 snap-start flex-col gap-0 rounded-xl border border-border bg-card p-6 ring-0 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary/40 sm:w-auto sm:max-w-none sm:shrink"
-                >
-                  <CardContent className="flex flex-1 flex-col justify-between gap-5 p-0">
-                    <div className="space-y-2.5">
-                      <p className="text-sm font-medium text-primary">
-                        {pkg.category}
-                      </p>
-
-                      <h3 className="text-base font-semibold leading-snug text-foreground">
-                        {pkg.name[locale]}
-                      </h3>
-
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Clock
-                          className="size-4 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{pkg.duration[locale]}</span>
-                      </div>
-
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Users
-                          className="size-4 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          {dict.tours.maxPassengersPrefix} {pkg.seats}{" "}
-                          {dict.tours.paxUnit} · {pkg.unitInfo}
-                        </span>
-                      </div>
-
-                      <p className="pt-1 text-sm leading-relaxed text-muted-foreground">
-                        {pkg.description[locale]}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-col gap-3 border-t border-border pt-4">
-                      <div>
-                        <p className="text-sm text-muted-foreground">
-                          {dict.tours.startFrom}
-                        </p>
-                        <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
-                          <span className="text-2xl font-semibold tracking-[-0.02em] text-foreground tabular-nums whitespace-nowrap">
-                            {formatIdr(pkg.priceIdr)}
-                          </span>
-                          <span className="text-sm font-normal text-muted-foreground">
-                            {dict.tours.perPackage}
-                          </span>
-                        </p>
-                      </div>
-
-                      <Button
-                        asChild
-                        variant="outline"
-                        className="h-10 w-full rounded-full border-border bg-secondary/60 text-sm font-medium text-foreground transition-[background-color,border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary hover:bg-primary hover:text-primary-foreground"
-                      >
-                        <a
-                          href={whatsappHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span>{dict.tours.bookCta}</span>
-                          <ChevronRight className="size-4" aria-hidden="true" />
-                        </a>
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </section>
+        {/* 16 Destination Posters Catalog */}
+        <TourDestinationCatalog
+          locale={locale}
+          destinations={TOUR_DESTINATIONS}
+        />
 
         {/* Interactive Custom Trip Builder */}
         <CustomTripBuilder locale={locale} />

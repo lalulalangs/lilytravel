@@ -176,10 +176,13 @@ export interface Dictionary {
     };
     standardHeading: string;
     standardSubtitle: string;
-    startFrom: string;
-    perPackage: string;
-    maxPassengersPrefix: string;
-    paxUnit: string;
+    regionFilterAria: string;
+    regions: {
+      all: string;
+      "east-java": string;
+      "central-west-java": string;
+      "bali-nusra": string;
+    };
     bookCta: string;
     customTrip: {
       heading: string;
@@ -192,7 +195,7 @@ export interface Dictionary {
       recommendedVehicleLabel: string;
       cta: string;
       destinations: Record<
-        "bromo" | "malang" | "ijen" | "surabaya" | "juanda" | "other",
+        "bromo" | "malang" | "ijen" | "yogyakarta" | "bali" | "other",
         string
       >;
       durations: Record<"midnight" | "oneday" | "2d1n" | "3d2n", string>;
@@ -349,22 +352,22 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     tours: {
       seo: {
-        title: "Paket Wisata Jawa Timur & Tour Bromo | Lily Global Travel",
+        title: "Paket Wisata & Tour Bromo Jawa Timur | Lily Global Travel",
         description:
-          "Paket Tour Bromo private dari Sidoarjo, Surabaya, dan Bandara Juanda, serta City Tour, Full Day, 2H1M, Rombongan Hiace, dan Custom Trip. Reservasi via WhatsApp.",
+          "Paket wisata private ke Bromo, Malang, Ijen, Yogyakarta, Bandung, Bali, Lombok, dan Labuan Bajo. Berangkat dari Surabaya, Sidoarjo, atau Bandara Juanda.",
         keywords: [
           "paket Tour Bromo",
           "paket wisata Bromo dari Surabaya",
-          "paket wisata Sidoarjo",
-          "paket wisata Jawa Timur",
+          "paket wisata Malang Batu",
+          "paket wisata Kawah Ijen",
+          "paket wisata Yogyakarta Bali",
           "custom trip Jawa Timur",
-          "paket rombongan Hiace Surabaya",
           "Lily Global Travel",
         ],
       },
-      pageHeading: "Jalan-jalan ke Bromo dan Jawa Timur tanpa ribet",
+      pageHeading: "Jalan-jalan ke Bromo dan destinasi favorit tanpa ribet",
       pageSubtitle:
-        "Berangkat nyaman dari Surabaya atau Bandara Juanda. Pilih paket yang sudah siap atau atur sendiri rute Custom Trip kamu.",
+        "Berangkat nyaman dari Surabaya atau Bandara Juanda. Pilih destinasi wisata populer atau atur sendiri rute Custom Trip kamu.",
       bromo: {
         title: "Paket Tour Bromo",
         subtitle:
@@ -382,13 +385,16 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         cta: "Tanya Paket Bromo",
         customLinkLabel: "Atau atur jadwal di Custom Trip",
       },
-      standardHeading: "Paket wisata praktis, tinggal duduk santai",
+      standardHeading: "Pilih destinasi wisata favorit kamu",
       standardSubtitle:
-        "Unit, sopir, dan rute sudah beres kami siapkan. Kamu tinggal nikmati perjalanannya.",
-      startFrom: "Mulai dari",
-      perPackage: "/ paket",
-      maxPassengersPrefix: "Maks.",
-      paxUnit: "orang",
+        "Tersedia 16 destinasi populer mulai dari Jawa Timur, Jawa Tengah, Bandung, sampai Bali, Lombok, dan Labuan Bajo.",
+      regionFilterAria: "Filter wilayah destinasi",
+      regions: {
+        all: "Semua",
+        "east-java": "Jawa Timur",
+        "central-west-java": "Jateng, DIY & Bandung",
+        "bali-nusra": "Bali, Lombok & NTT",
+      },
       bookCta: "Tanya paket ini",
       customTrip: {
         heading: "Susun Custom Trip kamu sendiri",
@@ -405,8 +411,8 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           bromo: "Gunung Bromo",
           malang: "Malang & Batu",
           ijen: "Kawah Ijen",
-          surabaya: "Surabaya & Sidoarjo",
-          juanda: "Bandara Juanda",
+          yogyakarta: "Yogyakarta",
+          bali: "Bali",
           other: "Rute Lainnya",
         },
         durations: {
@@ -430,8 +436,8 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       clarityTitle: "Info paket wisata dan cara pesan",
       clarityPoints: [
-        "Tarif paket reguler adalah harga mulai sebagai patokan awal. Estimasi finalnya disesuaikan lagi dengan rute, titik jemput, dan tanggal berangkat.",
-        "Paket Tour Bromo dan Custom Trip berjalan secara private, jadi jam berangkat dan titik mampirnya lebih fleksibel buat rombongan kamu.",
+        "Tarif setiap destinasi menyesuaikan jumlah peserta, durasi perjalanan, pilihan armada, serta kebutuhan seperti Jeep 4x4 Bromo atau tiket masuk.",
+        "Paket Tour Bromo, destinasi pilihan, dan Custom Trip berjalan secara private sehingga jam berangkat dan titik mampirnya lebih fleksibel.",
         "Penjemputan siap untuk area Sidoarjo, Surabaya, dan Bandara Internasional Juanda.",
       ],
       fleetCrossLinkPrompt:
@@ -613,22 +619,22 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     tours: {
       seo: {
-        title: "Mount Bromo & East Java Tour Packages | Lily Global Travel",
+        title: "Mount Bromo & Indonesia Tour Packages | Lily Global Travel",
         description:
-          "Private Mount Bromo tours from Juanda Airport, Sidoarjo, and Surabaya, plus City Tour, Full Day, 2D1N, Hiace Group Tour, and Custom Trip. Book via WhatsApp.",
+          "Private tours to Mount Bromo, Malang, Ijen, Yogyakarta, Bandung, Bali, Lombok, and Labuan Bajo with pickup from Surabaya, Sidoarjo, or Juanda Airport.",
         keywords: [
           "Mount Bromo tour from Surabaya",
           "Mount Bromo private tour Juanda",
           "East Java tour packages",
-          "Surabaya city tour with driver",
-          "Hiace group tour Surabaya",
+          "Yogyakarta Bali tour package",
+          "Ijen Crater tour",
           "custom trip East Java",
           "Lily Global Travel",
         ],
       },
-      pageHeading: "Explore Mount Bromo and East Java with ease",
+      pageHeading: "Explore Mount Bromo and top destinations with ease",
       pageSubtitle:
-        "Smooth private pickups from Surabaya or Juanda Airport. Pick a ready-made package or build your own Custom Trip.",
+        "Smooth private pickups from Surabaya or Juanda Airport. Pick your destination or build your own Custom Trip.",
       bromo: {
         title: "Mount Bromo Tour Package",
         subtitle:
@@ -646,13 +652,16 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         cta: "Ask Bromo Package",
         customLinkLabel: "Or customize in Custom Trip below",
       },
-      standardHeading: "Ready-made tours, just sit back and enjoy",
+      standardHeading: "Pick your next destination",
       standardSubtitle:
-        "Car, driver, and route are sorted for you so you can focus on the trip.",
-      startFrom: "Starting from",
-      perPackage: "/ package",
-      maxPassengersPrefix: "Max",
-      paxUnit: "pax",
+        "16 popular routes across East Java, Central Java, Bandung, Bali, Lombok, and Labuan Bajo.",
+      regionFilterAria: "Filter destinations by region",
+      regions: {
+        all: "All",
+        "east-java": "East Java",
+        "central-west-java": "Central Java & Bandung",
+        "bali-nusra": "Bali, Lombok & NTT",
+      },
       bookCta: "Ask about this tour",
       customTrip: {
         heading: "Build your own Custom Trip",
@@ -669,8 +678,8 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           bromo: "Mount Bromo",
           malang: "Malang & Batu",
           ijen: "Ijen Crater",
-          surabaya: "Surabaya & Sidoarjo",
-          juanda: "Juanda Airport",
+          yogyakarta: "Yogyakarta",
+          bali: "Bali",
           other: "Other Route",
         },
         durations: {
@@ -694,8 +703,8 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       clarityTitle: "Tour pricing and booking notes",
       clarityPoints: [
-        "Standard tour rates are starting prices to guide your budget; final quotes follow your route, pickup point, and travel dates.",
-        "Mount Bromo and Custom Trips run privately, giving your group flexible departure times and stops.",
+        "Tour rates depend on your group size, duration, vehicle choice, and extras such as 4x4 Bromo Jeep or entrance tickets.",
+        "Mount Bromo, regional tours, and Custom Trips run privately, giving your group flexible departure times and stops.",
         "Pickup is available across Sidoarjo, Surabaya, and Juanda International Airport.",
       ],
       fleetCrossLinkPrompt:

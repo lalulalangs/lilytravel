@@ -1,5 +1,5 @@
 import { FLEET_VEHICLES } from "@/lib/fleet";
-import { STANDARD_TOUR_PACKAGES } from "@/lib/tours";
+import { TOUR_DESTINATIONS } from "@/lib/tours";
 import {
   getDictionary,
   LOCALE_META,
@@ -153,43 +153,20 @@ export function buildFleetItemListJsonLd(locale: Locale): JsonLdObject {
 export function buildTourPackagesItemListJsonLd(locale: Locale): JsonLdObject {
   const dict = getDictionary(locale);
 
-  const bromoTrip = {
+  const trips = TOUR_DESTINATIONS.map((dest) => ({
     "@type": "TouristTrip",
-    name: dict.tours.bromo.title,
-    description: dict.tours.bromo.subtitle,
-    touristType: locale === "id" ? "Private Trip" : "Private Tour",
+    name: dest.name[locale],
+    description: dest.description[locale],
+    touristType: dict.tours.regions[dest.region],
+    image: toAbsoluteUrl(dest.imagePath),
     provider: {
       "@id": ORGANIZATION_ID,
     },
     itinerary: {
       "@type": "Place",
-      name: "Gunung Bromo, Jawa Timur",
-    },
-  };
-
-  const standardTrips = STANDARD_TOUR_PACKAGES.map((pkg) => ({
-    "@type": "TouristTrip",
-    name: pkg.name[locale],
-    description: pkg.description[locale],
-    touristType: pkg.category,
-    provider: {
-      "@id": ORGANIZATION_ID,
-    },
-    itinerary: {
-      "@type": "Place",
-      name: pkg.placeName,
-    },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "IDR",
-      price: pkg.priceIdr,
-      offeredBy: {
-        "@id": ORGANIZATION_ID,
-      },
+      name: dest.placeName,
     },
   }));
-
-  const allTrips = [bromoTrip, ...standardTrips];
 
   return {
     "@context": "https://schema.org",
@@ -197,8 +174,8 @@ export function buildTourPackagesItemListJsonLd(locale: Locale): JsonLdObject {
     name: dict.tours.pageHeading,
     description: dict.tours.seo.description,
     url: toAbsoluteUrl(withLocalePath(locale, "/paket-wisata")),
-    numberOfItems: allTrips.length,
-    itemListElement: allTrips.map((trip, index) => ({
+    numberOfItems: trips.length,
+    itemListElement: trips.map((trip, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: trip,
