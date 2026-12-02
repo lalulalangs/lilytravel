@@ -193,8 +193,8 @@ export function buildFleetWhatsappUrl(
 
   const message =
     locale === "id"
-      ? `Halo Yuly (Lily Global Travel), saya ingin menanyakan ketersediaan sewa ${vehicleName} (${modeLabel}).`
-      : `Hello Yuly (Lily Global Travel), I would like to inquire about renting ${vehicleName} (${modeLabel}).`;
+      ? `Halo Kak Yuly (Lily Global Travel), aku mau tanya ketersediaan sewa ${vehicleName} (${modeLabel}).`
+      : `Hi Yuly (Lily Global Travel), I'd love to check availability for ${vehicleName} (${modeLabel}).`;
 
   return `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(message)}`;
 }

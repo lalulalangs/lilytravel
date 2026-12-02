@@ -25,8 +25,8 @@ export const STANDARD_TOUR_PACKAGES: readonly TourPackageItem[] = [
     duration: { id: "10 jam", en: "10 hours" },
     name: { id: "Paket City Tour", en: "City Tour Package" },
     description: {
-      id: "Keliling destinasi favorit Surabaya dan Sidoarjo termasuk unit, sopir, dan BBM area kota.",
-      en: "Explore Surabaya and Sidoarjo city highlights with vehicle, driver, and city fuel included.",
+      id: "Keliling spot favorit Surabaya dan Sidoarjo tanpa ribet, sudah termasuk unit, sopir, dan BBM area kota.",
+      en: "Explore Surabaya and Sidoarjo highlights effortlessly with car, driver, and city fuel included.",
     },
   },
   {
@@ -39,8 +39,8 @@ export const STANDARD_TOUR_PACKAGES: readonly TourPackageItem[] = [
     duration: { id: "12 jam", en: "12 hours" },
     name: { id: "Paket Wisata Full Day", en: "Full Day Tour Package" },
     description: {
-      id: "Perjalanan seharian nyaman untuk rute pantai, pegunungan, atau wisata keluarga Jawa Timur.",
-      en: "Comfortable full-day trip for scenic coastal, highland, or family routes across East Java.",
+      id: "Jalan-jalan seharian lebih nyaman bareng keluarga untuk rute pantai atau perbukitan Jawa Timur.",
+      en: "A relaxed full-day ride with family for coastal, highland, or scenic routes across East Java.",
     },
   },
   {
@@ -53,8 +53,8 @@ export const STANDARD_TOUR_PACKAGES: readonly TourPackageItem[] = [
     duration: { id: "2H1M", en: "2D1N" },
     name: { id: "Paket Wisata 2H1M", en: "2D1N Tour Package" },
     description: {
-      id: "Rute wisata dua hari satu malam dengan jadwal fleksibel sesuai destinasi pilihan Anda.",
-      en: "Two-day, one-night itinerary with flexible stops tailored to your wish list.",
+      id: "Liburan dua hari satu malam dengan jadwal santai yang bisa disesuaikan sama destinasi pilihan kamu.",
+      en: "Two-day, one-night getaway with flexible stops tailored to your wish list.",
     },
   },
   {
@@ -67,8 +67,8 @@ export const STANDARD_TOUR_PACKAGES: readonly TourPackageItem[] = [
     duration: { id: "12 jam", en: "12 hours" },
     name: { id: "Paket Rombongan Hiace", en: "Hiace Group Tour" },
     description: {
-      id: "Kabin lega dan bagasi luas untuk rombongan kantor, komunitas, atau keluarga besar.",
-      en: "Spacious cabin and luggage room ideal for office outings, groups, or big families.",
+      id: "Pas buat rombongan kantor, komunitas, atau keluarga besar dengan kabin lega dan bagasi luas.",
+      en: "Great for office outings, groups, or big families with roomy seating and luggage space.",
     },
   },
 ];
@@ -135,8 +135,8 @@ export function getRecommendedVehicle(
 export function buildBromoWhatsappUrl(locale: Locale): string {
   const message =
     locale === "id"
-      ? "Halo Yuly (Lily Global Travel), saya tertarik dengan Paket Tour Bromo private. Bisa info ketersediaan jadwal dan estimasi tarifnya?"
-      : "Hello Yuly (Lily Global Travel), I am interested in the private Mount Bromo Tour Package. Could you share schedule availability and pricing?";
+      ? "Halo Kak Yuly (Lily Global Travel), aku tertarik sama Paket Tour Bromo private. Boleh minta info jadwal dan estimasi tarifnya?"
+      : "Hi Yuly (Lily Global Travel), I'm interested in the private Mount Bromo Tour Package. Could you share schedule options and rates?";
 
   return `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(message)}`;
 }
@@ -149,8 +149,8 @@ export function buildTourWhatsappUrl(
   const price = formatIdr(pkg.priceIdr);
   const message =
     locale === "id"
-      ? `Halo Yuly (Lily Global Travel), saya tertarik dengan ${title} (${pkg.unitInfo}, mulai ${price} / paket). Bisa info jadwal dan detailnya?`
-      : `Hello Yuly (Lily Global Travel), I am interested in the ${title} (${pkg.unitInfo}, starting ${price} / package). Could you share the schedule and details?`;
+      ? `Halo Kak Yuly (Lily Global Travel), aku mau tanya tentang ${title} (${pkg.unitInfo}, mulai ${price} / paket). Boleh info jadwal dan detailnya?`
+      : `Hi Yuly (Lily Global Travel), I'd love to ask about the ${title} (${pkg.unitInfo}, starting ${price} / package). Could you share the schedule and details?`;
 
   return `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(message)}`;
 }
@@ -171,8 +171,8 @@ export function buildCustomTripWhatsappUrl(
 ): string {
   const message =
     locale === "id"
-      ? `Halo Yuly (Lily Global Travel), saya ingin konsultasi Custom Trip:\n- Destinasi: ${destinationsText}\n- Durasi: ${durationText}\n- Peserta: ${groupSizeText}\n- Titik jemput: ${pickupText}\nMohon info estimasi harga dan ketersediaan armadanya.`
-      : `Hello Yuly (Lily Global Travel), I would like to plan a Custom Trip:\n- Destinations: ${destinationsText}\n- Duration: ${durationText}\n- Group size: ${groupSizeText}\n- Pickup point: ${pickupText}\nPlease share estimated pricing and vehicle availability.`;
+      ? `Halo Kak Yuly (Lily Global Travel), aku mau konsultasi Custom Trip:\n- Destinasi: ${destinationsText}\n- Durasi: ${durationText}\n- Peserta: ${groupSizeText}\n- Titik jemput: ${pickupText}\nBoleh minta estimasi harga dan unit yang ready?`
+      : `Hi Yuly (Lily Global Travel), I'd like to plan a Custom Trip:\n- Destinations: ${destinationsText}\n- Duration: ${durationText}\n- Group size: ${groupSizeText}\n- Pickup point: ${pickupText}\nCould you share estimated pricing and car availability?`;
 
   return `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(message)}`;
 }

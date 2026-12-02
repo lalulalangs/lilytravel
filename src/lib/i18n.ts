@@ -268,17 +268,17 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           "sewa Alphard Surabaya",
         ],
       },
-      previewHeading: "Pilihan armada unggulan",
+      previewHeading: "Pilih mobil yang pas buat kamu",
       previewSubtitle:
-        "Unit mobil terawat siap pakai untuk kebutuhan lepas kunci maupun dengan sopir.",
+        "Unitnya terawat dan siap dipakai jalan, mau lepas kunci atau pakai sopir tinggal pilih.",
       seeAllCta: "Lihat semua armada",
       previewNoteSelfDrive:
-        "Menampilkan 4 unit unggulan dari 9 pilihan mobil lepas kunci yang tersedia.",
+        "Ini 4 pilihan terfavorit dari total 9 mobil lepas kunci yang siap kamu pakai.",
       previewNoteWithDriver:
-        "Menampilkan 4 paket dengan sopir. Unit lain seperti Fortuner, Camry, atau Lexus tersedia berdasarkan permintaan.",
-      catalogHeading: "Daftar armada dan harga sewa mobil",
+        "Ini 4 paket populer dengan sopir. Mau pakai Fortuner, Camry, atau Lexus dengan sopir juga? Langsung tanya aja.",
+      catalogHeading: "Pilih armada yang pas buat rencana kamu",
       catalogSubtitle:
-        "Pilih layanan lepas kunci atau dengan sopir untuk sewa harian, mingguan, bulanan, antar-jemput Bandara Juanda, hingga perjalanan bisnis.",
+        "Mau lepas kunci atau ditemani sopir, semua gampang. Bisa untuk sewa harian, mingguan, bulanan, antar-jemput Bandara Juanda, sampai perjalanan bisnis.",
       breadcrumbAria: "Breadcrumb",
       serviceToggleAria: "Pilih jenis layanan sewa",
       categoryFilterAria: "Filter kategori mobil",
@@ -310,22 +310,22 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         withDriverFromPrefix: "Dengan sopir mulai",
         seatsUnit: "kursi",
         luggageUnit: "koper",
-        bookCta: "Pesan via WhatsApp",
+        bookCta: "Tanya unit ini",
         imageAltSuffix: "Sewa mobil Sidoarjo di Lily Global Travel",
       },
-      clarityTitle: "Informasi tarif dan pemesanan",
+      clarityTitle: "Info tarif dan cara pesan",
       clarityPoints: [
-        "Tarif yang tertera merupakan harga mulai harian sebagai acuan awal.",
-        "Penawaran sewa mingguan, bulanan, antar-jemput Bandara Juanda, Tour Bromo, dan perjalanan bisnis dikonsultasikan langsung lewat WhatsApp.",
-        "Unit lain seperti Toyota Fortuner, Camry, Lexus NX - 300, Terios, dan Toyota Yaris juga dapat diatur dengan layanan sopir sesuai jadwal Anda.",
+        "Tarif yang tampil adalah harga mulai per hari biar kamu gampang bandingin bujet.",
+        "Butuh sewa mingguan, bulanan, jemput Bandara Juanda, Tour Bromo, atau perjalanan dinas? Langsung ngobrol aja lewat WhatsApp.",
+        "Unit lain seperti Toyota Fortuner, Camry, Lexus NX - 300, Terios, dan Toyota Yaris juga bisa diatur pakai sopir sesuai jadwal kamu.",
       ],
       inquiryTitle:
-        "Butuh sewa mingguan, antar-jemput Bandara Juanda, atau paket Tour Bromo?",
+        "Butuh sewa mingguan, jemput di Bandara Juanda, atau paket Tour Bromo?",
       inquirySubtitle:
-        "Hubungi Yuly untuk cek ketersediaan unit terbaru dan estimasi tarif sesuai rute perjalanan Anda.",
-      inquiryCta: "Tanya Ketersediaan di WhatsApp",
+        "Langsung chat Yuly buat cek unit yang ready dan dapetin estimasi harga sesuai rute kamu.",
+      inquiryCta: "Chat Yuly sekarang",
       inquiryWhatsappText:
-        "Halo Yuly (Lily Global Travel), saya ingin menanyakan ketersediaan unit mobil dan penawaran tarif sewa.",
+        "Halo Kak Yuly (Lily Global Travel), aku mau tanya ketersediaan unit mobil dan info tarif sewanya.",
     },
     tours: {
       seo: {
@@ -342,45 +342,45 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           "Lily Global Travel",
         ],
       },
-      pageHeading: "Paket wisata dan Tour Bromo",
+      pageHeading: "Jalan-jalan ke Bromo dan Jawa Timur tanpa ribet",
       pageSubtitle:
-        "Pilihan perjalanan private dari Waru, Sidoarjo, Surabaya, dan Bandara Juanda. Pilih paket siap jalan atau susun rute Custom Trip Anda sendiri.",
+        "Berangkat nyaman dari Waru, Sidoarjo, Surabaya, atau Bandara Juanda. Pilih paket yang sudah siap atau atur sendiri rute Custom Trip kamu.",
       bromo: {
         title: "Paket Tour Bromo",
         subtitle:
-          "Perjalanan private menuju Gunung Bromo dengan penjemputan langsung dari Sidoarjo, Surabaya, atau Bandara Juanda.",
+          "Private trip ke Gunung Bromo yang praktis dengan jemputan langsung dari Sidoarjo, Surabaya, atau Bandara Juanda.",
         highlights: [
-          "Jemput langsung di Sidoarjo, Surabaya, atau Bandara Juanda",
-          "Pilihan jadwal Bromo Midnight Sunrise atau menginap 2H1M",
-          "Private trip nyaman untuk keluarga, pasangan, maupun rombongan",
-          "Armada terawat dan bantuan koordinasi Jeep 4x4 Bromo",
+          "Bisa dijemput langsung di Sidoarjo, Surabaya, atau Bandara Juanda",
+          "Pilih jadwal Bromo Midnight Sunrise atau santai menginap 2H1M",
+          "Private trip nyaman buat keluarga, pasangan, maupun rombongan",
+          "Armada terawat dan kami bantu koordinasi Jeep 4x4 Bromo",
         ],
         priceLabel: "Estimasi tarif",
-        priceValue: "Sesuai peserta & jadwal",
+        priceValue: "Menyesuaikan peserta & jadwal",
         priceNote:
-          "Tarif menyesuaikan jumlah peserta, titik jemput, serta kebutuhan Jeep 4x4 dan tiket masuk.",
-        cta: "Tanya Paket Bromo di WhatsApp",
-        customLinkLabel: "Atau susun jadwal di Custom Trip",
+          "Biayanya mengikuti jumlah peserta, titik jemput, serta kebutuhan Jeep 4x4 dan tiket masuk.",
+        cta: "Tanya Paket Bromo",
+        customLinkLabel: "Atau atur jadwal di Custom Trip",
       },
-      standardHeading: "Pilihan paket wisata reguler",
+      standardHeading: "Paket wisata praktis, tinggal duduk santai",
       standardSubtitle:
-        "Unit, pengemudi, dan rute sudah disiapkan agar Anda tinggal duduk santai.",
+        "Unit, sopir, dan rute sudah beres kami siapkan. Kamu tinggal nikmati perjalanannya.",
       startFrom: "Mulai dari",
       perPackage: "/ paket",
       maxPassengersPrefix: "Maks.",
       paxUnit: "orang",
-      bookCta: "Tanya Paket Ini",
+      bookCta: "Tanya paket ini",
       customTrip: {
-        heading: "Susun Custom Trip Anda",
+        heading: "Susun Custom Trip kamu sendiri",
         subtitle:
-          "Pilih destinasi, durasi, jumlah peserta, dan titik jemput untuk langsung mengirim rencana perjalanan ke WhatsApp Yuly.",
-        destinationLabel: "Destinasi tujuan (bisa pilih lebih dari satu)",
-        durationLabel: "Durasi perjalanan",
-        paxLabel: "Jumlah peserta",
-        pickupLabel: "Titik jemput",
-        summaryHeading: "Ringkasan rencana perjalanan",
+          "Pilih destinasi, durasi, jumlah peserta, dan titik jemput. Rencana trip kamu langsung terformat rapi untuk dikirim ke WhatsApp Yuly.",
+        destinationLabel: "Mau ke mana aja? (boleh pilih lebih dari satu)",
+        durationLabel: "Berapa lama?",
+        paxLabel: "Berangkat berapa orang?",
+        pickupLabel: "Dijemput di mana?",
+        summaryHeading: "Ringkasan rencana trip kamu",
         recommendedVehicleLabel: "Rekomendasi armada",
-        cta: "Kirim Rencana via WhatsApp",
+        cta: "Kirim ke WhatsApp Yuly",
         destinations: {
           bromo: "Gunung Bromo",
           malang: "Malang & Batu",
@@ -408,27 +408,27 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           other: "Lokasi Lainnya",
         },
       },
-      clarityTitle: "Informasi paket wisata dan pemesanan",
+      clarityTitle: "Info paket wisata dan cara pesan",
       clarityPoints: [
-        "Tarif paket reguler merupakan harga mulai sebagai acuan awal; estimasi final dikonfirmasi sesuai rute, titik jemput, dan jadwal.",
-        "Paket Tour Bromo dan Custom Trip bersifat private trip sehingga waktu keberangkatan dan pemberhentian lebih fleksibel.",
-        "Penjemputan tersedia untuk area Sidoarjo, Surabaya, dan Bandara Internasional Juanda.",
+        "Tarif paket reguler adalah harga mulai sebagai patokan awal. Estimasi finalnya disesuaikan lagi dengan rute, titik jemput, dan tanggal berangkat.",
+        "Paket Tour Bromo dan Custom Trip berjalan secara private, jadi jam berangkat dan titik mampirnya lebih fleksibel buat rombongan kamu.",
+        "Penjemputan siap untuk area Sidoarjo, Surabaya, dan Bandara Internasional Juanda.",
       ],
       fleetCrossLinkPrompt:
-        "Hanya membutuhkan sewa mobil lepas kunci atau dengan sopir tanpa paket wisata?",
+        "Cuma butuh sewa mobil lepas kunci atau dengan sopir tanpa paket wisata?",
       fleetCrossLinkLabel: "Lihat daftar armada",
     },
     home: {
       logoAlt: "Logo Lily Global Travel",
-      heroLine1: "Siap untuk setiap",
-      heroLine2: "perjalanan Anda",
+      heroLine1: "Mau ke mana aja,",
+      heroLine2: "kami siap temani",
       heroSubtitle:
         "Rental mobil, antar-jemput Bandara Juanda, dan paket wisata.",
-      heroCta: "Reservasi Sekarang",
+      heroCta: "Pesan via WhatsApp",
       heroVisualPlaceholder:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      servicesHeading: "Layanan Utama",
-      servicesCta: "Hubungi Yuly",
+      servicesHeading: "Layanan untuk setiap kebutuhan kamu",
+      servicesCta: "Chat Yuly",
       serviceLinks: {
         carRental: "Lihat daftar armada",
         tour: "Lihat paket wisata",
@@ -439,7 +439,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           title: "Sewa Mobil",
           tag: "Harian / Bulanan",
           description:
-            "Sewa harian, mingguan, dan bulanan dengan pilihan sopir atau lepas kunci.",
+            "Sewa harian, mingguan, sampai bulanan. Mau lepas kunci atau pakai sopir, tinggal pilih.",
           placeholder:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
@@ -448,7 +448,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           title: "Antar-Jemput Bandara",
           tag: "Bandara Juanda",
           description:
-            "Layanan penjemputan dan pengantaran tepat waktu termasuk rute Bandara Juanda.",
+            "Jemput dan antar tepat waktu termasuk rute Bandara Juanda biar perjalananmu bebas terburu-buru.",
           placeholder:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
@@ -457,7 +457,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           title: "Paket Tour & Wisata",
           tag: "Tour Bromo",
           description:
-            "Paket perjalanan wisata terencana untuk keluarga dan rombongan, termasuk Tour Bromo.",
+            "Liburan seru bareng keluarga atau rombongan, termasuk paket Tour Bromo yang praktis.",
           placeholder:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
@@ -466,14 +466,14 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           title: "Meeting & Business Trip",
           tag: "Korporasi",
           description:
-            "Armada nyaman dan terjadwal untuk kebutuhan meeting maupun perjalanan dinas.",
+            "Armada nyaman dan terjadwal rapi buat agenda meeting maupun perjalanan dinas kamu.",
           placeholder:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
       ],
       aboutStatement:
         "Lily Global Travel di bawah naungan CV Lily Global Group melayani jasa rental mobil, antar-jemput Bandara Juanda, serta paket wisata dan perjalanan bisnis.",
-      aboutCta: "Chat WhatsApp",
+      aboutCta: "Chat Yuly di WhatsApp",
       contactLabels: {
         address: "Alamat",
         reservation: "Reservasi (Yuly)",
@@ -484,9 +484,9 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     notFound: {
       code: "404",
-      title: "Halaman Tidak Ditemukan",
+      title: "Yah, halamannya nggak ketemu",
       description:
-        "Halaman yang Anda cari belum tersedia atau telah dipindahkan.",
+        "Halaman yang kamu cari belum tersedia atau sudah dipindahkan.",
       backId: "Beranda (ID)",
       backEn: "Home (EN)",
     },
@@ -530,17 +530,17 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           "Alphard rental Sidoarjo",
         ],
       },
-      previewHeading: "Featured car fleet",
+      previewHeading: "Pick the car that fits your trip",
       previewSubtitle:
-        "Well-maintained vehicles ready for self-drive or chauffeured journeys.",
+        "Well-maintained rides ready to go, whether you drive yourself or go with our driver.",
       seeAllCta: "View full fleet",
       previewNoteSelfDrive:
-        "Showing 4 featured cars out of 9 self-drive vehicles available.",
+        "Showing 4 popular picks from 9 self-drive cars ready to book.",
       previewNoteWithDriver:
-        "Showing 4 chauffeured options. Additional units like Fortuner, Camry, or Lexus are available with driver upon request.",
-      catalogHeading: "Car fleet and daily rental rates",
+        "Showing 4 popular with-driver options. Want a Fortuner, Camry, or Lexus with a driver? Just ask us.",
+      catalogHeading: "Find the right car for your trip",
       catalogSubtitle:
-        "Compare self-drive and with-driver vehicles for daily, weekly, or monthly rentals, Juanda Airport transfers, tours, and business trips.",
+        "Self-drive or with a driver, it's up to you. Available for daily, weekly, or monthly rentals, Juanda Airport transfers, and business trips.",
       breadcrumbAria: "Breadcrumb",
       serviceToggleAria: "Select rental service mode",
       categoryFilterAria: "Filter by vehicle category",
@@ -572,22 +572,22 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         withDriverFromPrefix: "With driver from",
         seatsUnit: "seats",
         luggageUnit: "bags",
-        bookCta: "Book via WhatsApp",
+        bookCta: "Ask about this car",
         imageAltSuffix: "Car rental in Sidoarjo by Lily Global Travel",
       },
-      clarityTitle: "Pricing and booking notes",
+      clarityTitle: "Rates and how booking works",
       clarityPoints: [
-        "Displayed rates are indicative daily starting prices.",
-        "Weekly or monthly rentals, Juanda Airport transfers, Mount Bromo tours, and corporate bookings are quoted directly via WhatsApp.",
-        "Other vehicles including Toyota Fortuner, Camry, Lexus NX - 300, Terios, and Toyota Yaris can also be arranged with a driver by request.",
+        "Displayed rates are daily starting prices so you can compare your budget right away.",
+        "Need weekly or monthly rentals, Juanda Airport pickup, a Mount Bromo tour, or business travel? Just chat with us on WhatsApp.",
+        "Other models like Toyota Fortuner, Camry, Lexus NX - 300, Terios, and Toyota Yaris can also be arranged with a driver on request.",
       ],
       inquiryTitle:
-        "Need weekly rental rates, Juanda Airport pickup, or a Mount Bromo tour?",
+        "Need weekly rates, Juanda Airport pickup, or a Mount Bromo tour?",
       inquirySubtitle:
-        "Message Yuly on WhatsApp to confirm live vehicle availability and custom itinerary pricing.",
-      inquiryCta: "Ask Availability on WhatsApp",
+        "Chat with Yuly on WhatsApp to check live availability and get a quick quote for your route.",
+      inquiryCta: "Chat with Yuly now",
       inquiryWhatsappText:
-        "Hello Yuly (Lily Global Travel), I would like to ask about car availability and rental pricing.",
+        "Hi Yuly (Lily Global Travel), I'd love to check car availability and rental rates.",
     },
     tours: {
       seo: {
@@ -604,45 +604,45 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           "Lily Global Travel",
         ],
       },
-      pageHeading: "Tour packages and Mount Bromo",
+      pageHeading: "Explore Mount Bromo and East Java with ease",
       pageSubtitle:
-        "Private tours departing from Waru, Sidoarjo, Surabaya, and Juanda Airport. Choose a ready-made package or build your own Custom Trip.",
+        "Smooth private pickups from Waru, Sidoarjo, Surabaya, or Juanda Airport. Pick a ready-made package or build your own Custom Trip.",
       bromo: {
         title: "Mount Bromo Tour Package",
         subtitle:
-          "Private Mount Bromo trip with direct pickup from Sidoarjo, Surabaya, or Juanda International Airport.",
+          "An easy private trip to Mount Bromo with direct pickup from Sidoarjo, Surabaya, or Juanda International Airport.",
         highlights: [
           "Direct pickup from Sidoarjo, Surabaya, or Juanda Airport",
-          "Bromo Midnight Sunrise or overnight 2D1N schedule options",
+          "Choose Bromo Midnight Sunrise or a relaxed 2D1N stay",
           "Private trip tailored for families, couples, or groups",
-          "Comfortable fleet with 4x4 Bromo Jeep coordination",
+          "Well-kept fleet with 4x4 Bromo Jeep coordination",
         ],
         priceLabel: "Pricing",
-        priceValue: "By group size & date",
+        priceValue: "Tailored to your group & date",
         priceNote:
-          "Rates vary by group size, pickup point, and 4x4 Jeep or entrance requirements.",
-        cta: "Ask Bromo Package on WhatsApp",
+          "Final rates depend on your group size, pickup point, and 4x4 Jeep or entrance needs.",
+        cta: "Ask Bromo Package",
         customLinkLabel: "Or customize in Custom Trip below",
       },
-      standardHeading: "Standard tour packages",
+      standardHeading: "Ready-made tours, just sit back and enjoy",
       standardSubtitle:
-        "Vehicle, driver, and route arranged so you can sit back and enjoy.",
+        "Car, driver, and route are sorted for you so you can focus on the trip.",
       startFrom: "Starting from",
       perPackage: "/ package",
       maxPassengersPrefix: "Max",
       paxUnit: "pax",
-      bookCta: "Ask About Package",
+      bookCta: "Ask about this tour",
       customTrip: {
-        heading: "Build your Custom Trip",
+        heading: "Build your own Custom Trip",
         subtitle:
-          "Select destinations, duration, group size, and pickup location to send a structured trip plan directly to Yuly on WhatsApp.",
-        destinationLabel: "Destinations (select one or more)",
-        durationLabel: "Trip duration",
+          "Pick your destinations, duration, group size, and pickup spot. We'll format your trip plan for a quick WhatsApp chat with Yuly.",
+        destinationLabel: "Where would you like to go? (pick one or more)",
+        durationLabel: "How long?",
         paxLabel: "Group size",
         pickupLabel: "Pickup point",
         summaryHeading: "Your trip plan summary",
-        recommendedVehicleLabel: "Recommended vehicle",
-        cta: "Send Trip Plan on WhatsApp",
+        recommendedVehicleLabel: "Recommended car",
+        cta: "Send to Yuly on WhatsApp",
         destinations: {
           bromo: "Mount Bromo",
           malang: "Malang & Batu",
@@ -670,27 +670,27 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           other: "Other Location",
         },
       },
-      clarityTitle: "Tour package pricing and booking notes",
+      clarityTitle: "Tour pricing and booking notes",
       clarityPoints: [
-        "Displayed package rates are indicative starting prices; final quotes depend on route, pickup point, and travel dates.",
-        "Mount Bromo and Custom Trips are operated as private trips with flexible schedules.",
+        "Standard tour rates are starting prices to guide your budget; final quotes follow your route, pickup point, and travel dates.",
+        "Mount Bromo and Custom Trips run privately, giving your group flexible departure times and stops.",
         "Pickup is available across Sidoarjo, Surabaya, and Juanda International Airport.",
       ],
       fleetCrossLinkPrompt:
-        "Only need self-drive or chauffeured car rental without a tour package?",
+        "Only looking for self-drive or chauffeured car rental without a tour package?",
       fleetCrossLinkLabel: "View car fleet",
     },
     home: {
       logoAlt: "Lily Global Travel Logo",
-      heroLine1: "Be prepared for",
-      heroLine2: "every journey",
+      heroLine1: "Wherever you're headed,",
+      heroLine2: "we've got your ride",
       heroSubtitle:
         "Car rental, Juanda Airport transfers, and tour packages.",
-      heroCta: "Book Now",
+      heroCta: "Chat on WhatsApp",
       heroVisualPlaceholder:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      servicesHeading: "Main Services",
-      servicesCta: "Contact Yuly",
+      servicesHeading: "Services built for every trip",
+      servicesCta: "Chat with Yuly",
       serviceLinks: {
         carRental: "View car fleet",
         tour: "Explore tour packages",
@@ -701,7 +701,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           title: "Car Rental",
           tag: "Daily / Monthly",
           description:
-            "Daily, weekly, and monthly car rental available with driver or self-drive.",
+            "Rent by the day, week, or month, with a driver or self-drive, whatever fits your plan.",
           placeholder:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
@@ -710,7 +710,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           title: "Airport Transfer",
           tag: "Juanda Route",
           description:
-            "Punctual airport pick-up and drop-off services covering Juanda Airport.",
+            "On-time airport pickups and drop-offs including Juanda Airport so you never have to rush.",
           placeholder:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
@@ -719,7 +719,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           title: "Tour & Travel Packages",
           tag: "Bromo Tour",
           description:
-            "Curated leisure trips for families and groups, including Mount Bromo tours.",
+            "Easy, well-paced trips for families and groups, including Mount Bromo tours.",
           placeholder:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
@@ -728,14 +728,14 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
           title: "Meeting & Business Trip",
           tag: "Corporate",
           description:
-            "Reliable scheduled transport for executive meetings and corporate travel.",
+            "Comfortable, punctual rides tailored for meetings and corporate travel.",
           placeholder:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
         },
       ],
       aboutStatement:
         "Lily Global Travel under CV Lily Global Group provides car rental, Juanda Airport transfers, as well as tour packages and business travel.",
-      aboutCta: "WhatsApp Us",
+      aboutCta: "Chat on WhatsApp",
       contactLabels: {
         address: "Address",
         reservation: "Reservation (Yuly)",
@@ -746,9 +746,9 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     notFound: {
       code: "404",
-      title: "Page Not Found",
+      title: "Oops, we couldn't find that page",
       description:
-        "The page you are looking for does not exist or has been moved.",
+        "The page you're looking for isn't here or may have been moved.",
       backId: "Beranda (ID)",
       backEn: "Home (EN)",
     },
