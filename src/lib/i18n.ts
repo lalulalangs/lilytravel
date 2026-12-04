@@ -304,7 +304,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         "Unitnya terawat dan siap dipakai jalan, mau lepas kunci atau pakai sopir tinggal pilih.",
       seeAllCta: "Lihat semua armada",
       previewNoteSelfDrive:
-        "Ini 4 pilihan terfavorit dari total 20 mobil dan 3 motor yang siap kamu pilih.",
+        "Menampilkan seluruh 20 pilihan mobil (plus 3 motor di tab Motor) yang siap kamu pesan.",
       previewNoteWithDriver:
         "Tersedia layanan dengan sopir untuk seluruh 20 unit mobil. Langsung chat Yuly buat cek jadwal dan tarif.",
       previewNoteMotor:
@@ -623,7 +623,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
         "Well-maintained rides ready to go, whether you drive yourself or go with our driver.",
       seeAllCta: "View full fleet",
       previewNoteSelfDrive:
-        "Showing 4 popular picks from 20 cars and 3 motorbikes ready to book.",
+        "Showing all 20 cars (plus 3 motorbikes in the Scooter tab) ready to book.",
       previewNoteWithDriver:
         "With-driver service is available across all 20 cars. Chat with Yuly for dates and custom quotes.",
       previewNoteMotor:

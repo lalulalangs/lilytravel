@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Bike, Car, ChevronRight } from "lucide-react";
 import { FleetCard } from "@/components/fleet/FleetCard";
@@ -28,33 +28,26 @@ export function FleetPreview({
   const dict = getDictionary(locale);
   const [mode, setMode] = useState<FleetServiceMode>("self-drive");
   const [vehicleType, setVehicleType] = useState<FleetVehicleType>("car");
-  const carouselRef = useRef<HTMLDivElement>(null);
-
-  const resetScroll = () => {
-    carouselRef.current?.scrollTo({ left: 0, behavior: "instant" });
-  };
 
   const handleModeChange = (nextMode: FleetServiceMode) => {
     setMode(nextMode);
     if (nextMode === "with-driver") {
       setVehicleType("car");
     }
-    resetScroll();
   };
 
   const handleVehicleTypeChange = (nextType: FleetVehicleType) => {
     setVehicleType(nextType);
-    resetScroll();
   };
 
   const displayedVehicles = vehicles.filter((vehicle) => {
     if (mode === "with-driver") {
-      return vehicle.featured && vehicle.vehicleType === "car";
+      return vehicle.vehicleType === "car";
     }
     if (vehicleType === "motorcycle") {
       return vehicle.vehicleType === "motorcycle";
     }
-    return vehicle.vehicleType === "car" && vehicle.featured;
+    return vehicle.vehicleType === "car";
   });
 
   const noteText =
@@ -149,18 +142,15 @@ export function FleetPreview({
         </div>
       </div>
 
-      <div
-        ref={carouselRef}
-        className="mt-8 -mx-6 flex gap-4 overflow-x-auto px-6 pb-2 snap-x snap-mandatory scroll-pl-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
-      >
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {displayedVehicles.map((vehicle) => (
           <FleetCard
             key={vehicle.id}
             vehicle={vehicle}
             locale={locale}
             mode={mode}
-            imageSizes="(max-width: 639px) 82vw, (max-width: 1023px) 46vw, 270px"
-            className="w-[82%] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink"
+            compactMobile
+            imageSizes="(max-width: 639px) 44vw, (max-width: 1023px) 46vw, 270px"
           />
         ))}
       </div>
