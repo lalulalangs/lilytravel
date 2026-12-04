@@ -146,6 +146,7 @@ export interface Dictionary {
     };
     card: {
       startFrom: string;
+      startFromWithDriver: string;
       perDay: string;
       withDriverNote: string;
       priceInquiryLabel: string;
@@ -345,6 +346,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       card: {
         startFrom: "Mulai dari",
+        startFromWithDriver: "Mulai dari (dengan sopir)",
         perDay: "/ hari",
         withDriverNote: "Dengan sopir",
         priceInquiryLabel: "Harga sewa",
@@ -359,7 +361,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       clarityTitle: "Info tarif dan cara pesan",
       clarityPoints: [
         "Tarif yang tampil adalah harga mulai per hari biar kamu gampang bandingin bujet.",
-        "Untuk unit yang belum tercantum harga, layanan dengan sopir, sewa mingguan, bulanan, jemput Bandara Juanda, atau Tour Bromo, langsung ngobrol lewat WhatsApp.",
+        "Unit luxury & minibus (Denza D9, Toyota Alphard Hybrid, Toyota Hiace, Isuzu Elf) tersedia khusus dengan sopir. Untuk layanan dengan sopir unit lain, sewa mingguan, bulanan, jemput Bandara Juanda, atau Tour Bromo, langsung ngobrol lewat WhatsApp.",
         "Tersedia juga pilihan mobil listrik (Denza D9 & BYD M6) dan minibus rombongan (Toyota Hiace & Isuzu Elf) sesuai jadwal kamu.",
       ],
       toursCrossLinkPrompt: "Sekalian cari paket wisata Bromo atau kota lainnya?",
@@ -663,6 +665,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       card: {
         startFrom: "Starting from",
+        startFromWithDriver: "Starting from (with driver)",
         perDay: "/ day",
         withDriverNote: "With driver",
         priceInquiryLabel: "Rental rate",
@@ -677,7 +680,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
       clarityTitle: "Rates and how booking works",
       clarityPoints: [
         "Displayed rates are daily starting prices so you can compare your budget right away.",
-        "For units without a listed price, with-driver bookings, weekly/monthly rentals, Juanda Airport pickup, or Mount Bromo tours, chat with us on WhatsApp.",
+        "Luxury & minibus units (Denza D9, Toyota Alphard Hybrid, Toyota Hiace, Isuzu Elf) are available with driver only. For with-driver quotes on other cars, weekly/monthly rentals, Juanda Airport pickup, or Mount Bromo tours, chat with us on WhatsApp.",
         "Electric vehicles (Denza D9 & BYD M6) and group minibuses (Toyota Hiace & Isuzu Elf) are also available to arrange for your schedule.",
       ],
       toursCrossLinkPrompt:

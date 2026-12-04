@@ -244,7 +244,9 @@ export function SpokeLandingView({ locale, page }: SpokeLandingViewProps) {
                   <p className="mt-2 text-sm font-medium text-primary tabular-nums">
                     {vehicle.priceIdr !== null
                       ? `${dict.fleet.card.startFrom} ${formatIdr(vehicle.priceIdr)} ${dict.fleet.card.perDay}`
-                      : dict.fleet.card.priceInquiryValue}
+                      : vehicle.withDriverPriceIdr !== undefined
+                        ? `${dict.fleet.card.startFromWithDriver} ${formatIdr(vehicle.withDriverPriceIdr)} ${dict.fleet.card.perDay}`
+                        : dict.fleet.card.priceInquiryValue}
                   </p>
                 </CardContent>
               </Card>

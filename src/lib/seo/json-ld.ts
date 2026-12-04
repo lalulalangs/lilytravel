@@ -118,16 +118,25 @@ export function buildFleetItemListJsonLd(locale: Locale): JsonLdObject {
     url: toAbsoluteUrl(withLocalePath(locale, "/armada")),
     numberOfItems: FLEET_VEHICLES.length,
     itemListElement: FLEET_VEHICLES.map((vehicle, index) => {
-      const offer =
+      const offerPrice =
         vehicle.priceIdr !== null
+          ? vehicle.priceIdr
+          : vehicle.withDriverPriceIdr;
+      const offerMode =
+        vehicle.priceIdr !== null
+          ? dict.fleet.serviceModes["self-drive"]
+          : dict.fleet.serviceModes["with-driver"];
+
+      const offer =
+        offerPrice !== undefined
           ? {
               "@type": "Offer",
-              name: dict.fleet.serviceModes["self-drive"],
+              name: offerMode,
               priceCurrency: "IDR",
-              price: vehicle.priceIdr,
+              price: offerPrice,
               priceSpecification: {
                 "@type": "UnitPriceSpecification",
-                price: vehicle.priceIdr,
+                price: offerPrice,
                 priceCurrency: "IDR",
                 unitCode: "DAY",
               },

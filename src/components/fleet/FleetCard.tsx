@@ -32,11 +32,18 @@ export function FleetCard({
   className,
 }: FleetCardProps) {
   const dict = getDictionary(locale);
+  const effectiveMode: FleetServiceMode = vehicle.driverOnly
+    ? "with-driver"
+    : mode;
   const price = getVehiclePrice(vehicle, mode);
   const transmissionLabel = vehicle.transmission
     ? dict.fleet.transmissions[vehicle.transmission]
     : null;
-  const whatsappHref = buildFleetWhatsappUrl(vehicle.name, mode, locale);
+  const whatsappHref = buildFleetWhatsappUrl(
+    vehicle.name,
+    effectiveMode,
+    locale
+  );
   const isEv = Boolean(vehicle.isElectric);
 
   return (
@@ -183,7 +190,9 @@ export function FleetCard({
                     compactMobile ? "text-[13px] sm:text-sm" : "text-sm"
                   )}
                 >
-                  {dict.fleet.card.startFrom}
+                  {effectiveMode === "with-driver"
+                    ? dict.fleet.card.startFromWithDriver
+                    : dict.fleet.card.startFrom}
                 </p>
                 <p className="mt-1 flex flex-wrap items-baseline gap-x-1">
                   <span

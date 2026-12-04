@@ -26,6 +26,8 @@ export interface FleetVehicle {
   helmets?: number;
   isElectric?: boolean;
   priceIdr: number | null;
+  withDriverPriceIdr?: number;
+  driverOnly?: boolean;
   featured: boolean;
   imagePath: string;
   sourceImageName: string;
@@ -187,7 +189,8 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     categoryBucket: "mpv",
     transmission: "automatic",
     seats: 7,
-    priceIdr: null,
+    // TODO(client-confirm): estimasi lepas kunci pasar SBY/MLG/SDA Rp850rb-1,15jt (umumnya terbatas/wajib sopir)
+    priceIdr: 850000,
     featured: false,
     imagePath: "/images/fleet/Zenix-Q.webp",
     sourceImageName: "Zenix-Q.jpg",
@@ -201,7 +204,10 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     transmission: "ev",
     seats: 7,
     isElectric: true,
+    // TODO(client-confirm): estimasi dengan sopir pasar SBY/MLG/SDA Rp2,8jt-3jt (all-in Rp3,3jt-4jt); wajib sopir
     priceIdr: null,
+    withDriverPriceIdr: 2800000,
+    driverOnly: true,
     featured: true,
     imagePath: "/images/fleet/Denza-D9.webp",
     sourceImageName: "Denza-D9.jpg",
@@ -215,7 +221,8 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     transmission: "ev",
     seats: 7,
     isElectric: true,
-    priceIdr: null,
+    // TODO(client-confirm): estimasi lepas kunci pasar SBY/MLG/SDA Rp750rb-1jt (syarat ketat)
+    priceIdr: 750000,
     featured: false,
     imagePath: "/images/fleet/BYD-M6.webp",
     sourceImageName: "BYD-M6.jpg",
@@ -228,7 +235,10 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     categoryBucket: "mpv",
     transmission: "automatic",
     seats: 7,
+    // TODO(client-confirm): estimasi dengan sopir pasar SBY/MLG/SDA Rp3,5jt-4,25jt (HEV 2024-2025); wajib sopir
     priceIdr: null,
+    withDriverPriceIdr: 3500000,
+    driverOnly: true,
     featured: false,
     imagePath: "/images/fleet/Alphard-Hybrid-Luxury-FC.webp",
     sourceImageName: "Alphard-Hybrid-Luxury-FC.jpg",
@@ -241,7 +251,8 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     categoryBucket: "suv",
     transmission: null,
     seats: 7,
-    priceIdr: null,
+    // TODO(client-confirm): estimasi lepas kunci pasar SBY/MLG/SDA Rp900rb-1,4jt (GR Sport/tahun muda)
+    priceIdr: 1000000,
     featured: false,
     imagePath: "/images/fleet/Fortuner-GR-Sport.webp",
     sourceImageName: "Fortuner-GR-Sport.jpg",
@@ -254,7 +265,8 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     categoryBucket: "suv",
     transmission: null,
     seats: 7,
-    priceIdr: null,
+    // TODO(client-confirm): estimasi lepas kunci pasar SBY/MLG/SDA Rp900rb-1,35jt
+    priceIdr: 1000000,
     featured: false,
     imagePath: "/images/fleet/Pajero-Sport.webp",
     sourceImageName: "Pajero-Sport.jpg",
@@ -267,7 +279,8 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     categoryBucket: "mpv",
     transmission: null,
     seats: 7,
-    priceIdr: null,
+    // TODO(client-confirm): estimasi lepas kunci pasar SBY/MLG/SDA Rp400rb-550rb; sejajar Xpander AT
+    priceIdr: 450000,
     featured: false,
     imagePath: "/images/fleet/Hyundai-Stargazer.webp",
     sourceImageName: "Hyundai-Stargazer.jpg",
@@ -280,7 +293,10 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     categoryBucket: "minibus",
     transmission: "manual",
     seats: 19,
+    // TODO(client-confirm): estimasi dengan sopir pasar SBY/MLG/SDA Rp1jt-1,4jt (Elf Long 19 seat); wajib sopir
     priceIdr: null,
+    withDriverPriceIdr: 1100000,
+    driverOnly: true,
     featured: false,
     imagePath: "/images/fleet/Isuzu-Elf.webp",
     sourceImageName: "Isuzu-Elf.jpg",
@@ -293,7 +309,10 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     categoryBucket: "minibus",
     transmission: "manual",
     seats: 15,
+    // TODO(client-confirm): estimasi dengan sopir pasar SBY/MLG/SDA Rp900rb-1,4jt dalam kota / Rp1,3jt-1,6jt antar kota; wajib sopir
     priceIdr: null,
+    withDriverPriceIdr: 1100000,
+    driverOnly: true,
     featured: false,
     imagePath: "/images/fleet/Hiace-Commuter.webp",
     sourceImageName: "Hiace-Commuter.jpg",
@@ -321,7 +340,8 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     categoryBucket: "motor",
     transmission: "automatic",
     seats: 2,
-    priceIdr: null,
+    // TODO(client-confirm): estimasi lepas kunci pasar SBY/MLG/SDA Rp90rb-110rb
+    priceIdr: 100000,
     featured: false,
     imagePath: "/images/fleet/Honda-Vario-150.webp",
     sourceImageName: "Honda-Vario-150.jpg",
@@ -334,7 +354,8 @@ export const FLEET_VEHICLES: readonly FleetVehicle[] = [
     categoryBucket: "motor",
     transmission: "automatic",
     seats: 2,
-    priceIdr: null,
+    // TODO(client-confirm): estimasi lepas kunci pasar SBY/MLG/SDA Rp120rb-170rb (kelas PCX 160/NMAX)
+    priceIdr: 140000,
     featured: false,
     imagePath: "/images/fleet/Honda-PCX.webp",
     sourceImageName: "Honda-PCX.jpg",
@@ -355,8 +376,8 @@ export function getVehiclePrice(
   vehicle: FleetVehicle,
   mode: FleetServiceMode
 ): number | null {
-  if (mode === "with-driver") {
-    return null;
+  if (mode === "with-driver" || vehicle.driverOnly) {
+    return vehicle.withDriverPriceIdr ?? null;
   }
   return vehicle.priceIdr;
 }
